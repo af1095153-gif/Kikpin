@@ -27,6 +27,8 @@ export const seoPages = {
       { question: 'How do I save a Pinterest video to iPhone Safari or Gallery?', answer: 'Open KikPin in Safari, extract the public Pin, and tap Download. Safari saves the file to Downloads in Files; use Share > Save Video to add a compatible video to Photos.' },
       { question: 'Do Pinterest pin.it short links work?', answer: 'Yes. Paste a public pin.it link directly. KikPin follows the short link to its Pinterest Pin before extracting available media.' },
       { question: 'Can I download Pinterest videos in 1080p HD?', answer: 'KikPin downloads the best source quality Pinterest makes available for that Pin. If Pinterest only provides a lower-resolution version, KikPin cannot upscale it to 1080p.' },
+      { question: 'How do I download a Pinterest Idea Pin with audio?', answer: 'Paste the public Idea Pin share link and select each available clip. Audio stays with the video when Pinterest includes it in the source file; missing source audio cannot be restored.' },
+      { question: 'Does KikPin add a watermark to an HD MP4 download?', answer: 'No. KikPin does not add a watermark. The downloaded MP4 keeps the highest resolution Pinterest provides for that Pin, without artificial upscaling.' },
     ],
   },
   '/pinterest-image-downloader': {
@@ -57,6 +59,8 @@ export const seoPages = {
       { question: 'Are images saved in their original resolution?', answer: 'KikPin selects the largest source image available from Pinterest for that public Pin. Resolution depends on the file Pinterest provides.' },
       { question: 'Can I download images from a Pinterest carousel?', answer: 'Yes. When Pinterest exposes multiple images, KikPin lists the available slides so you can preview and save each one.' },
       { question: 'How do I save Pinterest images on mobile?', answer: 'Open KikPin in Safari or Chrome, paste the Pin link, and download the image. On iPhone, use Files or Share > Save Image; on Android, find it in Downloads or Gallery.' },
+      { question: 'Can I download Pinterest images as JPG, PNG, or WebP?', answer: 'KikPin saves the image format Pinterest provides for that Pin, such as JPG, PNG, or WebP when available. The available format depends on the source.' },
+      { question: 'Do I need an account or app to download an HD Pinterest image?', answer: 'No. Open KikPin in a browser, paste the public Pin link, and download the available source image. No KikPin account or app is required, and no watermark is added.' },
     ],
   },
   '/pinterest-gif-downloader': {
@@ -87,6 +91,8 @@ export const seoPages = {
       { question: 'Will an animated Pinterest GIF play on Android and iPhone?', answer: 'KikPin downloads the source format Pinterest provides. Most modern browsers can play GIFs; if the file is a video, open it in Photos, Gallery, or a compatible media player.' },
       { question: 'Do pin.it links work for GIF Pins?', answer: 'Yes. Paste the public pin.it short link into KikPin. The link is resolved to the Pinterest Pin before its available media is extracted.' },
       { question: 'Will the downloaded GIF keep its animation and quality?', answer: 'KikPin saves the available original media without adding a watermark. The file format and quality depend on what Pinterest serves for that Pin.' },
+      { question: 'Does Pinterest sometimes serve GIF Pins as MP4 videos?', answer: 'Yes. Some animated-looking Pins are served as MP4 video instead of a .gif file. KikPin downloads the format available from Pinterest, so check the file extension after saving.' },
+      { question: 'How do I save an animated Pinterest GIF to my phone?', answer: 'Copy the public Pin link, open KikPin in Safari or Chrome, paste it, select Extract Media, then download the available animation. On iPhone, save a compatible file from Files to Photos; on Android, check Downloads or Gallery.' },
     ],
   },
   '/idea-pin-downloader': {
@@ -171,6 +177,8 @@ export const seoPages = {
       { question: 'Can I save every carousel slide?', answer: 'KikPin lists each slide Pinterest exposes to the public page. Some Pins may not expose every item as a separate downloadable file.' },
       { question: 'Can a carousel contain video clips?', answer: 'Yes. Pinterest may provide image slides, clips, or a mix. The formats available depend on the Pin.' },
       { question: 'Are the files compressed?', answer: 'KikPin uses the available source files and does not re-encode them. Resolution depends on Pinterest’s source.' },
+      { question: 'Can I download Pinterest carousel slides on an iPhone or Android phone?', answer: 'Yes. Copy the public Pin link, open KikPin in Safari or Chrome, paste it, select Extract Media, and download the available slides. On iPhone, use Files or Save Image; on Android, check Downloads or Gallery.' },
+      { question: 'Can the Pinterest carousel downloader save slides in HD?', answer: 'It saves the source images Pinterest makes available for that Pin. Resolution varies by source, and KikPin does not upscale a lower-resolution slide.' },
     ],
   },
   '/pinterest-idea-pin-downloader': {

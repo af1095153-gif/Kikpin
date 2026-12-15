@@ -1,11 +1,11 @@
 import { headers } from 'next/headers';
 import '../src/index.css';
 
-const siteDescription = 'Save public Pinterest videos, Idea Pins, GIFs, carousels, and images. No login or pop-up ads. KikPin provides the best source file Pinterest makes available.';
+const siteDescription = 'Download public Pinterest videos, Idea Pins with audio, carousels, GIFs, and original images in the best source quality available. Free, no login, and no pop-up ads.';
 
 export const metadata = {
   metadataBase: new URL('https://kikpin.me'),
-  title: 'KikPin — Pinterest Video, Image & GIF Downloader',
+  title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs',
   description: siteDescription,
   alternates: { canonical: '/' },
   icons: {
@@ -13,13 +13,13 @@ export const metadata = {
     shortcut: '/favicon.ico',
   },
   openGraph: {
-    title: 'KikPin — Pinterest Video, Image & GIF Downloader',
+    title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs',
     description: siteDescription,
     type: 'website',
     url: 'https://kikpin.me/',
     siteName: 'KikPin',
   },
-  twitter: { card: 'summary_large_image', title: 'KikPin — Pinterest Video, Image & GIF Downloader', description: siteDescription },
+  twitter: { card: 'summary_large_image', title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs', description: siteDescription },
 };
 
 export const viewport = { themeColor: '#0B0B0E', colorScheme: 'dark' };

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { getSeoPage, seoPages } from './seoPages';
+import { getLocaleCopy } from '../lib/i18n.js';
 import { GET as getSitemap } from '../app/sitemap.xml/route.js';
 
 const expectedPages = [
@@ -48,7 +49,7 @@ const requiredSitemap = [
   ['https://kikpin.me/pricing', '0.5'],
 ] as const;
 
-test('all media SEO pages expose the requested metadata and three FAQs/steps', () => {
+test('all media SEO pages expose the requested metadata and FAQ/how-to content', () => {
   for (const expected of expectedPages) {
     const page = getSeoPage(expected.route);
     assert.ok(page);
@@ -56,7 +57,7 @@ test('all media SEO pages expose the requested metadata and three FAQs/steps', (
     assert.equal(page.description, expected.description);
     assert.equal(page.h1, expected.h1);
     assert.equal(page.steps.length, 3);
-    assert.equal(page.faqs.length, 3);
+    assert.ok(page.faqs.length >= 3);
   }
 
   const guide = getSeoPage('/how-to-download-pinterest-videos');
@@ -64,6 +65,46 @@ test('all media SEO pages expose the requested metadata and three FAQs/steps', (
   assert.match(guide.lead, /iPhone \(iOS\)/);
   assert.match(guide.lead, /Android/);
   assert.match(guide.lead, /PC\/Desktop/);
+});
+
+test('priority video, image, GIF, and carousel pages provide five specific FAQs', () => {
+  for (const route of [
+    '/pinterest-video-downloader',
+    '/pinterest-image-downloader',
+    '/pinterest-gif-downloader',
+    '/pinterest-carousel-downloader',
+  ]) {
+    const page = getSeoPage(route);
+    assert.ok(page);
+    assert.equal(page.faqs.length, 5);
+  }
+});
+
+test('English, Spanish, and Hindi homepage FAQs cover localized search needs', () => {
+  const english = getLocaleCopy('en');
+  const spanish = getLocaleCopy('es');
+  const hindi = getLocaleCopy('hi');
+
+  assert.ok(english.faqs.some(([question]) => question.includes('KP Downloader')));
+  assert.ok(english.faqs.some(([question]) => question.includes('phone gallery')));
+  assert.ok(spanish.faqs.some(([question]) => question.includes('celular (Android y iPhone)')));
+  assert.ok(spanish.title.includes('KikPin'));
+  assert.equal(hindi.howToTitle, 'Pinterest से वीडियो कैसे डाउनलोड करें');
+  assert.equal(hindi.howToSteps.length, 3);
+  assert.ok(hindi.faqs.some(([question]) => question.includes('बिना वॉटरमार्क')));
+  assert.ok(hindi.faqs.some(([question]) => question.includes('iPhone')));
+});
+
+test('homepage links to its video, extension, safety guide, and creator tools pages', () => {
+  const homepage = readFileSync(new URL('./LocalizedHome.jsx', import.meta.url), 'utf8');
+  for (const pathname of [
+    '/pinterest-video-downloader',
+    '/extension',
+    '/blog/is-it-legal-safe-to-download-pinterest-videos',
+    '/tools',
+  ]) {
+    assert.ok(homepage.includes(pathname));
+  }
 });
 
 test('Next route metadata includes exact titles, descriptions, and canonical URLs', () => {
