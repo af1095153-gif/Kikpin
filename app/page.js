@@ -4,8 +4,8 @@ const site = 'https://kikpin.me';
 const languages = { en: `${site}/`, ru: `${site}/ru`, hi: `${site}/hi`, es: `${site}/es`, pt: `${site}/pt`, fr: `${site}/fr`, de: `${site}/de`, 'x-default': `${site}/` };
 
 export const metadata = {
-  title: 'KikPin — Pinterest Video, Image & GIF Downloader',
-  description: 'Save public Pinterest videos, Idea Pins, GIFs, carousels, and images. No login or pop-up ads. Get the best source file Pinterest provides.',
+  title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs',
+  description: 'Download public Pinterest videos, Idea Pins with audio, carousels, GIFs, and original images in the best source quality available. Free, no login, and no pop-up ads.',
   alternates: { canonical: `${site}/`, languages },
 };
 
