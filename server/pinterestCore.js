@@ -194,6 +194,9 @@ function formatResolutionLabel(width, height, url) {
   if (width && height) {
     const minDim = Math.min(Number(width), Number(height));
     const maxDim = Math.max(Number(width), Number(height));
+    if (urlInferred && /^(?:360p|480p|540p|720p|1080p)/i.test(urlInferred)) {
+      return `${urlInferred} (${width}x${height})`;
+    }
     if (urlInferred === '720p HD' && minDim > 720) {
       return '720p HD';
     }
@@ -228,6 +231,21 @@ function pickBestVideoFromVideoList(videoList) {
   if (!videoList || typeof videoList !== 'object') return null;
 
   const preferredKeys = ['V_1080P', 'V_720P', 'V_EXP7', 'V_EXP6', 'V_EXP5', 'V_480P', 'V_360P'];
+  const variants = Object.values(videoList)
+    .filter((entry) => entry && typeof entry.url === 'string')
+    .map((entry) => {
+      const url = cleanMediaUrlString(entry.url);
+      const resolution = formatResolutionLabel(entry.width, entry.height, url);
+      return {
+        url,
+        width: entry.width || null,
+        height: entry.height || null,
+        resolution,
+      };
+    })
+    .sort((a, b) => (Number(b.width || 0) * Number(b.height || 0)) - (Number(a.width || 0) * Number(a.height || 0)))
+    .filter((variant) => isAllowedPinimgUrl(variant.url) && /\.mp4(?:\?|$)/i.test(variant.url) && /(?:\d{3,4}p|\d+x\d+)/i.test(variant.resolution))
+    .filter((variant, index, all) => all.findIndex((candidate) => candidate.url === variant.url) === index);
   let bestMp4 = null;
   let bestHls = null;
 
@@ -283,7 +301,7 @@ function pickBestVideoFromVideoList(videoList) {
     }
   }
 
-  return { mp4: bestMp4, hls: bestHls };
+  return { mp4: bestMp4, hls: bestHls, variants };
 }
 
 function pickBestImageFromImagesMap(imagesMap) {
@@ -614,7 +632,7 @@ function parseLayer2PwsData(html, sourceUrl) {
           const curPixels = (picked.mp4.width || 0) * (picked.mp4.height || 0);
           const bestPixels = bestVideo ? (bestVideo.width || 0) * (bestVideo.height || 0) : -1;
           if (!bestVideo || curPixels > bestPixels) {
-            bestVideo = picked.mp4;
+            bestVideo = { ...picked.mp4, variants: picked.variants };
           }
         }
         if (picked?.hls && !bestHls) {
@@ -967,6 +985,7 @@ export async function parsePinterestHtml(
         mediaUrl: l2.bestVideo.url,
         thumbnailUrl: l2.bestVideo.thumbnail || bestThumb,
         resolution: formatResolutionLabel(l2.bestVideo.width, l2.bestVideo.height, l2.bestVideo.url),
+        variants: l2.bestVideo.variants || [],
         sourceUrl,
         layer: 'pws-data',
         slides: [],
@@ -1147,7 +1166,13 @@ export async function extractPinMedia(pinUrl) {
 
   if (response && !response.ok) {
     if (response.status === 404) {
-      throw new PinExtractionError('That Pin could not be found (404).', 404, 'PIN_NOT_FOUND');
+      throw new PinExtractionError('That Pin could not be found. It may have been deleted or made private.', 404, 'PIN_NOT_FOUND');
+    }
+    if (response.status === 403) {
+      throw new PinExtractionError('Pinterest did not make this Pin publicly available. Check that it is public and still accessible.', 403, 'PRIVATE_OR_RESTRICTED_PIN');
+    }
+    if (response.status === 429) {
+      throw new PinExtractionError('Pinterest temporarily limited requests. Wait a moment, then retry.', 429, 'UPSTREAM_RATE_LIMIT');
     }
     throw new PinExtractionError(
       `Pinterest returned HTTP ${response.status}. The Pin may be private or rate-limited.`,

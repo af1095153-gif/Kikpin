@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import App from '../../src/App';
 
 export const metadata: Metadata = {
-  title: 'Pinterest Video Downloader — Download 1080p HD MP4 (No Watermark) | KikPin',
+  title: 'Pinterest Video Downloader — Save Available Source-Quality MP4 | KikPin',
   description:
-    'Download public Pinterest videos in 1080p HD MP4 free with KikPin. Works with pin.it short links on Android, iPhone, Windows, and Mac—no app or watermark.',
+    'Download public Pinterest videos as MP4 in the original source quality available from Pinterest. Works with pin.it links on Android, iPhone, and desktop—no app or added watermark.',
   alternates: { canonical: 'https://kikpin.me/pinterest-video-downloader' },
 };
 

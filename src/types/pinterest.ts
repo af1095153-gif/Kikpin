@@ -7,6 +7,13 @@ export interface PinSlide {
   height?: number | null;
 }
 
+export interface SourceVariant {
+  url: string;
+  width: number | null;
+  height: number | null;
+  resolution: string;
+}
+
 export interface PinMediaResult {
   type: 'video' | 'image';
   pinType: 'Video Pin' | 'Idea Pin' | 'Image Pin';
@@ -17,6 +24,7 @@ export interface PinMediaResult {
   resolution: string;
   sourceUrl: string;
   layer: string;
+  variants?: SourceVariant[];
   slides: PinSlide[];
 }
 

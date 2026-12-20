@@ -1,6 +1,6 @@
 # KikPin
 
-KikPin (https://kikpin.me) is a free, ad-free, no-login Pinterest downloader. It saves public Pinterest videos in the highest source quality available (including 1080p, 2K, or 4K when provided by Pinterest), Idea Pins with original audio when present, GIFs, carousels, and HD images. KikPin is built and maintained by an independent developer. Contact: support@kikpin.me.
+KikPin (https://kikpin.me) is a free, ad-free, no-login Pinterest downloader. It saves public Pinterest videos in the highest source quality Pinterest provides, Idea Pins with original audio when present, GIFs, carousels, and HD images. It does not add watermarks or upscale source files. KikPin is built and maintained by an independent developer. Contact: support@kikpin.me.
 
 ## Main Features
 
@@ -13,6 +13,8 @@ KikPin (https://kikpin.me) is a free, ad-free, no-login Pinterest downloader. It
 - Story downloader: https://kikpin.me/pinterest-story-downloader
 - Browser extensions: https://kikpin.me/extension
 - Supported URLs and formats: https://kikpin.me/supported-urls
+- Pinterest video thumbnail downloader: https://kikpin.me/pinterest-thumbnail-downloader
+- pin.it link expander: https://kikpin.me/pin-it-link-expander
 
 Pinterest determines which media files and resolutions are available for each Pin. KikPin does not upscale media or add a watermark. Download and reuse content only when you own it or have permission.
 
@@ -33,6 +35,8 @@ Pinterest determines which media files and resolutions are available for each Pi
 - Pinterest Image Resizer: https://kikpin.me/tools/pinterest-image-resizer
 - Pinterest Color Palette Generator: https://kikpin.me/tools/pinterest-color-palette-generator
 - Pinterest Character Counter: https://kikpin.me/tools/pinterest-character-counter
+- Pinterest Safe Zone Checker: https://kikpin.me/tools/pinterest-safe-zone-checker
+- Pinterest WebP to JPG Converter: https://kikpin.me/tools/pinterest-webp-to-jpg
 
 ## Official Browser Extensions
 

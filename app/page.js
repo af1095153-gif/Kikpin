@@ -1,4 +1,5 @@
 import LocalizedHome from '../src/LocalizedHome';
+import { cms } from '../lib/cms';
 
 const site = 'https://kikpin.me';
 const languages = { en: `${site}/`, ru: `${site}/ru`, hi: `${site}/hi`, es: `${site}/es`, pt: `${site}/pt`, fr: `${site}/fr`, de: `${site}/de`, 'x-default': `${site}/` };
@@ -9,6 +10,10 @@ export const metadata = {
   alternates: { canonical: `${site}/`, languages },
 };
 
-export default function HomePage() {
-  return <LocalizedHome locale="en" />;
+export default async function HomePage() {
+  const entries = await cms.getEntries('blog');
+  const localizedGuides = entries
+    .filter(({ data }) => data.status === 'published' && data.locale === 'en')
+    .map(({ slug, title, data }) => ({ slug, title, category: data.category, readTime: data.readTime, excerpt: data.excerpt, date: data.date, coverAlt: data.coverAlt, image: data.image, routePath: data.routePath }));
+  return <LocalizedHome locale="en" localizedGuides={localizedGuides} />;
 }

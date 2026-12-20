@@ -1,18 +1,53 @@
-import { ArrowRight, Check, ExternalLink, ShieldCheck } from 'lucide-react';
-import { languages, getLocaleCopy } from '../lib/i18n';
+import { ArrowRight, Check, ExternalLink } from 'lucide-react';
+import { getLocaleCopy } from '../lib/i18n';
 import { guides } from './components/BlogContent';
 import { DownloaderPanel } from './components/DownloaderPanel';
 import FAQStructuredData from './components/FAQStructuredData';
-import { LanguageSelector } from './components/LanguageSelector';
+import { Header } from './components/Header';
+import { SiteFooter } from './components/ToolLinks';
 
 const edgeUrl = 'https://microsoftedge.microsoft.com/addons/detail/kikpin-pinterest-video-/kpgnbgodaeeapgnahngpaoijkonoboae';
 const firefoxUrl = 'https://addons.mozilla.org/addon/kikpin-pinterest-downloader/';
 const saasHubUrl = 'https://www.saashub.com/kikpin-alternatives';
 const trustpilotUrl = 'https://www.trustpilot.com/review/kikpin.me';
-const guideCards = guides.slice(0, 3).map(({ slug, title, category, readTime, date, coverAlt }) => [slug, title, category, readTime, date, coverAlt]);
+const guideCards = guides.slice(0, 3).map(({ slug, title, category, readTime, date, excerpt, coverAlt }) => ({ slug, title, category, readTime, date, excerpt, coverAlt }));
+const localizedEnglishCardLabels = {
+  fr: [
+    { category: 'Droits et sécurité', title: 'Télécharger des vidéos Pinterest : est-ce légal et sûr ?', excerpt: 'Notifications, usage personnel, droits d’auteur et précautions pour les outils de téléchargement.' },
+    { category: 'Guide mobile', title: 'Enregistrer des vidéos Pinterest sur iPhone et Android', excerpt: 'Étapes pour enregistrer un Pin public dans Photos ou la galerie, sans installer d’application.' },
+    { category: 'Guides vidéo', title: 'Télécharger des vidéos et Idea Pins avec leur audio', excerpt: 'Vérifiez le fichier source et conservez le son lorsqu’il est disponible.' },
+  ],
+  de: [
+    { category: 'Recht und Sicherheit', title: 'Pinterest-Videos herunterladen: legal und sicher?', excerpt: 'Hinweise zu Benachrichtigungen, privater Nutzung, Urheberrecht und sicheren Downloadern.' },
+    { category: 'Mobil-Anleitung', title: 'Pinterest-Videos auf iPhone und Android speichern', excerpt: 'So speicherst du einen öffentlichen Pin ohne zusätzliche App in Fotos oder Galerie.' },
+    { category: 'Video-Anleitungen', title: 'Videos und Idea Pins mit Originalton herunterladen', excerpt: 'Prüfe die Quelldatei und behalte den Ton, sofern Pinterest ihn bereitstellt.' },
+  ],
+};
 
-export default function LocalizedHome({ locale = 'en' }) {
+function getBlogCards(locale, localizedGuides) {
+  if (localizedGuides.length) return localizedGuides;
+  const localLabels = localizedEnglishCardLabels[locale];
+  return guideCards.map((guide, index) => ({
+    ...guide,
+    ...(localLabels?.[index] || {}),
+    routePath: `/blog/${guide.slug}`,
+    english: locale !== 'en',
+  }));
+}
+const localizedLabels = {
+  en: { verified: 'Verified & Listed On', badges: ['Live on Microsoft Edge Add-ons', 'Live on Firefox Add-ons', 'KikPin on SaaSHub', 'Review KikPin on Trustpilot'], compare: 'KikPin compared with typical ad-heavy downloaders', columns: ['What matters', 'KikPin', 'Typical downloader'], rows: [['Pop-ups and login', 'No pop-ups · no login', 'Ads and signup vary'], ['Source quality and audio', 'Original source; Idea Pin audio when available', 'Quality and audio handling vary'], ['Extension permissions', 'Manifest V3 · activeTab-only', 'Permissions vary']], supported: 'Supported links and formats', edgeButton: 'Get for Microsoft Edge', firefoxButton: 'Get for Firefox' },
+  es: { verified: 'Verificado y disponible en', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'KikPin en SaaSHub', 'Reseñas en Trustpilot'], compare: 'KikPin frente a descargadores con anuncios', columns: ['Qué importa', 'KikPin', 'Descargadores habituales'], rows: [['Ventanas y registro', 'Sin ventanas · sin cuenta', 'Los anuncios y el registro varían'], ['Calidad y audio', 'Archivo original; audio si está disponible', 'La calidad y el audio dependen del servicio'], ['Permisos', 'Manifest V3 · solo activeTab', 'Los permisos varían']], supported: 'Enlaces y formatos compatibles', edgeButton: 'Obtener para Microsoft Edge', firefoxButton: 'Obtener para Firefox' },
+  pt: { verified: 'Verificado e disponível em', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'KikPin no SaaSHub', 'Avalie no Trustpilot'], compare: 'KikPin e baixadores com anúncios', columns: ['O que importa', 'KikPin', 'Baixadores comuns'], rows: [['Pop-ups e login', 'Sem pop-ups · sem login', 'Anúncios e cadastro variam'], ['Qualidade e áudio', 'Arquivo original; áudio quando disponível', 'Qualidade e áudio variam por serviço'], ['Permissões', 'Manifest V3 · somente activeTab', 'As permissões variam']], supported: 'Links e formatos compatíveis', edgeButton: 'Instalar no Microsoft Edge', firefoxButton: 'Instalar no Firefox' },
+  fr: { verified: 'Vérifié et disponible sur', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'KikPin sur SaaSHub', 'Avis Trustpilot'], compare: 'KikPin face aux téléchargeurs avec publicités', columns: ['Critère', 'KikPin', 'Téléchargeurs courants'], rows: [['Pop-ups et compte', 'Sans pop-up · sans compte', 'Publicités et inscription variables'], ['Qualité et audio', 'Source originale ; audio si disponible', 'Qualité et audio selon le service'], ['Permissions', 'Manifest V3 · activeTab uniquement', 'Permissions variables']], supported: 'Liens et formats pris en charge', edgeButton: 'Installer pour Microsoft Edge', firefoxButton: 'Installer pour Firefox' },
+  de: { verified: 'Geprüft und verfügbar bei', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'KikPin bei SaaSHub', 'Bewertungen auf Trustpilot'], compare: 'KikPin im Vergleich zu Downloadern mit Werbung', columns: ['Kriterium', 'KikPin', 'Übliche Downloader'], rows: [['Pop-ups und Konto', 'Keine Pop-ups · kein Login', 'Werbung und Anmeldung variieren'], ['Qualität und Ton', 'Originalquelle; Ton, wenn enthalten', 'Qualität und Ton je nach Dienst'], ['Berechtigungen', 'Manifest V3 · nur activeTab', 'Berechtigungen variieren']], supported: 'Unterstützte Links und Formate', edgeButton: 'Für Microsoft Edge holen', firefoxButton: 'Für Firefox holen' },
+  ru: { verified: 'Проверено и доступно в', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'KikPin на SaaSHub', 'Отзывы на Trustpilot'], compare: 'KikPin и загрузчики с рекламой', columns: ['Критерий', 'KikPin', 'Обычные загрузчики'], rows: [['Всплывающая реклама и вход', 'Без всплывающей рекламы и аккаунта', 'Реклама и регистрация зависят от сервиса'], ['Качество и звук', 'Исходный файл; звук при наличии', 'Качество и звук различаются'], ['Разрешения', 'Manifest V3 · только activeTab', 'Разрешения различаются']], supported: 'Поддерживаемые ссылки и форматы', edgeButton: 'Для Microsoft Edge', firefoxButton: 'Для Firefox' },
+  hi: { verified: 'सत्यापित और उपलब्ध', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'SaaSHub पर KikPin', 'Trustpilot पर समीक्षा'], compare: 'KikPin और विज्ञापन वाले डाउनलोडर', columns: ['ज़रूरी बात', 'KikPin', 'आम डाउनलोडर'], rows: [['पॉप-अप और लॉगिन', 'पॉप-अप नहीं · लॉगिन नहीं', 'विज्ञापन और साइन-अप अलग-अलग'], ['क्वालिटी और ऑडियो', 'मूल फ़ाइल; उपलब्ध होने पर ऑडियो', 'क्वालिटी और ऑडियो सेवा पर निर्भर'], ['अनुमतियाँ', 'Manifest V3 · केवल activeTab', 'अनुमतियाँ अलग-अलग']], supported: 'समर्थित लिंक और फ़ॉर्मेट', edgeButton: 'Microsoft Edge के लिए पाएँ', firefoxButton: 'Firefox के लिए पाएँ' },
+};
+
+export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
+  const blogCards = getBlogCards(locale, localizedGuides).slice(0, 3);
   const copy = getLocaleCopy(locale) || getLocaleCopy('en');
+  const labels = localizedLabels[locale] || localizedLabels.en;
   const homepageFeatures = locale === 'hi'
     ? [
         [copy.formats[0], 'सार्वजनिक वीडियो Pin का लिंक डालें और Pinterest द्वारा उपलब्ध कराई गई मूल वीडियो फ़ाइल डाउनलोड करें।'],
@@ -25,39 +60,52 @@ export default function LocalizedHome({ locale = 'en' }) {
           [copy.formats[1], 'Idea Pins can contain several scenes. Use the Pin’s share link to see the clips and audio that are available.'],
           [copy.formats[4], 'Save the image at its available source dimensions. KikPin does not add a watermark or upscale it.'],
         ]
-      : [copy.formats[0], copy.formats[1], copy.formats[4]].map((feature) => [feature, copy.subtitle]);
+      : locale === 'es'
+      ? [
+          [copy.formats[0], 'Descarga el MP4 que Pinterest ofrece para ese Pin; el audio se conserva cuando forma parte del archivo original.'],
+          [copy.formats[1], 'Revisa los clips disponibles de cada Idea Pin y guarda el sonido que incluya su video de origen.'],
+          [copy.formats[4], 'Guarda imágenes en sus dimensiones originales, sin marca de agua ni ampliación artificial.'],
+        ]
+      : locale === 'pt'
+        ? [
+            [copy.formats[0], 'Baixe o MP4 que o Pinterest disponibiliza para o Pin; o áudio permanece quando faz parte do arquivo original.'],
+            [copy.formats[1], 'Confira os clipes disponíveis de cada Idea Pin e salve o áudio incluído no vídeo de origem.'],
+            [copy.formats[4], 'Salve imagens nas dimensões originais, sem marca d\'água adicionada ou ampliação artificial.'],
+          ]
+        : locale === 'fr'
+          ? [
+              [copy.formats[0], 'Téléchargez le MP4 proposé par Pinterest pour ce Pin ; le son reste présent s’il figure dans le fichier source.'],
+              [copy.formats[1], 'Parcourez les clips disponibles de chaque Idea Pin et conservez l’audio fourni avec la vidéo source.'],
+              [copy.formats[4], 'Enregistrez les images dans leurs dimensions d’origine, sans filigrane ajouté ni agrandissement artificiel.'],
+            ]
+          : locale === 'de'
+            ? [
+                [copy.formats[0], 'Lade die MP4-Datei herunter, die Pinterest für diesen Pin bereitstellt; Quellton bleibt erhalten, wenn er enthalten ist.'],
+                [copy.formats[1], 'Prüfe die verfügbaren Clips eines Idea Pins und speichere den Ton, der in der Quelldatei enthalten ist.'],
+                [copy.formats[4], 'Speichere Bilder in den verfügbaren Originalmaßen – ohne zusätzliches Wasserzeichen oder künstliche Vergrößerung.'],
+              ]
+            : [
+                [copy.formats[0], 'Скачайте MP4-файл, который Pinterest предоставляет для этого пина; звук сохранится, если он есть в источнике.'],
+                [copy.formats[1], 'Просмотрите доступные клипы пина-идеи и сохраните исходный звук, если он включён в видео.'],
+                [copy.formats[4], 'Сохраняйте изображения в исходных размерах — без водяных знаков и искусственного увеличения.'],
+              ];
 
   return (
     <div className="min-h-screen bg-[#0B0B0E] text-[#F4F4F6]">
       <FAQStructuredData faqs={copy.faqs} />
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0B0B0E]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <a href="/" className="flex shrink-0 items-center gap-2.5 rounded-md text-lg font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
-            <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-lg bg-[#E60023] text-sm font-extrabold">KP</span>KikPin
-          </a>
-          <nav aria-label="Primary navigation" className="hidden items-center gap-6 text-sm font-medium text-zinc-400 md:flex">
-            <a className="hover:text-white" href="/pinterest-video-downloader">Video</a>
-            <a className="hover:text-white" href="/pinterest-image-downloader">Images</a>
-            <a className="hover:text-white" href="/pinterest-gif-downloader">GIFs</a>
-            <a className="hover:text-white" href="/pinterest-idea-pin-downloader">Idea Pins</a>
-            <a className="hover:text-white" href="/blog">Blog</a>
-            <a className="hover:text-white" href="/compare">Compare</a>
-          </nav>
-          <LanguageSelector locale={locale} />
-        </div>
-      </header>
+      <Header locale={locale} actionLabel={copy.paste} />
 
       <main className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
         <DownloaderPanel copy={copy} />
 
         <section aria-label="Verified and listed on" className="mt-10 border-y border-white/10 py-5">
-          <h2 className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">Verified &amp; Listed On</h2>
+          <h2 className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">{labels.verified}</h2>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             {[
-              { label: 'Live on Microsoft Edge Add-ons', href: edgeUrl, accent: 'group-hover:text-sky-400' },
-              { label: 'Live on Firefox Add-ons', href: firefoxUrl, accent: 'group-hover:text-orange-400' },
-              { label: 'KikPin on SaaSHub', href: saasHubUrl, accent: 'group-hover:text-indigo-300' },
-              { label: 'Review KikPin on Trustpilot', href: trustpilotUrl, accent: 'group-hover:text-emerald-400' },
+              { label: labels.badges[0], href: edgeUrl, accent: 'group-hover:text-sky-400' },
+              { label: labels.badges[1], href: firefoxUrl, accent: 'group-hover:text-orange-400' },
+              { label: labels.badges[2], href: saasHubUrl, accent: 'group-hover:text-indigo-300' },
+              { label: labels.badges[3], href: trustpilotUrl, accent: 'group-hover:text-emerald-400' },
             ].map((listing) => (
               <a key={listing.label} href={listing.href} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-10 items-center rounded-lg border border-white/[0.08] bg-white/[0.025] px-4 py-2 text-xs font-semibold text-zinc-400 transition-colors hover:border-white/20 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
                 <span className={`grayscale transition-[filter,color] ${listing.accent}`}>{listing.label}</span>
@@ -70,29 +118,25 @@ export default function LocalizedHome({ locale = 'en' }) {
         <section className="mt-12 rounded-2xl border border-white/[0.08] bg-[#111114] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
           <div><p className="text-xs font-semibold uppercase tracking-wide text-zinc-300">{copy.extensionTitle}</p><p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">{copy.extensionText}</p></div>
           <div className="mt-4 flex flex-wrap gap-2 sm:mt-0">
-            <a href={edgeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#E60023] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#c9001f]">Get for Microsoft Edge<ExternalLink aria-hidden="true" className="size-4" /></a>
-            <a href={firefoxUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 text-sm font-semibold text-zinc-100 transition-colors hover:bg-white/5">Get for Firefox<ExternalLink aria-hidden="true" className="size-4" /></a>
+            <a href={edgeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#E60023] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#c9001f]">{labels.edgeButton}<ExternalLink aria-hidden="true" className="size-4" /></a>
+            <a href={firefoxUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 text-sm font-semibold text-zinc-100 transition-colors hover:bg-white/5">{labels.firefoxButton}<ExternalLink aria-hidden="true" className="size-4" /></a>
           </div>
         </section>
 
-        <section className="mt-14"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">KikPin</p><h2 className="mt-2 text-2xl font-bold text-white">{copy.whyTitle}</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">{copy.whyText}</p></div><ul className="mt-5 grid gap-3 md:grid-cols-3">{homepageFeatures.map(([feature, description]) => <li key={feature} className="rounded-xl border border-white/[0.08] bg-[#141418] p-5"><Check aria-hidden="true" className="size-5 text-zinc-400" /><h3 className="mt-3 text-sm font-semibold text-white">{feature}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p></li>)}</ul><div className="mt-6 overflow-x-auto rounded-2xl border border-white/10"><table className="w-full min-w-[560px] text-left text-sm"><caption className="sr-only">KikPin compared with typical ad-heavy downloaders</caption><thead className="bg-[#141418] text-xs uppercase tracking-wide text-zinc-400"><tr><th scope="col" className="px-4 py-3">What matters</th><th scope="col" className="px-4 py-3 text-white">KikPin</th><th scope="col" className="px-4 py-3">Typical downloader</th></tr></thead><tbody className="divide-y divide-white/10"><tr><th scope="row" className="px-4 py-3 font-medium text-white">Pop-ups and login</th><td className="px-4 py-3 text-zinc-300">No pop-ups · no login</td><td className="px-4 py-3 text-zinc-500">Ads and signup vary</td></tr><tr><th scope="row" className="px-4 py-3 font-medium text-white">Source quality and audio</th><td className="px-4 py-3 text-zinc-300">Original source; Idea Pin audio when available</td><td className="px-4 py-3 text-zinc-500">Quality and audio handling vary</td></tr><tr><th scope="row" className="px-4 py-3 font-medium text-white">Edge extension permissions</th><td className="px-4 py-3 text-zinc-300">Manifest V3 · activeTab-only</td><td className="px-4 py-3 text-zinc-500">Permissions vary</td></tr></tbody></table></div></section>
+        <section className="mt-14"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">{labels.compare}</p><h2 className="mt-2 text-2xl font-bold text-white">{copy.whyTitle}</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">{copy.whyText}</p></div><ul className="mt-5 grid gap-3 md:grid-cols-3">{homepageFeatures.map(([feature, description]) => <li key={feature} className="rounded-xl border border-white/[0.08] bg-[#141418] p-5"><Check aria-hidden="true" className="size-5 text-zinc-400" /><h3 className="mt-3 text-sm font-semibold text-white">{feature}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p></li>)}</ul><div className="mt-6 overflow-x-auto rounded-2xl border border-white/10"><h3 className="sr-only">{labels.compare}</h3><table className="w-full min-w-[560px] text-left text-sm"><caption className="sr-only">{labels.compare}</caption><thead className="bg-[#141418] text-xs uppercase tracking-wide text-zinc-400"><tr>{labels.columns.map((column, index) => <th key={column} scope="col" className={`px-4 py-3 ${index === 1 ? 'text-white' : ''}`}>{column}</th>)}</tr></thead><tbody className="divide-y divide-white/10">{labels.rows.map(([label, kikpin, typical]) => <tr key={label}><th scope="row" className="px-4 py-3 font-medium text-white">{label}</th><td className="px-4 py-3 text-zinc-300">{kikpin}</td><td className="px-4 py-3 text-zinc-500">{typical}</td></tr>)}</tbody></table></div></section>
 
         <section className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.devicesTitle}</h2><div className="mt-5 grid gap-3 md:grid-cols-3">{[['android', copy.android, copy.deviceAndroid], ['ios', copy.ios, copy.deviceIos], ['desktop', copy.desktop, copy.deviceDesktop]].map(([id, title, body]) => <article key={id} className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{body}</p></article>)}</div></section>
 
         {copy.howToTitle && <section aria-labelledby="localized-how-to-heading" className="mt-14"><h2 id="localized-how-to-heading" className="text-2xl font-bold text-white">{copy.howToTitle}</h2><ol className="mt-5 grid gap-3 md:grid-cols-3">{copy.howToSteps.map((step) => <li key={step.title} className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="font-semibold text-white">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{step.description}</p></li>)}</ol></section>}
 
-        <section className="mt-14 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7"><h2 className="text-2xl font-bold text-white">{copy.formatsTitle}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{copy.formats.map((format) => <li key={format} className="flex items-center gap-3 rounded-xl border border-white/5 bg-black/20 p-4 text-sm text-zinc-300"><Check aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />{format}</li>)}</ul><a href="/supported-urls" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-zinc-400">Supported links and formats <ArrowRight aria-hidden="true" className="size-4" /></a><nav aria-label="Explore KikPin pages" className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm"><a href="/pinterest-video-downloader" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">Pinterest video downloader</a><a href="/extension" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">KikPin browser extension</a><a href="/blog/is-it-legal-safe-to-download-pinterest-videos" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">Pinterest download safety guide</a><a href="/tools" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">Free creator tools</a></nav></section>
+        <section className="mt-14 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7"><h2 className="text-2xl font-bold text-white">{copy.formatsTitle}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{copy.formats.map((format) => <li key={format} className="flex items-center gap-3 rounded-xl border border-white/5 bg-black/20 p-4 text-sm text-zinc-300"><Check aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />{format}</li>)}</ul><a href="/supported-urls" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-zinc-400">{labels.supported} <ArrowRight aria-hidden="true" className="size-4" /></a><nav aria-label="Explore KikPin pages" className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm"><a href="/pinterest-video-downloader" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">Pinterest video downloader</a><a href="/extension" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">KikPin browser extension</a><a href="/blog/is-it-legal-safe-to-download-pinterest-videos" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">Pinterest download safety guide</a><a href="/tools" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">Free creator tools</a></nav></section>
 
-        <section className="mt-14"><div className="flex items-end justify-between gap-4"><h2 className="text-2xl font-bold text-white">{copy.blogTitle}</h2><a href="/blog" className="text-sm font-semibold text-zinc-300 hover:text-white">{copy.blogLink} <ArrowRight aria-hidden="true" className="ml-1 inline size-4" /></a></div><div className="mt-5 grid gap-3 md:grid-cols-3">{guideCards.map(([slug, title, category, time, date, coverAlt]) => <a key={slug} href={`/blog/${slug}`} className="overflow-hidden rounded-xl border border-white/10 bg-[#141418] transition-colors hover:border-[#E60023]/40"><img src={`/images/blog/${slug}.svg`} alt={coverAlt} width="1200" height="675" loading="lazy" decoding="async" className="aspect-video w-full border-b border-white/10 object-cover"/><div className="p-5"><p className="text-xs font-semibold text-zinc-400">{category} · {time}</p><h3 className="mt-3 text-base font-bold leading-snug text-white">{title}</h3><p className="mt-3 text-xs text-zinc-500">{date}</p></div></a>)}</div></section>
+        <section className="mt-14"><div className="flex items-end justify-between gap-4"><h2 className="text-2xl font-bold text-white">{copy.blogTitle}</h2><a href="/blog" className="text-sm font-semibold text-zinc-300 hover:text-white">{copy.blogLink} <ArrowRight aria-hidden="true" className="ml-1 inline size-4" /></a></div><div className="mt-5 grid gap-3 md:grid-cols-3">{blogCards.map((guide) => <a key={guide.routePath || guide.slug} href={guide.routePath || `/blog/${guide.slug}`} className="overflow-hidden rounded-xl border border-white/10 bg-[#141418] transition-colors hover:border-[#E60023]/40"><img src={guide.image || `/images/blog/${guide.slug}.svg`} alt={guide.coverAlt || guide.title} width="1200" height="675" loading="lazy" decoding="async" className="aspect-video w-full border-b border-white/10 object-cover"/><div className="p-5"><p className="text-xs font-semibold text-zinc-400">{guide.category} · {guide.readTime}{guide.english && <span className="ml-1 text-zinc-500">(EN)</span>}</p><h3 className="mt-3 text-base font-bold leading-snug text-white">{guide.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">{guide.excerpt}</p><p className="mt-3 text-xs text-zinc-500">{guide.date}</p></div></a>)}</div></section>
 
         <section id="faq" className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.faqTitle}</h2><div className="mt-5 divide-y divide-white/10 border-y border-white/10">{copy.faqs.map(([question, answer]) => <details key={question} className="group py-4"><summary className="cursor-pointer list-none text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">{question}<span className="float-right text-zinc-400 group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{answer}</p></details>)}</div></section>
       </main>
 
-      <footer className="border-t border-white/10 bg-[#0A0A0C]"><div className="mx-auto max-w-6xl px-4 py-10 sm:px-6"><div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1fr_2fr]">
-        <div><a href="/" className="flex items-center gap-2 text-lg font-bold text-white"><span className="flex size-7 items-center justify-center rounded-lg bg-[#E60023] text-xs">KP</span>KikPin</a><p className="mt-3 max-w-xs text-sm leading-relaxed text-zinc-500">A small, independently built tool for saving public Pinterest media.</p><p className="mt-3 text-xs text-zinc-500">Built &amp; maintained by an indie developer · <a className="underline underline-offset-4 hover:text-zinc-300" href="mailto:support@kikpin.me">support@kikpin.me</a></p><a href={trustpilotUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-zinc-200 hover:border-[#00B67A]/50"><span aria-hidden="true" className="text-[#00B67A]">★</span>Review us on Trustpilot</a><a href="https://newtool.site/item/kikpin?utm_source=kikpin.me" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex w-fit rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label="Featured on NewTool.site"><img src="https://newtool.site/badges/newtool-light.svg" alt="Featured on NewTool.site" width={160} height={54} loading="lazy" decoding="async" className="h-[54px] w-[160px]" /></a></div>
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">{[[copy.footerTools, [['Video Downloader', '/pinterest-video-downloader'], ['Image Downloader', '/pinterest-image-downloader'], ['GIF Downloader', '/pinterest-gif-downloader'], ['Story Downloader', '/pinterest-story-downloader'], ['Carousel Downloader', '/pinterest-carousel-downloader'], ['Idea Pin Downloader', '/pinterest-idea-pin-downloader'], ['Browser Extension', '/extension'], ['Creator Tools', '/tools']]], [copy.footerResources, [['Blog', '/blog'], ['Guides', '/how-to-download-pinterest-videos'], ['Pinterest download safety guide', '/blog/is-it-legal-safe-to-download-pinterest-videos'], ['Supported URLs', '/supported-urls'], ['Compare', '/compare'], ['Glossary', '/glossary'], ['Pricing', '/pricing'], ['FAQ', '/#faq']]], [copy.footerCompany, [['Why Us', '/why-kikpin'], ['Contact', '/contact'], ['Terms', '/terms'], ['Privacy', '/privacy']]]].map(([heading, links]) => <nav key={heading} aria-label={heading}><h2 className="text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-300">{heading}</h2><ul className="mt-4 grid gap-3">{links.map(([label, href]) => <li key={href}><a href={href} className="text-xs text-zinc-500 hover:text-white">{label}</a></li>)}</ul></nav>)}</div>
-      </div><div className="mt-9 border-t border-white/10 pt-5"><p className="text-xs text-zinc-500">© 2026 KikPin. All rights reserved. KikPin is independent and not affiliated with Pinterest.</p><nav aria-label={copy.footerLanguage} className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs">{languages.map((language) => <a key={language.code} lang={language.code} href={language.href} className={`underline-offset-4 hover:text-white ${language.code === locale ? 'text-white' : 'text-zinc-500'}`}>{language.native}</a>)}</nav><nav aria-label="Site hubs" className="mt-3 flex flex-wrap gap-x-3 gap-y-2 text-xs text-zinc-500"><a href="/compare">Compare Hub</a><span>·</span><a href="/#faq">FAQ</a><span>·</span><a href="/glossary">Glossary Hub</a><span>·</span><a href="/how-to-download-pinterest-videos">Guides Hub</a><span>·</span><a href="/pinterest-video-downloader">Tools</a></nav><p className="mt-3 flex items-center gap-2 text-xs text-zinc-600"><ShieldCheck aria-hidden="true" className="size-3.5" />Save only content you own or have permission to use.</p><div className="mt-4 flex flex-wrap items-center gap-4"><a href="https://dofollow.tools" target="_blank" rel="noopener noreferrer" aria-label="Featured on Dofollow.Tools"><img src="https://dofollow.tools/badge/badge_dark.svg" alt="Featured on Dofollow.Tools" width="200" height="54" /></a><a href="https://openhunts.com" target="_blank" rel="noopener noreferrer" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style={{ width: '195px', height: 'auto' }} width="486" /></a><a href="https://www.saashub.com/kikpin?utm_source=badge&utm_campaign=badge&utm_content=kikpin&badge_variant=color&badge_kind=approved" target="_blank" rel="noopener noreferrer" aria-label="KikPin badge on SaaSHub" className="inline-flex max-w-fit rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"><img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="KikPin badge" style={{ maxWidth: 150 }} loading="lazy" /></a></div></div></div></footer>
-      <a href="/contact" aria-label="Contact KikPin support" className="fixed bottom-5 right-5 z-40 flex size-12 items-center justify-center rounded-full border border-[#E60023] bg-[#E60023] text-white transition-colors hover:bg-[#c9001f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"><span aria-hidden="true" className="text-lg">↗</span></a>
+      <SiteFooter locale={locale} />
     </div>
   );
 }

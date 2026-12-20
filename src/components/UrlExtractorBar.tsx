@@ -34,6 +34,7 @@ interface UrlExtractorBarProps {
   onSubmit: (urlOverride?: string) => void;
   onPasteClick: () => void;
   onClear: () => void;
+  pathname?: string;
 }
 
 export const UrlExtractorBar = memo(function UrlExtractorBar({
@@ -44,8 +45,16 @@ export const UrlExtractorBar = memo(function UrlExtractorBar({
   onSubmit,
   onPasteClick,
   onClear,
+  pathname = '/',
 }: UrlExtractorBarProps) {
   const isLoading = status === 'loading';
+  const sampleOptions = pathname === '/pinterest-video-downloader'
+    ? SAMPLE_PIN_OPTIONS.filter((sample) => sample.label === 'Sample Video Pin')
+    : pathname === '/pinterest-image-downloader'
+      ? SAMPLE_PIN_OPTIONS.filter((sample) => sample.label === 'Sample HD Image')
+      : pathname === '/'
+        ? SAMPLE_PIN_OPTIONS
+        : [];
 
   const handleFormSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -126,21 +135,23 @@ export const UrlExtractorBar = memo(function UrlExtractorBar({
         </p>
       )}
 
-      {/* Sample clickable test triggers */}
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="w-full sm:w-auto text-xs font-medium text-zinc-500 sm:mr-1">Try a sample:</span>
-        {SAMPLE_PIN_OPTIONS.map((sample) => (
-          <button
-            key={sample.label}
-            type="button"
-            disabled={isLoading}
-            onClick={() => onSubmit(sample.url)}
-            className="min-h-[36px] rounded-lg border border-white/10 bg-[#141418] px-3 py-1.5 text-xs font-medium text-zinc-300 whitespace-nowrap transition-colors hover:border-white/25 hover:bg-[#1C1C22] hover:text-white disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] cursor-pointer"
-          >
-            {sample.label}
-          </button>
-        ))}
-      </div>
+      <p className="mt-2 text-xs text-zinc-500">Examples: <span className="font-mono">pinterest.com/pin/…</span> or <span className="font-mono">pin.it/…</span></p>
+      {sampleOptions.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="w-full text-xs font-medium text-zinc-500 sm:w-auto sm:mr-1">Try a sample:</span>
+          {sampleOptions.map((sample) => (
+            <button
+              key={sample.label}
+              type="button"
+              disabled={isLoading}
+              onClick={() => onSubmit(sample.url)}
+              className="min-h-[36px] rounded-lg border border-white/10 bg-[#141418] px-3 py-1.5 text-xs font-medium text-zinc-300 whitespace-nowrap transition-colors hover:border-white/25 hover:bg-[#1C1C22] hover:text-white disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] cursor-pointer"
+            >
+              {sample.label}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 });

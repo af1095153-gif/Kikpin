@@ -29,6 +29,22 @@ import SeoLandingSection from './components/SeoLandingSection';
 import { SiteFooter, ToolLinks } from './components/ToolLinks';
 import { LatestBlog, TrustpilotBadge } from './components/BlogContent';
 
+function getFriendlyExtractionError(payload: { code?: string; error?: string }, status: number) {
+  if (payload.code === 'UPSTREAM_RATE_LIMIT' || status === 429) {
+    return 'Pinterest temporarily limited requests. Wait a moment and retry.';
+  }
+  if (payload.code === 'PRIVATE_OR_RESTRICTED_PIN' || payload.code === 'PIN_NOT_FOUND') {
+    return 'This Pin is private, deleted, or unavailable. KikPin can only process public Pins.';
+  }
+  if (payload.code === 'INVALID_URL' || payload.code === 'UNSUPPORTED_HOST') {
+    return 'Enter a valid public Pinterest Pin URL or pin.it link.';
+  }
+  if (payload.code === 'UPSTREAM_FETCH_ERROR' || status >= 500) {
+    return 'Pinterest could not be reached right now. Please wait a moment and retry.';
+  }
+  return payload.error || `Failed to extract Pin media (HTTP ${status}).`;
+}
+
 export default function App({ pathname = '/' }: { pathname?: string }) {
   const seoPage = getSeoPage(pathname);
   const [urlInput, setUrlInput] = useState('');
@@ -75,9 +91,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
       if (!response.ok) {
         setStatus('error');
         setResult(null);
-        setErrorMessage(
-          payload?.error || `Failed to extract Pin media (HTTP ${response.status}).`,
-        );
+        setErrorMessage(getFriendlyExtractionError(payload || {}, response.status));
         return;
       }
 
@@ -187,6 +201,27 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
 
             <BrowserExtensionSection />
 
+            <section aria-labelledby="extension-steps-heading" className="mt-10 border-t border-white/10 pt-10">
+              <div className="max-w-2xl">
+                <h2 id="extension-steps-heading" className="text-xl font-bold text-white sm:text-2xl">Send a Pin to KikPin in three steps</h2>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">The extension reads only the active tab after you choose the action. You stay in control of the link sent to KikPin.</p>
+              </div>
+              <div className="mt-6 grid gap-4 md:grid-cols-[1fr_1fr]">
+                <ol className="grid gap-3 sm:grid-cols-3 md:grid-cols-1">
+                  {[
+                    ['Open a public Pin', 'Navigate to a public Pinterest Pin in your browser.'],
+                    ['Open the KikPin popup', 'The add-on detects the current Pinterest Pin in the active tab.'],
+                    ['Tap Download in HD', 'KikPin opens in a new tab with that Pin link ready to extract.'],
+                  ].map(([title, description]) => <li key={title} className="rounded-xl border border-white/10 bg-[#141418] p-4"><h3 className="text-sm font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p></li>)}
+                </ol>
+                <div aria-label="Extension preview" className="rounded-xl border border-white/10 bg-[#111114] p-4">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3"><span className="text-sm font-bold text-white">KikPin</span><span className="text-xs text-zinc-500">Pinterest Pin detected</span></div>
+                  <div className="mt-4 rounded-lg border border-white/10 bg-[#1A1A20] p-3"><p className="truncate text-xs text-zinc-400">pinterest.com/pin/…</p><div className="mt-3 flex min-h-10 items-center justify-center rounded-lg bg-[#E60023] px-3 text-sm font-semibold text-white">Download in HD</div></div>
+                  <p className="mt-3 text-xs leading-relaxed text-zinc-500">The preview is illustrative; the installed add-on supplies the one-click action.</p>
+                </div>
+              </div>
+            </section>
+
             <section aria-labelledby="extension-privacy-heading" className="mt-10 border-t border-white/10 pt-10">
               <div className="max-w-2xl">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#FF7182]">Privacy first</p>
@@ -222,7 +257,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
           <p className="mt-3.5 max-w-2xl text-base leading-relaxed text-zinc-400">
             {seoPage?.lead || (
               <>
-                Save public Pinterest videos, Idea Pins with source audio, GIFs, carousels, and HD images—in original 1080p, 2K, or 4K quality when available. Made for creators, video editors, craft sellers, and board curators: no added watermark, pop-up ads, or account required.
+                Save public Pinterest videos, Idea Pins with source audio, GIFs, carousels, and HD images in the source quality Pinterest provides, such as 720p or 1080p, with higher resolutions only when available. No added watermark, pop-up ads, or account required.
               </>
             )}
           </p>
@@ -238,6 +273,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
               }}
               onSubmit={runExtraction}
               onPasteClick={handlePasteFromClipboard}
+              pathname={pathname}
               onClear={handleClear}
             />
           </div>
@@ -261,13 +297,13 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
         {!seoPage && <SustainabilitySection />}
         {!seoPage && <BrowserExtensionSection />}
 
-        <LatestUpdatesSection />
-        <DeviceGuidesSection />
+        {!seoPage && <LatestUpdatesSection />}
+        {!seoPage && <DeviceGuidesSection />}
 
         {seoPage && <SeoLandingSection page={seoPage} />}
 
-        <HowToSection />
-        <SupportedFormatsSection />
+        {!seoPage && <HowToSection />}
+        {!seoPage && <SupportedFormatsSection />}
 
         <RecentHistorySection
           items={history}
