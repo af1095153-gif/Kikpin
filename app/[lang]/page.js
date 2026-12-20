@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import LocalizedHome from '../../src/LocalizedHome';
+import { cms } from '../../lib/cms';
 import { languages, locales, getLocaleCopy } from '../../lib/i18n.js';
 
 const siteUrl = 'https://kikpin.me';
@@ -27,5 +28,9 @@ export async function generateMetadata({ params }) {
 export default async function LocalizedHomePage({ params }) {
   const { lang } = await params;
   if (!locales.includes(lang) || lang === 'en') notFound();
-  return <LocalizedHome locale={lang} />;
+  const entries = await cms.getEntries('blog');
+  const localizedGuides = entries
+    .filter(({ data }) => data.status === 'published' && data.locale === lang && data.routePath)
+    .map(({ slug, title, data }) => ({ slug, title, category: data.category, readTime: data.readTime, excerpt: data.excerpt, date: data.date, coverAlt: data.coverAlt, image: data.image, routePath: data.routePath }));
+  return <LocalizedHome locale={lang} localizedGuides={localizedGuides} />;
 }

@@ -2,16 +2,45 @@ import { Check, ShieldCheck, Zap } from 'lucide-react';
 import { InfoPageShell } from './InfoPageShell';
 
 const comparisons = [
-  ['Pop-up ads', 'No pop-ups or fake download buttons', 'Interruptions may vary'],
-  ['Browser extension permissions', 'Manifest V3 · activeTab-only for Edge add-on', 'Permissions vary by extension'],
-  ['Idea Pin audio', 'Source audio retained when Pinterest provides it', 'Audio availability varies'],
-  ['Source quality', 'Original available quality: 1080p, 2K, or 4K when supplied', 'Quality handling varies'],
-  ['Account or login', 'No account or login required', 'Sign-up requirements vary'],
-  ['Added watermark', 'No watermark added to source media', 'Policies vary'],
+  ['Pop-up ads and download buttons', 'KikPin has 0 pop-up ads, 0 redirects, and 0 fake download buttons in the download flow.', 'There is no category-wide standard. Check the exact site flow and avoid buttons that do not clearly identify the file they download.'],
+  ['Browser extension access', 'The Manifest V3 extension requests activeTab only; it does not declare broad host permissions.', 'Permissions are defined by each extension. Review the store listing before installing.'],
+  ['Remote executable code', 'The extension ships its popup code with the add-on and does not load remote scripts.', 'Review each publisher’s package and store disclosures; implementation differs.'],
+  ['Idea Pin audio', 'The downloaded video keeps audio only when Pinterest includes an audio track in its source.', 'Audio retention depends on the source file and the specific tool’s handling.'],
+  ['Source resolution', 'KikPin selects an exposed source variant and does not upscale lower-resolution files.', 'A resolution promise is meaningful only when tied to the actual Pin source; inspect the output dimensions.'],
+  ['Creator tools and uploads', 'Image resizing, color extraction, safe-zone preview, and WebP conversion run locally in browser Canvas.', 'Upload and processing practices depend on the specific tool; check its privacy notice.'],
+  ['Account and watermark', 'No KikPin account is required; KikPin does not add a watermark.', 'Account requirements and watermark behavior are product-specific.'],
 ];
 
 export function ComparePage() {
-  return <InfoPageShell eyebrow="Compare" title="A cleaner way to save public Pinterest media" description="See how KikPin approaches the everyday download workflow, privacy, and source quality compared with typical ad-heavy downloaders."><div className="max-w-none"><div className="overflow-x-auto rounded-2xl border border-white/10"><table className="w-full min-w-[650px] text-left text-sm"><caption className="sr-only">Comparison of KikPin and typical ad-heavy downloaders</caption><thead className="bg-white/[0.04] text-xs uppercase tracking-wide text-zinc-400"><tr><th className="px-5 py-4">What matters</th><th className="px-5 py-4 text-white">KikPin</th><th className="px-5 py-4">Typical ad-heavy downloaders</th></tr></thead><tbody className="divide-y divide-white/10">{comparisons.map(([item, ours, others]) => <tr key={item}><th scope="row" className="px-5 py-4 font-semibold text-white">{item}</th><td className="px-5 py-4 text-zinc-300"><Check className="mr-2 inline size-4 text-[#00B67A]"/>{ours}</td><td className="px-5 py-4 text-zinc-500">{others}</td></tr>)}</tbody></table></div><p className="mt-3 text-xs text-zinc-500">Other services differ; review their individual permissions, features, and privacy policies.</p><div className="mt-8 rounded-2xl border border-[#E60023]/20 bg-[#E60023]/[0.06] p-6"><h2 className="text-lg font-bold text-white">Try a focused workflow</h2><p className="mt-2 text-sm text-zinc-400">Paste a public Pin URL and review the media Pinterest makes available.</p><a href="/#downloader" className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-[#E60023] px-4 text-sm font-semibold text-white hover:bg-[#c9001f]">Open KikPin</a></div></div></InfoPageShell>;
+  return (
+    <InfoPageShell eyebrow="Compare" title="Compare Pinterest download workflows" description="A documented feature-by-feature review of KikPin alongside the specific checks to make before using another downloader. Third-party tools differ, so no category-wide claims are presented as competitor audits.">
+      <div className="max-w-none space-y-8">
+        <section aria-labelledby="comparison-table-heading">
+          <h2 id="comparison-table-heading" className="sr-only">KikPin and other downloader features</h2>
+          <div className="overflow-x-auto rounded-2xl border border-white/10">
+            <table className="w-full min-w-[720px] text-left text-sm">
+              <caption className="sr-only">Implementation details for KikPin and product-specific questions to check in other downloaders</caption>
+              <thead className="bg-white/[0.04] text-xs uppercase tracking-wide text-zinc-400"><tr><th scope="col" className="px-5 py-4">Feature</th><th scope="col" className="px-5 py-4 text-white">KikPin implementation</th><th scope="col" className="px-5 py-4">What to verify elsewhere</th></tr></thead>
+              <tbody className="divide-y divide-white/10">{comparisons.map(([item, ours, others]) => <tr key={item}><th scope="row" className="px-5 py-4 font-semibold text-white">{item}</th><td className="px-5 py-4 text-zinc-300"><Check className="mr-2 inline size-4 text-[#00B67A]" />{ours}</td><td className="px-5 py-4 text-zinc-400">{others}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="tradeoffs-heading" className="space-y-4">
+          <h2 id="tradeoffs-heading" className="text-2xl font-bold text-white">Honest trade-offs: when another option makes sense</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+<article className="rounded-2xl border border-white/10 bg-[#141418] p-5"><h3 className="text-lg font-bold text-white">When Pinterest’s own Save or Download is better</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">Use Pinterest’s built-in Save action to organize a Pin on a board while keeping the original attribution and platform context. If the creator has enabled Pinterest’s native video download, that is the direct first-party option and may include the creator watermark.</p></article>
+          <article className="rounded-2xl border border-white/10 bg-[#141418] p-5"><h3 className="text-lg font-bold text-white">When a bulk board tool is better</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">If you need to archive or reorganize many Pins at once, a purpose-built bulk board manager may fit better than a one-Pin-at-a-time downloader. Confirm its permissions, export format, and terms before granting account access.</p></article>
+          </div>
+        </section>
+        <section aria-labelledby="comparison-sources-heading" className="rounded-2xl border border-white/10 bg-[#111114] p-5">
+          <h2 id="comparison-sources-heading" className="text-base font-bold text-white">Evidence and scope</h2>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400">KikPin-specific claims above are checked against the published extension manifest, shipped extension files, and in-browser tool implementations in this project. No named competitor was independently audited; third-party cells describe the questions to verify rather than inventing category-wide statistics.</p>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm"><li><a className="underline underline-offset-4 text-zinc-200 hover:text-white" href="/extension">KikPin extension details</a></li><li><a className="underline underline-offset-4 text-zinc-200 hover:text-white" href="https://microsoftedge.microsoft.com/addons/detail/kikpin-pinterest-video-/kpgnbgodaeeapgnahngpaoijkonoboae" target="_blank" rel="noopener noreferrer">Microsoft Edge Add-ons listing</a></li><li><a className="underline underline-offset-4 text-zinc-200 hover:text-white" href="https://addons.mozilla.org/addon/kikpin-pinterest-downloader/" target="_blank" rel="noopener noreferrer">Mozilla Firefox Add-ons listing</a></li><li><a className="underline underline-offset-4 text-zinc-200 hover:text-white" href="/tools">Local creator tools</a></li><li><a className="underline underline-offset-4 text-zinc-200 hover:text-white" href="https://help.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest Help Center</a></li></ul>
+        </section>
+        <div className="rounded-2xl border border-[#E60023]/20 bg-[#E60023]/[0.06] p-6"><h2 className="text-lg font-bold text-white">Try a focused workflow</h2><p className="mt-2 text-sm text-zinc-400">Paste a public Pin URL and review the media Pinterest makes available.</p><a href="/#downloader" className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-[#E60023] px-4 text-sm font-semibold text-white hover:bg-[#c9001f]">Open KikPin</a></div>
+      </div>
+    </InfoPageShell>
+  );
 }
 
 export function WhyPage() {

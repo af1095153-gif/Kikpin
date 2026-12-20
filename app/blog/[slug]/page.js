@@ -1,19 +1,66 @@
 import { notFound } from 'next/navigation';
+import { cms } from '../../../lib/cms';
 import { BlogArticle, guides } from '../../../src/components/BlogContent';
+import { CmsBlogArticle } from '../../../src/components/CmsBlogArticle';
 import { InfoPageShell } from '../../../src/components/InfoPageShell';
 
-export function generateStaticParams() {
-  return guides.map(({ slug }) => ({ slug }));
+const site = 'https://kikpin.me';
+
+export async function generateStaticParams() {
+  const entries = await cms.getEntries('blog');
+  const slugs = new Set([
+    ...guides.map(({ slug }) => slug),
+    ...entries.filter(({ data }) => data.status === 'published' && data.locale === 'en').map(({ slug }) => slug),
+  ]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  const entry = await cms.getEntry('blog', slug);
+  const publishedEntry = entry?.data.status === 'published' && entry.data.locale === 'en' ? entry : null;
   const guide = guides.find((item) => item.slug === slug);
-  return guide ? { title: `${guide.title} | KikPin Blog`, description: guide.metaDescription || guide.excerpt, alternates: { canonical: `https://kikpin.me/blog/${slug}` }, openGraph: { title: guide.title, description: guide.metaDescription || guide.excerpt, type: 'article', url: `https://kikpin.me/blog/${slug}`, images: [{ url: `https://kikpin.me/images/blog/${slug}.svg`, width: 1200, height: 675, alt: guide.coverAlt }], publishedTime: guide.datePublished, modifiedTime: guide.dateModified || guide.datePublished }, twitter: { card: 'summary_large_image', title: guide.title, description: guide.metaDescription || guide.excerpt, images: [`https://kikpin.me/images/blog/${slug}.svg`] } } : {};
+  if (!publishedEntry && !guide) return {};
+
+  const translations = (await cms.getEntries('blog')).filter(({ data }) => data.status === 'published' && data.translationOf === slug && data.routePath);
+  const languages = Object.fromEntries(translations.map(({ data }) => [data.locale, `${site}${data.routePath}`]));
+  const canonical = `${site}/blog/${slug}`;
+  if (publishedEntry) {
+    const { data } = publishedEntry;
+    return {
+      title: `${publishedEntry.title} | KikPin Blog`,
+      description: data.metaDescription || data.description || data.excerpt,
+alternates: { canonical, ...(Object.keys(languages).length ? { languages: { en: canonical, ...languages, 'x-default': canonical } } : {}) },
+      openGraph: {
+        title: publishedEntry.title,
+        description: data.metaDescription || data.description || data.excerpt,
+        type: 'article',
+        url: canonical,
+        images: data.image ? [{ url: `${site}${data.image}`, width: 1200, height: 675, alt: data.coverAlt || publishedEntry.title }] : undefined,
+        publishedTime: data.date,
+        modifiedTime: data.date,
+      },
+      twitter: { card: 'summary_large_image', title: publishedEntry.title, description: data.metaDescription || data.description || data.excerpt, images: data.image ? [`${site}${data.image}`] : undefined },
+    };
+  }
+
+  return {
+    title: `${guide.title} | KikPin Blog`,
+    description: guide.metaDescription || guide.excerpt,
+    alternates: { canonical, ...(Object.keys(languages).length ? { languages: { en: canonical, ...languages, 'x-default': canonical } } : {}) },
+    openGraph: { title: guide.title, description: guide.metaDescription || guide.excerpt, type: 'article', url: canonical, images: [{ url: `${site}/images/blog/${slug}.svg`, width: 1200, height: 675, alt: guide.coverAlt }], publishedTime: guide.datePublished, modifiedTime: guide.dateModified || guide.datePublished },
+    twitter: { card: 'summary_large_image', title: guide.title, description: guide.metaDescription || guide.excerpt, images: [`${site}/images/blog/${slug}.svg`] },
+  };
 }
 
 export default async function BlogArticlePage({ params }) {
   const { slug } = await params;
+  const entry = await cms.getEntry('blog', slug);
+  if (entry?.data.status === 'published' && entry.data.locale === 'en') {
+    const canonicalUrl = `${site}/blog/${slug}`;
+    return <InfoPageShell eyebrow={entry.data.category} showIntro={false}><CmsBlogArticle entry={entry} canonicalUrl={canonicalUrl} /></InfoPageShell>;
+  }
+
   const guide = guides.find((item) => item.slug === slug);
   if (!guide) notFound();
   return <InfoPageShell eyebrow={guide.category} title={guide.title} description={guide.intro} showIntro={false}><BlogArticle slug={slug} /></InfoPageShell>;

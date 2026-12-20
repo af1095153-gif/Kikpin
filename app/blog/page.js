@@ -1,3 +1,4 @@
+import { cms } from '../../lib/cms';
 import { BlogIndex } from '../../src/components/BlogContent';
 import { InfoPageShell } from '../../src/components/InfoPageShell';
 
@@ -7,6 +8,10 @@ export const metadata = {
   alternates: { canonical: 'https://kikpin.me/blog' },
 };
 
-export default function BlogPage() {
-  return <InfoPageShell eyebrow="KikPin blog · Guides and answers" title="Pinterest download guides" description="Clear, practical answers for saving public Pinterest media, understanding formats, and troubleshooting downloads."><BlogIndex /></InfoPageShell>;
+export default async function BlogPage() {
+  const entries = await cms.getEntries('blog');
+  const cmsGuides = entries
+    .filter(({ data }) => data.status === 'published' && data.locale === 'en')
+    .map(({ slug, title, data }) => ({ slug, title, category: data.category, readTime: data.readTime, excerpt: data.excerpt, date: data.date, coverAlt: data.coverAlt, image: data.image }));
+  return <InfoPageShell eyebrow="KikPin blog · Guides and answers" title="Pinterest download guides" description="Clear, practical answers for saving public Pinterest media, understanding formats, and troubleshooting downloads."><BlogIndex cmsGuides={cmsGuides} /></InfoPageShell>;
 }

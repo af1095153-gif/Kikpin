@@ -29,7 +29,7 @@ export function WhyKikPinSection() {
     {
       title: 'Format fidelity, from the source',
       description:
-        'Resolve pin.it short links, keep Idea Pin audio when Pinterest provides it, and download the original source quality up to 1080p, 2K, or 4K when available.',
+        'Resolve pin.it short links, keep Idea Pin audio when Pinterest provides it, and save the original source quality Pinterest makes available—without artificial upscaling.',
     },
   ];
 

@@ -7,7 +7,7 @@ import { copyToClipboard } from './clipboard';
 const fields = [
   { id: 'title', label: 'Pin Title', limit: 100, rows: 2, note: 'The first 40 characters are most likely to appear in feeds and search.' },
   { id: 'description', label: 'Pin Description', limit: 500, rows: 4, note: 'Write a clear description that adds context to your Pin.' },
-  { id: 'bio', label: 'Profile Bio', limit: 160, rows: 3, note: 'Introduce your account in a concise, easy-to-scan way.' },
+  { id: 'bio', label: 'Profile Bio', limit: 500, rows: 3, note: 'Introduce your account in a concise, easy-to-scan way.' },
   { id: 'board', label: 'Board Name', limit: 50, rows: 2, note: 'Keep your board title specific and easy to understand.' },
 ];
 
@@ -36,6 +36,7 @@ export function CharacterCounter() {
             <textarea id={`counter-${field.id}`} value={value} onChange={(event) => setValues((previous) => ({ ...previous, [field.id]: event.target.value }))} rows={field.rows} placeholder={`Write your ${field.label.toLowerCase()}…`} className="mt-4 w-full resize-y rounded-xl border border-white/10 bg-[#0B0B0E] px-4 py-3 text-sm leading-relaxed text-white placeholder:text-zinc-600 focus:border-[#E60023] focus:outline-none focus:ring-2 focus:ring-[#E60023]/30" />
             <div className="mt-4 flex items-baseline justify-between gap-3"><p className={`text-sm font-semibold ${overLimit ? 'text-rose-300' : 'text-zinc-200'}`} aria-live="polite">{count} / {field.limit} characters</p><p className="text-xs text-zinc-500">{words} {words === 1 ? 'word' : 'words'}</p></div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label={`${field.label} character limit`} aria-valuemin={0} aria-valuemax={field.limit} aria-valuenow={Math.min(count, field.limit)}><div className={`h-full rounded-full transition-[width] ${overLimit ? 'bg-rose-500' : 'bg-[#E60023]'}`} style={{ width: `${progress}%` }} /></div>
+            {field.id === 'description' && <div className="mt-4 rounded-lg border border-white/10 bg-[#0B0B0E] p-3"><p className="text-xs font-semibold text-zinc-300">Feed preview · 50-character cutoff</p><p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-zinc-200"><span className="rounded-sm bg-[#E60023]/30">{Array.from(value).slice(0, 50).join('') || 'Your first 50 characters appear here.'}</span>{Array.from(value).length > 50 && <><span className="text-zinc-500">{Array.from(value).slice(50).join('')}</span><span className="font-medium text-zinc-400"> …See more</span></>}</p></div>}
             <p className="mt-3 text-xs leading-relaxed text-zinc-500">{field.id === 'title' && <><span className="font-semibold text-zinc-300">First 40 preview:</span> {Array.from(value).slice(0, 40).join('') || 'Your title preview will appear here.'}<br /></>}{field.note}</p>
           </article>
         );

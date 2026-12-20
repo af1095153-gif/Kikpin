@@ -30,7 +30,7 @@ const sameAs = [
   'https://www.crunchbase.com/organization/kikpin',
   'https://www.saashub.com/kikpin',
 ];
-const structuredDescription = 'Free, watermark-free Pinterest video (1080p/4K), Idea Pin with audio, GIF, carousel & HD image downloader.';
+const structuredDescription = 'Free Pinterest video, Idea Pin, GIF, carousel, and image downloader that preserves the source quality Pinterest provides, with no added watermark.';
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [

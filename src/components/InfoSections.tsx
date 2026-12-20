@@ -23,7 +23,7 @@ export function HowToSection() {
 
 export function WhoUsesKikPinSection() {
   const audiences = [
-    { title: 'Pinterest Creators', description: 'Save public video clips, Idea Pins, and carousel assets in original HD, 2K, or 4K quality for editing and inspiration.' },
+    { title: 'Pinterest Creators', description: 'Save public video clips, Idea Pins, and carousel assets in the original source quality Pinterest provides for editing and inspiration.' },
     { title: 'Video Editors', description: 'Download clean, watermark-free MP4 reference clips and short-form video inspiration in seconds.' },
     { title: 'Craft Sellers & DIY Makers', description: 'Keep project tutorials, visual instructions, and handmade product ideas saved offline.' },
     { title: 'Pinterest Board Curators', description: 'Archive themed multi-image carousels, animated GIFs, and high-resolution Pin collections locally.' },
@@ -54,7 +54,7 @@ export function LatestUpdatesSection() {
   const updates = [
     { version: 'v1.2', text: 'Manifest V3 Microsoft Edge extension with activeTab-only permissions and one-click downloads.' },
     { version: 'v1.1', text: 'Idea Pin audio support when provided by the source, plus a pin.it short-link resolver.' },
-    { version: 'v1.0', text: 'Core Pinterest video and image downloader with source-quality HD and 2K/4K extraction when available.' },
+    { version: 'v1.0', text: 'Core Pinterest video and image downloader that preserves the available source quality.' },
   ];
 
   return (
@@ -169,19 +169,19 @@ export function SupportedFormatsSection() {
   const formats = [
     {
       icon: Film,
-      title: '01. HD Video Pins',
+      title: 'Original MP4 With Source Audio',
       description:
-        'Extracts direct 720p and 1080p MP4 streams via JSON-LD, __PWS_DATA__, and HLS-to-MP4 conversion with audio intact.',
+        'Download public video Pins as MP4 in the source quality Pinterest provides, with source audio when it is included.',
     },
     {
       icon: Layers,
-      title: '02. Multi-Slide Idea Pins',
+      title: 'Idea Pin Clips and Slides',
       description:
-        'Parses story_pin_data carousels so every individual video clip and high-resolution slide can be previewed and saved.',
+        'Preview and save the individual clips and image slides Pinterest makes available from public multi-page Idea Pins.',
     },
     {
       icon: ImageIcon,
-      title: '03. Original HD Images',
+      title: 'Original Images, No Added Watermark',
       description:
         'Resolves full-size originals and 736px assets cleanly—including shortened pin.it and mobile share links with tracking stripped.',
     },
@@ -215,6 +215,10 @@ export function SupportedFormatsSection() {
           );
         })}
       </div>
+      <details className="mt-6 rounded-xl border border-white/10 bg-[#141418] p-5">
+        <summary className="cursor-pointer text-sm font-semibold text-zinc-200">How It Works (For Developers)</summary>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">The extractor checks public Pin metadata and permitted media sources, including JSON-LD, __PWS_DATA__, and story_pin_data. When a supported HLS source can be resolved to an MP4, it keeps the available source audio. Unavailable or private media is not bypassed.</p>
+      </details>
     </section>
   );
 }

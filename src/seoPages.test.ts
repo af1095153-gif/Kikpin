@@ -8,10 +8,10 @@ import { GET as getSitemap } from '../app/sitemap.xml/route.js';
 const expectedPages = [
   {
     route: '/pinterest-video-downloader',
-    title: 'Pinterest Video Downloader — Download 1080p HD MP4 (No Watermark) | KikPin',
+    title: 'Pinterest Video Downloader — Save Available Source-Quality MP4 | KikPin',
     description:
-      'Download public Pinterest videos in 1080p HD MP4 free with KikPin. Works with pin.it short links on Android, iPhone, Windows, and Mac—no app or watermark.',
-    h1: 'Pinterest Video Downloader (1080p HD)',
+      'Download public Pinterest videos as MP4 in the original source quality available from Pinterest. Works with pin.it links on Android, iPhone, and desktop—no app or added watermark.',
+    h1: 'Pinterest Video Downloader (Original Source Quality)',
   },
   {
     route: '/pinterest-image-downloader',
@@ -43,6 +43,10 @@ const requiredSitemap = [
   ['https://kikpin.me/pinterest-gif-downloader', '0.8'],
   ['https://kikpin.me/pinterest-idea-pin-downloader', '0.8'],
   ['https://kikpin.me/extension', '0.8'],
+  ['https://kikpin.me/pinterest-thumbnail-downloader', '0.7'],
+  ['https://kikpin.me/pin-it-link-expander', '0.7'],
+  ['https://kikpin.me/tools/pinterest-safe-zone-checker', '0.7'],
+  ['https://kikpin.me/tools/pinterest-webp-to-jpg', '0.7'],
   ['https://kikpin.me/about', '0.4'],
   ['https://kikpin.me/privacy', '0.4'],
   ['https://kikpin.me/terms', '0.3'], 
@@ -138,7 +142,7 @@ test('Next route metadata includes exact titles, descriptions, and canonical URL
 });
 
 test('sitemap responds with valid XML, canonical URLs, and language alternates', async () => {
-  const response = getSitemap();
+  const response = await getSitemap();
   const xml = await response.text();
   assert.equal(response.headers.get('content-type'), 'application/xml; charset=utf-8');
   assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
@@ -195,7 +199,8 @@ test('llms.txt links to the homepage, all five tools, and the preserved guide', 
 test('homepage trust strip uses the supplied Trustpilot URL and a verified Edge listing', () => {
   const homepage = readFileSync(new URL('./LocalizedHome.jsx', import.meta.url), 'utf8');
   assert.ok(homepage.includes('https://www.trustpilot.com/review/kikpin.me'));
-  assert.ok(homepage.includes('href={trustpilotUrl}'));
+  assert.ok(homepage.includes('trustpilotUrl'));
+  assert.ok(homepage.includes('href={listing.href}'));
   assert.ok(homepage.includes('href={edgeUrl}'));
   assert.ok(!homepage.includes('saashubUrl'));
   assert.ok(!homepage.includes('[PASTE YOUR PRODUCT HUNT URL]'));

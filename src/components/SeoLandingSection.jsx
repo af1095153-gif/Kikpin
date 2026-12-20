@@ -1,11 +1,64 @@
 import FAQStructuredData from './FAQStructuredData';
 
+const formatNotes = {
+  '/pinterest-video-downloader': {
+    heading: 'Video troubleshooting and format limits',
+    works: 'Public video Pins with a source file Pinterest makes available; source audio stays when included.',
+    limits: 'Private or deleted Pins cannot be accessed. Missing source audio cannot be restored, and unsupported streams may not download.',
+    help: 'If a video is silent, preview its source and try another available source variant. On iPhone, open the downloaded MP4 in Files > Downloads, tap Share, then Save Video to Photos.',
+  },
+  '/pinterest-image-downloader': {
+    heading: 'Image troubleshooting and format limits',
+    works: 'Public image Pins and exposed carousel slides at the dimensions Pinterest provides.',
+    limits: 'Pinterest may show thumbnails as well as originals; only exposed source files are downloadable. WebP stays WebP unless converted locally.',
+    help: 'If the preview looks small, check its pixel dimensions and source URL before saving. WebP files can be converted to JPG or PNG in a browser-based image tool; no server upload is needed.',
+  },
+  '/pinterest-gif-downloader': {
+    heading: 'Animated Pin troubleshooting and format limits',
+    works: 'Animated Pins in the format Pinterest provides, including looping MP4 video.',
+    limits: 'A Pin that looks like a GIF may not be stored as a .gif file. KikPin does not convert video into a GIF unless a GIF source is available.',
+    help: 'Check the downloaded file extension. If Pinterest serves an MP4, open it in a video player; if it serves a GIF, open it in a compatible image viewer.',
+  },
+  '/pinterest-carousel-downloader': {
+    heading: 'Carousel troubleshooting and format limits',
+    works: 'Public multi-slide Pins with each image or video item Pinterest exposes.',
+    limits: 'Some slides may not be returned as separate files. Private Pins are inaccessible, and resolution is determined by the source.',
+    help: 'Copy the direct Pin share link rather than a board URL. If a slide is missing, reopen the Pin and retry; KikPin cannot recreate items Pinterest does not expose.',
+  },
+  '/pinterest-idea-pin-downloader': {
+    heading: 'Idea Pin troubleshooting and format limits',
+    works: 'Available public video clips and images from a multi-page Idea Pin.',
+    limits: 'Pinterest may omit slides or source audio. KikPin cannot restore missing clips or add audio that is not in the source video.',
+    help: 'Use the direct Idea Pin share link. If a clip has no sound, check whether Pinterest includes audio in the source. On iPhone, save the downloaded video from Files > Downloads with Share > Save Video.',
+  },
+  '/pinterest-story-downloader': {
+    heading: 'Story Pin troubleshooting and format limits',
+    works: 'Public Story Pin media that Pinterest still makes available.',
+    limits: 'Expired, private, deleted, or restricted media cannot be extracted; the source format and resolution vary.',
+    help: 'Copy the direct Story Pin share link and retry. If it no longer opens publicly on Pinterest, its source media is unavailable to KikPin.',
+  },
+};
+
 export default function SeoLandingSection({ page }) {
+  const notes = formatNotes[page.pathname];
   return (
     <section className="mt-16 border-t border-white/10 pt-12">
       <FAQStructuredData faqs={page.faqs} />
       <h2 className="text-xl font-bold tracking-[-0.01em] text-white sm:text-2xl">{page.sectionTitle}</h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">{page.sectionIntro}</p>
+      {notes && (
+        <section aria-labelledby="format-guidance-heading" className="mt-8 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
+          <h3 id="format-guidance-heading" className="text-lg font-semibold text-white">{notes.heading}</h3>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <article><h4 className="text-sm font-semibold text-zinc-200">What works</h4><p className="mt-2 text-sm leading-relaxed text-zinc-400">{notes.works}</p></article>
+            <article><h4 className="text-sm font-semibold text-zinc-200">What does not</h4><p className="mt-2 text-sm leading-relaxed text-zinc-400">{notes.limits}</p></article>
+          </div>
+          <details className="mt-4 border-t border-white/10 pt-4">
+            <summary className="cursor-pointer text-sm font-semibold text-zinc-200">Troubleshooting</summary>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">{notes.help}</p>
+          </details>
+        </section>
+      )}
       <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">{page.topics.map((topic) => <article key={topic.title} className="rounded-2xl border border-white/10 bg-[#141418] p-6"><h3 className="text-base font-semibold text-white">{topic.title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{topic.description}</p></article>)}</div>
       <section aria-labelledby="download-guide-heading" className="mt-12 border-t border-white/10 pt-10"><h2 id="download-guide-heading" className="text-xl font-bold tracking-[-0.01em] text-white sm:text-2xl">{page.guideTitle}</h2><ol className="mt-6 grid gap-4 md:grid-cols-3">{page.steps.map((step, index) => <li key={step.title} className="rounded-2xl border border-white/10 bg-[#141418] p-5"><span className="flex size-8 items-center justify-center rounded-full border border-[#E60023]/40 bg-[#E60023]/10 text-sm font-semibold text-[#FF7182]">{index + 1}</span><h3 className="mt-4 text-sm font-semibold text-white">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{step.description}</p></li>)}</ol></section>
       <section aria-labelledby="download-faq-heading" className="mt-12 border-t border-white/10 pt-10"><h2 id="download-faq-heading" className="text-xl font-bold tracking-[-0.01em] text-white sm:text-2xl">{page.faqTitle}</h2><div className="mt-5 grid gap-4 md:grid-cols-3">{page.faqs.map((faq) => <article key={faq.question} className="rounded-2xl border border-white/10 bg-[#141418] p-5"><h3 className="text-sm font-semibold leading-relaxed text-white">{faq.question}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{faq.answer}</p></article>)}</div></section>

@@ -29,6 +29,7 @@ export function MediaResultCard({
   onReset,
 }: MediaResultCardProps) {
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(0);
+  const [selectedVariantUrl, setSelectedVariantUrl] = useState<string | null>(null);
   const [downloading, setDownloading] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
@@ -114,10 +115,12 @@ export function MediaResultCard({
   const safeIndex = slides ? Math.min(selectedSlideIndex, slides.length - 1) : 0;
   const activeSlide = slides ? slides[safeIndex] : null;
 
+  const sourceVariants = result.variants || [];
+  const selectedVariant = sourceVariants.find((variant) => variant.url === (selectedVariantUrl || result.mediaUrl));
   const activeType = activeSlide ? activeSlide.type : result.type;
-  const activeMediaUrl = activeSlide ? activeSlide.mediaUrl : result.mediaUrl;
+  const activeMediaUrl = activeSlide ? activeSlide.mediaUrl : selectedVariant?.url || result.mediaUrl;
   const activeThumbUrl = activeSlide ? activeSlide.thumbnailUrl : result.thumbnailUrl;
-  const activeResolution = activeSlide ? activeSlide.resolution : result.resolution;
+  const activeResolution = activeSlide ? activeSlide.resolution : selectedVariant?.resolution || result.resolution;
 
   const proxyUrl = buildDownloadProxyUrl(activeMediaUrl, activeType);
 
@@ -162,6 +165,37 @@ export function MediaResultCard({
       } catch {
         setDownloadError('Download could not start automatically. Use "Open Raw Media Link" instead.');
       }
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  const handleDownloadCoverJpg = async () => {
+    if (!activeThumbUrl) return;
+    setDownloading(true);
+    setDownloadError(null);
+    try {
+      const response = await fetch(buildDownloadProxyUrl(activeThumbUrl, 'image'));
+      if (!response.ok) throw new Error('Could not fetch the cover image.');
+      const bitmap = await createImageBitmap(await response.blob());
+      const canvas = document.createElement('canvas');
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Your browser could not prepare the JPG.');
+      context.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      const jpgBlob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Could not convert the cover to JPG.')), 'image/jpeg', 0.94);
+      });
+      const objectUrl = URL.createObjectURL(jpgBlob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = `KikPin-cover-${Date.now()}.jpg`;
+      anchor.click();
+      URL.revokeObjectURL(objectUrl);
+    } catch (error) {
+      setDownloadError(error instanceof Error ? error.message : 'Cover JPG download failed.');
     } finally {
       setDownloading(false);
     }
@@ -273,6 +307,25 @@ export function MediaResultCard({
               {result.title}
             </h2>
 
+            {!activeSlide && sourceVariants.length > 1 && (
+              <fieldset className="mt-4">
+                <legend className="text-xs font-semibold text-zinc-400">Source quality</legend>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {sourceVariants.map((variant) => (
+                    <button
+                      key={variant.url}
+                      type="button"
+                      aria-pressed={activeMediaUrl === variant.url}
+                      onClick={() => setSelectedVariantUrl(variant.url)}
+                      className={`min-h-10 rounded-lg border px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] ${activeMediaUrl === variant.url ? 'border-[#E60023] bg-[#E60023]/15 text-white' : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/25'}`}
+                    >
+                      Source · {variant.resolution}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
             {/* Clean hairline specs row */}
             <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-white/10 py-4 text-sm">
               <div>
@@ -315,6 +368,18 @@ export function MediaResultCard({
                   </>
                 )}
               </button>
+
+              {activeType === 'video' && activeThumbUrl && (
+                <button
+                  type="button"
+                  onClick={handleDownloadCoverJpg}
+                  disabled={downloading}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-zinc-100 whitespace-nowrap transition-colors hover:bg-white/10 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]"
+                >
+                  <ImageIcon className="size-4" aria-hidden="true" />
+                  <span>Download Cover JPG</span>
+                </button>
+              )}
 
               <a
                 href={activeMediaUrl}

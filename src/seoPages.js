@@ -1,10 +1,10 @@
 export const seoPages = {
   '/pinterest-video-downloader': {
     pathname: '/pinterest-video-downloader',
-    title: 'Pinterest Video Downloader — Download 1080p HD MP4 (No Watermark) | KikPin',
+    title: 'Pinterest Video Downloader — Save Available Source-Quality MP4 | KikPin',
     description:
-      'Download public Pinterest videos in 1080p HD MP4 free with KikPin. Works with pin.it short links on Android, iPhone, Windows, and Mac—no app or watermark.',
-    h1: 'Pinterest Video Downloader (1080p HD)',
+      'Download public Pinterest videos as MP4 in the original source quality available from Pinterest. Works with pin.it links on Android, iPhone, and desktop—no app or added watermark.',
+    h1: 'Pinterest Video Downloader (Original Source Quality)',
     eyebrow: 'MP4 · HD · Public Reels',
     lead:
       'Download public Pinterest videos and reels as MP4 files in the highest source quality Pinterest provides. Paste a standard Pin URL or pin.it shortcut and save it on Android, iPhone, Windows, or Mac.',

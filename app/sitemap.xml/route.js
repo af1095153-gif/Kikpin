@@ -1,3 +1,5 @@
+import { cms } from '../../lib/cms';
+
 const site = 'https://kikpin.me';
 const lastModified = '2026-11-27';
 const languages = {
@@ -23,6 +25,8 @@ const paths = [
   ['/pinterest-idea-pin-downloader', 'weekly', 0.8],
   ['/pinterest-story-downloader', 'weekly', 0.8],
   ['/pinterest-carousel-downloader', 'weekly', 0.8],
+  ['/pinterest-thumbnail-downloader', 'weekly', 0.7, '2026-12-20'],
+  ['/pin-it-link-expander', 'weekly', 0.7, '2026-12-20'],
   ['/supported-urls', 'monthly', 0.7],
   ['/extension', 'weekly', 0.8],
   ['/about', 'monthly', 0.4],
@@ -51,20 +55,40 @@ const toolPaths = [
   ['/tools/pinterest-image-resizer', 'weekly', 0.7, '2026-11-27'],
   ['/tools/pinterest-color-palette-generator', 'weekly', 0.7, '2026-11-27'],
   ['/tools/pinterest-character-counter', 'weekly', 0.7, '2026-11-27'],
+  ['/tools/pinterest-safe-zone-checker', 'weekly', 0.7, '2026-12-20'],
+  ['/tools/pinterest-webp-to-jpg', 'weekly', 0.7, '2026-12-20'],
 ];
 
 function xmlEscape(value) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 }
 
-export function GET() {
-  const entries = [...paths, ...toolPaths].map(([path, changeFrequency, priority, pageLastModified = lastModified]) => {
+export async function GET() {
+  const cmsEntries = (await cms.getEntries('blog')).filter(({ data }) => data.status === 'published');
+  const existingPaths = new Set([...paths, ...toolPaths].map(([path]) => path));
+  const cmsPaths = cmsEntries
+    .map(({ slug, data }) => [data.routePath || `/blog/${slug}`, 'monthly', 0.7, data.date || lastModified])
+    .filter(([path]) => !existingPaths.has(path));
+  const groups = new Map();
+  for (const { data } of cmsEntries) {
+    if (!data.translationOf || !data.routePath) continue;
+    const group = groups.get(data.translationOf) || { en: `${site}/blog/${data.translationOf}` };
+    group[data.locale] = `${site}${data.routePath}`;
+    groups.set(data.translationOf, group);
+  }
+  const alternatesByUrl = new Map();
+  for (const group of groups.values()) {
+    group['x-default'] = group.en;
+    const links = Object.entries(group).map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`).join('\n');
+    for (const href of Object.values(group)) alternatesByUrl.set(href, links);
+  }
+  const entries = [...paths, ...toolPaths, ...cmsPaths].map(([path, changeFrequency, priority, pageLastModified = lastModified]) => {
     const url = `${site}${path}`;
     const alternateLinks = path === '' || Object.values(languages).includes(url)
       ? Object.entries({ ...languages, 'x-default': `${site}/` })
           .map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`)
           .join('\n')
-      : '';
+      : alternatesByUrl.get(url) || '';
 
     return [
       '  <url>',

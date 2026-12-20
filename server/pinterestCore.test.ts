@@ -117,6 +117,8 @@ test('Layer 2: extracts highest-res MP4 from __PWS_DATA__ video_list targeting r
   assert.equal(result.title, 'Architectural Concrete Loft');
   assert.equal(result.author, 'Studio Nord');
   assert.equal(result.mediaUrl, 'https://v1.pinimg.com/videos/mc/720p/target.mp4');
+  assert.deepEqual(result.variants.map(({ resolution }) => resolution), ['720p HD (720x1280)', '360p SD (360x640)']);
+  assert.ok(result.variants.every(({ url }) => url.includes('/target.mp4')));
 });
 
 test('Layer 2: extracts multi-slide Idea Pin from story_pin_data', async () => {

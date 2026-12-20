@@ -2,7 +2,7 @@ import { ToolsHub } from '../../src/components/creator-tools/ToolsHub';
 
 export const metadata = {
   title: 'Free Pinterest Creator Tools | KikPin',
-  description: 'Free, browser-based Pinterest creator tools from KikPin: a Unicode font generator, Pin image resizer, color palette generator, and character counter. No login or uploads.',
+  description: 'Free, browser-based Pinterest creator tools from KikPin: font generator, image resizer, color palette, character counter, safe-zone checker, and WebP converter. No login or uploads.',
   alternates: { canonical: 'https://kikpin.me/tools' },
 };
 

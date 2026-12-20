@@ -64,6 +64,7 @@ export function FontGenerator() {
   const [text, setText] = useState('');
   const [copied, setCopied] = useState('');
   const [error, setError] = useState('');
+  const styledPreview = styles[0][1](text);
 
   async function copyStyle(label, value) {
     try {
@@ -81,6 +82,14 @@ export function FontGenerator() {
       <label htmlFor="font-input" className="flex items-center gap-2 text-sm font-semibold text-white"><Type aria-hidden="true" className="size-4 text-[#FF7182]" />Your text</label>
       <textarea id="font-input" value={text} onChange={(event) => setText(event.target.value)} placeholder="Try a name, bio, or board title" rows={3} className="mt-3 w-full resize-y rounded-xl border border-white/10 bg-[#0B0B0E] px-4 py-3 text-base text-white placeholder:text-zinc-600 focus:border-[#E60023] focus:outline-none focus:ring-2 focus:ring-[#E60023]/30" />
       <p className="mt-2 text-xs text-zinc-500">Unicode text styles. Appearance may vary by device and app.</p>
+      <section aria-labelledby="font-profile-mockup" className="mt-5 rounded-xl border border-white/10 bg-[#0B0B0E] p-4">
+        <h2 id="font-profile-mockup" className="text-sm font-semibold text-white">Live Pinterest profile mockup</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <article className="rounded-lg border border-white/10 bg-[#141418] p-3"><p className="text-xs text-zinc-500">Profile Name · {Math.min(Array.from(text).length, 65)}/65</p><p className="mt-2 break-words text-sm font-semibold text-white">{Array.from(styledPreview).slice(0, 65).join('') || 'Your profile name'}</p></article>
+          <article className="rounded-lg border border-white/10 bg-[#141418] p-3"><p className="text-xs text-zinc-500">About Bio · {Math.min(Array.from(text).length, 500)}/500</p><p className="mt-2 break-words text-sm leading-relaxed text-zinc-300">{Array.from(styledPreview).slice(0, 500).join('') || 'A short description of your profile'}</p></article>
+          <article className="rounded-lg border border-white/10 bg-[#141418] p-3"><p className="text-xs text-zinc-500">Board Title</p><p className="mt-2 break-words text-sm font-semibold text-white">{styledPreview || 'Your board title'}</p></article>
+        </div>
+      </section>
       {error && <p role="alert" className="mt-3 text-sm text-rose-300">{error}</p>}
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {styles.map(([label, transform]) => {
