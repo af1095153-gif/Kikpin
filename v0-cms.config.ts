@@ -9,7 +9,6 @@ export default defineConfig({
         category: fields.text(),
         excerpt: fields.textarea(),
         metaDescription: fields.textarea().optional(),
-        readTime: fields.text().default('6 min read'),
         locale: z.enum(['en', 'es', 'pt', 'ru', 'hi']).default('en'),
         routePath: fields.text().optional(),
         translationOf: fields.text().optional(),

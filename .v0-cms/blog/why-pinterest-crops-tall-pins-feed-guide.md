@@ -8,7 +8,6 @@ image: /images/blog/save-pinterest-carousels-stories-gifs-hd.svg
 category: Creator design
 excerpt: A tall Pin can remain intact while its feed preview is cropped. Design key text and faces inside the visible area, then check the crop before publishing.
 metaDescription: Understand Pinterest tall Pin feed crops and preview 2:3 versus 1:2.1 safe zones with free local creator tools.
-readTime: 7 min read
 locale: en
 coverAlt: Pinterest creator guide illustration showing a tall Pin and marked feed crop safe zones.
 ---

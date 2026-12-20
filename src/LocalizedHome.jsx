@@ -1,6 +1,6 @@
 import { ArrowRight, Check, ExternalLink } from 'lucide-react';
 import { getLocaleCopy } from '../lib/i18n';
-import { guides } from './components/BlogContent';
+import { getGuideReadTime, guides } from './components/BlogContent';
 import { DownloaderPanel } from './components/DownloaderPanel';
 import FAQStructuredData from './components/FAQStructuredData';
 import { Header } from './components/Header';
@@ -10,7 +10,7 @@ const edgeUrl = 'https://microsoftedge.microsoft.com/addons/detail/kikpin-pinter
 const firefoxUrl = 'https://addons.mozilla.org/addon/kikpin-pinterest-downloader/';
 const saasHubUrl = 'https://www.saashub.com/kikpin-alternatives';
 const trustpilotUrl = 'https://www.trustpilot.com/review/kikpin.me';
-const guideCards = guides.slice(0, 3).map(({ slug, title, category, readTime, date, excerpt, coverAlt }) => ({ slug, title, category, readTime, date, excerpt, coverAlt }));
+const guideCards = guides.slice(0, 3).map((guide) => ({ ...guide, readTime: getGuideReadTime(guide) }));
 const localizedEnglishCardLabels = {
   fr: [
     { category: 'Droits et sécurité', title: 'Télécharger des vidéos Pinterest : est-ce légal et sûr ?', excerpt: 'Notifications, usage personnel, droits d’auteur et précautions pour les outils de téléchargement.' },

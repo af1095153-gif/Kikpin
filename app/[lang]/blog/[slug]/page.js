@@ -50,5 +50,5 @@ export default async function LocalizedBlogArticlePage({ params }) {
   const entry = await getLocalizedEntry(lang, slug);
   if (!entry) notFound();
   const canonicalUrl = `${site}${entry.data.routePath}`;
-  return <InfoPageShell eyebrow={entry.data.category} showIntro={false}><CmsBlogArticle entry={entry} canonicalUrl={canonicalUrl} /></InfoPageShell>;
+  return <InfoPageShell eyebrow={entry.data.category} locale={lang} showIntro={false}><CmsBlogArticle entry={entry} canonicalUrl={canonicalUrl} /></InfoPageShell>;
 }

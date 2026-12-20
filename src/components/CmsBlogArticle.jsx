@@ -1,4 +1,5 @@
 import { Content, formatDate } from 'v0-cms/react';
+import { getReadingTime } from '../../lib/blog-reading-time.js';
 
 export function CmsBlogArticle({ entry, canonicalUrl }) {
   const { data } = entry;
@@ -28,7 +29,7 @@ export function CmsBlogArticle({ entry, canonicalUrl }) {
         <header className="mt-6">
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <span className="rounded-full border border-[#E60023]/30 bg-[#E60023]/10 px-3 py-1 font-semibold text-zinc-300">{data.category}</span>
-            <span className="text-zinc-500">{data.readTime}</span>
+            <span className="text-zinc-500">{getReadingTime(entry.body, data.locale)}</span>
             {data.date && <time dateTime={data.date} className="text-zinc-500">{formatDate(data.date, data.locale)}</time>}
           </div>
           <h1 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">{entry.title}</h1>
