@@ -58,10 +58,14 @@ export function PricingPage() {
 }
 
 const terms = [
-  ['Use responsibly', 'Use KikPin only for public content you own or are authorized to save. You are responsible for respecting copyright, creator rights, and Pinterest’s terms.'],
-  ['Service availability', 'KikPin is provided as-is. Source links, media formats, and availability are controlled by Pinterest and may change without notice.'],
-  ['No account or file storage', 'No account, login, or file storage is required. Media is processed to fulfill the requested download and is not retained as a user library.'],
-  ['Independent service', 'KikPin is independent and not affiliated with, endorsed by, or sponsored by Pinterest.'],
+  ['Use public links responsibly', 'Use KikPin only with public Pins that Pinterest makes available without signing in. Do not attempt to access private, deleted, restricted, or otherwise unavailable content. Submitting a public link does not grant permission to copy, publish, sell, or redistribute the work.'],
+  ['You are responsible for permissions', 'You are responsible for confirming that you own the material or have permission to download and use it. Respect the creator’s copyright, license, attribution requirements, and Pinterest’s terms. If you are unsure whether a use is permitted, do not download or reuse the content.'],
+  ['How the service works', 'KikPin processes a submitted Pin link to identify source media Pinterest makes available and return a file for your browser to save. Format, resolution, audio, and available slides depend on the source and may differ from the Pin preview. KikPin does not add detail to a lower-resolution source or restore media that is missing.'],
+  ['No account or personal file library', 'The core downloader does not require a KikPin account or Pinterest credentials. KikPin does not provide a personal cloud library for downloaded files; your browser handles the save location on your device. Optional recent-item history is kept in your browser and can be cleared there.'],
+  ['Third-party platforms and availability', 'Pinterest controls its links, media, and access rules. Those services and formats can change, and a Pin that was previously public may become unavailable. KikPin cannot guarantee that every link, file type, or download will work at all times.'],
+  ['Service limits and changes', 'KikPin may update, suspend, or discontinue a feature to maintain or protect the service. The site and its tools are provided without a guarantee of uninterrupted availability or that a particular source file will be returned. Nothing here changes rights or obligations that applicable law does not allow a service to exclude.'],
+  ['Independent service', 'KikPin is an independent project and is not affiliated with, endorsed by, or sponsored by Pinterest. Pinterest and related marks belong to their respective owners.'],
+  ['Questions and notices', 'For questions about these terms or to send a copyright or DMCA notice, email support@kikpin.me. Include enough information to identify the material and explain your concern. Do not send passwords, browser cookies, or private account credentials.'],
 ];
 
 export function LegalPage({ kind }: { kind: 'terms' | 'privacy' }) {
@@ -78,7 +82,7 @@ export function LegalPage({ kind }: { kind: 'terms' | 'privacy' }) {
     ['Contact, copyright, and DMCA notices', 'For privacy questions, copyright concerns, or a DMCA notice, email support@kikpin.me. Include the specific Pin or material, the rights holder, and a way to follow up. Do not send passwords, browser cookies, or private account credentials.']
   ];
   const sections = isTerms ? terms : privacy;
-  return <InfoPageShell eyebrow={`KikPin policies · Updated ${isTerms ? 'Nov 26' : 'Dec 20'}, 2026`} title={title} description={isTerms ? 'Please use KikPin lawfully and respect the creators and platforms that publish the media.' : 'A plain-language overview of how KikPin handles Pin links, local browser data, extensions, and in-browser creator tools.'}><div className="max-w-none space-y-6">{sections.map(([heading, text]) => <section key={heading}><h2 className="text-lg font-bold text-white">{heading}</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p></section>)}<p className="border-t border-white/10 pt-5 text-xs leading-relaxed text-zinc-500">Last updated: {isTerms ? 'November 26' : 'December 20'}, 2026. This summary is informational and is not legal advice.</p></div></InfoPageShell>;
+  return <InfoPageShell eyebrow={`KikPin policies · Updated ${isTerms ? 'Dec 21' : 'Dec 20'}, 2026`} title={title} description={isTerms ? 'Please use KikPin lawfully and respect the creators and platforms that publish the media.' : 'A plain-language overview of how KikPin handles Pin links, local browser data, extensions, and in-browser creator tools.'}><div className="max-w-none space-y-6">{sections.map(([heading, text]) => <section key={heading}><h2 className="text-lg font-bold text-white">{heading}</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p></section>)}<p className="border-t border-white/10 pt-5 text-xs leading-relaxed text-zinc-500">Last updated: {isTerms ? 'December 21' : 'December 20'}, 2026. This summary is informational and is not legal advice.</p></div></InfoPageShell>;
 }
 
 export function GlossaryPage({ terms = [] }) {

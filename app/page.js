@@ -8,6 +8,7 @@ const languages = { en: `${site}/`, ru: `${site}/ru`, hi: `${site}/hi`, es: `${s
 export const metadata = {
   title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs',
   description: 'Download public Pinterest videos, Idea Pins with audio, carousels, GIFs, and original images in the best source quality available. Free, no login, and no pop-up ads.',
+  keywords: ['Pinterest video downloader', 'Pinterest image downloader', 'Pinterest GIF downloader', 'KikPin', 'pin.it downloader', 'Pinterest reels downloader', 'Pinterest story downloader'],
   alternates: { canonical: `${site}/`, languages },
 };
 

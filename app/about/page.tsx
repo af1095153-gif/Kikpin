@@ -3,7 +3,7 @@ import { InfoPageShell } from '../../src/components/InfoPageShell';
 
 export const metadata: Metadata = {
   title: 'About KikPin — An Independent Pinterest Downloader',
-  description: 'Meet KikPin: an independently built, privacy-conscious downloader for public Pinterest media. Contact the maker directly for support.',
+  description: 'Learn how KikPin handles public Pinterest links, source-quality downloads, browser-based creator tools, privacy, and support.',
   alternates: { canonical: 'https://kikpin.me/about' },
 };
 
@@ -17,6 +17,12 @@ export default function AboutPage() {
       <section aria-labelledby="about-purpose-heading">
         <h2 id="about-purpose-heading" className="text-lg font-bold text-white">Why it exists</h2>
         <p className="mt-2 text-sm leading-relaxed text-zinc-400">Creators, video editors, craft sellers, and board curators use Pinterest to collect visual references. KikPin keeps the download flow focused: paste a public Pin link, preview the available source file, and save it without an added watermark or login.</p>
+      </section>
+
+      <section aria-labelledby="about-workflow-heading">
+        <h2 id="about-workflow-heading" className="text-lg font-bold text-white">What KikPin does—and what it cannot do</h2>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-400">KikPin accepts supported public Pin links, including pin.it short links, and returns the images, video clips, animated media, or carousel items Pinterest makes available. The source determines the actual file format, resolution, and whether audio is present. KikPin cannot open private, deleted, or restricted Pins, restore missing audio, or turn a small source into a higher-resolution file.</p>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">The site also offers browser-based creator utilities for preparing and checking visual assets. These are separate from the downloader: where an image tool uses Canvas, the image is processed in the browser rather than uploaded as part of that operation.</p>
       </section>
 
       <section aria-labelledby="about-accountability-heading" className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
