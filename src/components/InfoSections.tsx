@@ -185,7 +185,7 @@ export function SupportedFormatsSection() {
       </div>
       <details className="mt-6 rounded-xl border border-white/10 bg-[#141418] p-5">
         <summary className="cursor-pointer text-sm font-semibold text-zinc-200">How It Works (For Developers)</summary>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-400">The extractor checks public Pin metadata and permitted media sources, including JSON-LD, __PWS_DATA__, and story_pin_data. When a supported HLS source can be resolved to an MP4, it keeps the available source audio. Unavailable or private media is not bypassed.</p>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">The extractor checks public Pin metadata and permitted media sources, including JSON-LD, __PWS_DATA__, and story_pin_data. Its supported HLS-to-MP4 path uses source media Pinterest exposes and keeps audio only when the source includes it. Unavailable or private media is not bypassed.</p>
       </details>
     </section>
   );

@@ -24,7 +24,7 @@ A larger pixel count does not automatically mean a better-looking file. A heavil
 
 The creator’s upload and Pinterest’s processing determine what source renditions exist. Depending on the Pin, Pinterest may offer a single MP4, several video variants, or segmented streaming media. A Pin may have a high-resolution image preview but a lower-resolution video source; the image and video are separate files. Idea Pins can expose several scenes, and each scene may have different media or audio availability.
 
-KikPin uses the source files it can access from a public Pin and does not invent a 2K or 4K version when the source is smaller. A Pin may provide 720p, 1080p, or higher dimensions; another may offer only a smaller rendition. The highest available file varies by Pin, account visibility, and Pinterest’s current delivery. See the [video downloader](/pinterest-video-downloader) for supported public video links and the [audio troubleshooting guide](/blog/why-pinterest-videos-have-no-sound-fix) if the saved source is silent.
+KikPin keeps the highest-resolution source Pinterest exposes and does not upscale a smaller file or invent detail. A Pin may provide 720p, 1080p, or a higher resolution only when Pinterest supplies it; another may offer only a smaller rendition. The highest available file varies by Pin, account visibility, and Pinterest’s current delivery. See the [video downloader](/pinterest-video-downloader) for supported public video links and the [audio troubleshooting guide](/blog/why-pinterest-videos-have-no-sound-fix) if the saved source is silent.
 
 ## How to check the file you received
 

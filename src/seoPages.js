@@ -20,7 +20,7 @@ export const seoPages = {
     steps: [
       { title: 'Android', description: 'Copy the Pin link in Pinterest, open KikPin in Chrome, paste the link, then download the MP4 to your device.' },
       { title: 'iPhone', description: 'Copy the Pin link, open KikPin in Safari, paste it, and download. Find the file in Safari Downloads or save it to Photos from Files.' },
-      { title: 'PC or Mac', description: 'Copy the Pin URL from your browser, paste it into KikPin, and choose Download HD to save the MP4.' },
+      { title: 'PC / Mac', description: 'Copy the Pin URL from your browser, paste it into KikPin, and choose Download HD to save the MP4.'},
     ],
     faqTitle: 'Pinterest video downloader FAQs',
     faqs: [
