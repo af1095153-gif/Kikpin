@@ -8,7 +8,6 @@ image: /images/blog/how-to-download-pinterest-videos-idea-pins-with-audio.svg
 category: Troubleshooting
 excerpt: Find out whether the Pin source is silent, the player is muted, or a segmented stream did not include its audio track—and what to try next.
 metaDescription: 'Troubleshoot silent Pinterest video downloads: check the original Pin, browser playback, HLS audio tracks, and safe re-download steps.'
-readTime: 7 min read
 locale: en
 coverAlt: Editorial guide illustration about checking source audio in a Pinterest video before downloading.
 ---

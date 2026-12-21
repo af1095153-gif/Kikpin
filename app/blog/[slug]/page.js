@@ -58,7 +58,7 @@ export default async function BlogArticlePage({ params }) {
   const entry = await cms.getEntry('blog', slug);
   if (entry?.data.status === 'published' && entry.data.locale === 'en') {
     const canonicalUrl = `${site}/blog/${slug}`;
-    return <InfoPageShell eyebrow={entry.data.category} showIntro={false}><CmsBlogArticle entry={entry} canonicalUrl={canonicalUrl} /></InfoPageShell>;
+    return <InfoPageShell eyebrow={entry.data.category} locale="en" showIntro={false}><CmsBlogArticle entry={entry} canonicalUrl={canonicalUrl} /></InfoPageShell>;
   }
 
   const guide = guides.find((item) => item.slug === slug);

@@ -41,22 +41,27 @@ export const Header = memo(function Header({ onPasteAction, actionLabel = 'Paste
     ['/tools', 'Tools'], ['/extension', 'Extension'], ['/blog', 'Blog'], ['/compare', 'Compare'],
   ];
   const labels = navLabels[locale] || navLabels.en;
+  const languageLabels = {
+    en: 'Choose language', es: 'Elegir idioma', pt: 'Escolher idioma',
+    fr: 'Choisir la langue', de: 'Sprache wählen', ru: 'Выбрать язык', hi: 'भाषा चुनें',
+  };
+  const languageLabel = languageLabels[locale] || languageLabels.en;
 
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0B0B0E]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md text-lg font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-2 sm:px-6 lg:h-14 lg:flex-nowrap lg:justify-between lg:gap-4 lg:py-0">
+        <a href="/" className="order-1 flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md text-lg font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
           <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-lg bg-[#E60023] text-sm font-extrabold">K</span>
           <span>KikPin</span>
         </a>
-        <nav aria-label="Primary navigation" className="hidden items-center gap-5 text-sm font-medium text-zinc-400 lg:flex">
-          {navItems.map(([href], index) => <a key={href} href={href} className="whitespace-nowrap hover:text-white">{labels[index]}</a>)}
+        <nav aria-label="Primary navigation" className="order-3 flex w-full gap-4 overflow-x-auto pb-1 text-xs font-medium text-zinc-400 lg:order-2 lg:w-auto lg:gap-5 lg:overflow-visible lg:pb-0 lg:text-sm">
+          {navItems.map(([href], index) => <a key={href} href={href} className="shrink-0 whitespace-nowrap hover:text-white">{labels[index]}</a>)}
         </nav>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="order-2 ml-auto flex shrink-0 items-center gap-2 lg:order-3 lg:ml-0">
           <label className="flex h-10 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 text-xs text-zinc-200 focus-within:ring-2 focus-within:ring-[#E60023]">
             <Globe2 aria-hidden="true" className="size-4 text-[#FF7182]" />
-            <span className="sr-only">Choose language</span>
-            <select aria-label="Choose language" value={locale} onChange={changeLanguage} className="max-w-[74px] cursor-pointer bg-transparent text-white outline-none">
+            <span className="sr-only">{languageLabel}</span>
+            <select aria-label={languageLabel} value={locale} onChange={changeLanguage} className="max-w-[74px] cursor-pointer bg-transparent text-white outline-none">
               {languages.map((language) => <option key={language.code} value={language.code} className="bg-[#141418]">{language.code.toUpperCase()}</option>)}
             </select>
             <ChevronDown aria-hidden="true" className="size-3 text-zinc-500" />
@@ -67,9 +72,6 @@ export const Header = memo(function Header({ onPasteAction, actionLabel = 'Paste
           </button>
         </div>
       </div>
-      <nav aria-label="Explore pages" className="mx-auto flex max-w-6xl gap-4 overflow-x-auto px-4 pb-2 text-xs font-medium text-zinc-400 lg:hidden sm:px-6">
-        {navItems.map(([href], index) => <a key={href} href={href} className="shrink-0 whitespace-nowrap hover:text-white">{labels[index]}</a>)}
-      </nav>
     </header>
   );
 });

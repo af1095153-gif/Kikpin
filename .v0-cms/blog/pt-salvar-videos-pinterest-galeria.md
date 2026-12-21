@@ -8,7 +8,6 @@ image: /images/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery.
 category: Guia para celular
 excerpt: Copie o link do Pin, baixe pelo navegador e mova o arquivo para Fotos ou Galeria conforme o seu aparelho.
 metaDescription: Salve vídeos públicos do Pinterest no iPhone ou Android com instruções para Safari, Arquivos, Chrome e Galeria.
-readTime: 5 min de leitura
 locale: pt
 routePath: /pt/blog/salvar-videos-pinterest-galeria
 translationOf: save-pinterest-videos-to-iphone-camera-roll-android-gallery
@@ -42,3 +41,23 @@ Um link `pin.it` é um endereço curto que redireciona ao Pin. Se não funcionar
 O áudio permanece quando está incluído no arquivo de origem que o Pinterest expõe. Se não houver som, teste o Pin original e reproduza o arquivo em outro player. A resolução também depende da fonte: se o Pinterest disponibiliza 720p, o download não cria 1080p nem 4K real. O KikPin não adiciona marca d’água. Para solucionar o áudio, leia o guia de [vídeos e Idea Pins com som](/pt/blog/baixar-videos-pinterest-com-audio).
 
 Salve apenas conteúdo público que seja seu ou que você tenha autorização para usar. Se o navegador falhar, copie o link novamente e confira a conexão antes de tentar outro download.
+
+## Salvar pelo Chrome no Android
+
+Abra o Pin público no Pinterest e use **Compartilhar > Copiar link**. No Chrome, abra o KikPin, cole o endereço e escolha o vídeo disponível. Aguarde a lista de downloads mostrar a conclusão. Em seguida, abra **Downloads** no Chrome ou use o gerenciador de arquivos para localizar o MP4. Se a Galeria ainda não o mostrar, reproduza-o diretamente na pasta; a indexação pode demorar. Confira o espaço livre do telefone e não inicie várias cópias ao mesmo tempo, pois isso dificulta identificar qual arquivo terminou.
+
+## Salvar pelo Safari no iPhone
+
+Copie o link do Pin e abra o KikPin no Safari. Baixe o vídeo e aguarde o indicador terminar. Acesse **Arquivos > Explorar > Downloads** e localize o arquivo pelo nome ou pela data. Toque em **Compartilhar > Salvar Vídeo** para levá-lo ao Fotos. Se a opção não aparecer, abra o MP4 para confirmar que ele é um vídeo compatível, verifique se o download está completo e tente compartilhar de dentro do player. A ação não altera a qualidade; apenas adiciona o arquivo à biblioteca de Fotos.
+
+## Usar um computador
+
+Em um desktop, copie o link de um Pin público pela opção Compartilhar ou pela barra de endereço. Cole no KikPin, confira se a página aponta para o Pin individual e escolha a mídia correta. Confirme o download pelo navegador e abra a lista de transferências para usar **Mostrar na pasta**. Verifique duração, extensão e tamanho do arquivo antes de mover ou renomear. Se o Pin tiver várias páginas ou clipes, cada item pode aparecer separadamente.
+
+## Por que o som e o formato variam
+
+O Pinterest pode transmitir vídeo por HLS, com segmentos de imagem e uma faixa de áudio separada. O player combina as faixas durante a reprodução, mas a fonte acessível pode não oferecer a faixa sonora para download. Se o arquivo baixado estiver mudo, teste o Pin original e outro player, confira o volume e o dispositivo de saída, inclusive fones Bluetooth. Se a fonte não contém áudio, nenhuma configuração do celular consegue recuperá-lo. A mesma regra vale para resolução: um arquivo de 720p salvo em Fotos não vira 1080p nem 4K.
+
+## Corrigir falhas comuns
+
+Se um link `pin.it` abrir o aplicativo ou falhar, copie o link novamente pelo menu Compartilhar ou abra o Pin no navegador e copie o endereço completo. Se KikPin não localizar o arquivo, confirme que a publicação continua pública e que o link não é de um board, perfil ou busca. Se a transferência parou, confira a lista do navegador, a conexão e o armazenamento disponível; remova a cópia incompleta e faça uma nova tentativa quando a conexão estiver estável. Para checar o destino de um link curto, use o [expansor pin.it](/pin-it-link-expander). Para entender o áudio, veja o guia de [vídeos e Idea Pins com áudio](/pt/blog/baixar-videos-pinterest-com-audio). Nunca informe senha ou cookies do Pinterest a um downloader.

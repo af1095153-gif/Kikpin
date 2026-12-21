@@ -8,7 +8,6 @@ image: /images/blog/pinterest-video-quality-720p-1080p-4k.svg
 category: Video quality
 excerpt: Resolution depends on the files Pinterest exposes for each Pin. Learn to compare source dimensions and avoid misleading upscaled labels.
 metaDescription: Compare genuine Pinterest video source resolutions, including 720p and 1080p, and spot why fake 4K upscaling adds no detail.
-readTime: 7 min read
 locale: en
 coverAlt: Resolution guide illustration comparing authentic source dimensions rather than artificial upscaling.
 ---

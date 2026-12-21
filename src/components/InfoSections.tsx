@@ -1,4 +1,3 @@
-import { useState, type KeyboardEvent } from 'react';
 import { ChevronDown, Film, Image as ImageIcon, Layers, RotateCcw, Trash2 } from 'lucide-react';
 import type { HistoryItem } from '../types/pinterest';
 import { formatShortHost } from '../utils/pinterestClient';
@@ -84,46 +83,30 @@ export function DeviceGuidesSection() {
       id: 'android',
       label: 'Android',
       steps: [
-        'Copy the pin link in the Pinterest app.',
-        'Open Chrome and go to kikpin.me.',
-        'Paste the link, tap Extract Media, then save the file to your Gallery.',
+        'Copy the Pin link in Pinterest and open KikPin in Chrome.',
+        'Paste the public link and select Extract Media.',
+        'Download the available file; Chrome saves it in Downloads. Open it there if Gallery has not indexed it yet.',
       ],
     },
     {
       id: 'iphone',
       label: 'iPhone (iOS)',
       steps: [
-        'Copy the pin link in Pinterest.',
-        'Open Safari and go to kikpin.me.',
-        'Paste the link and tap Extract Media. In Files, tap Share and choose Save Video or Save Image to add it to Photos.',
+        'Copy the public Pin link and open KikPin in Safari.',
+        'Paste the link, select Extract Media, and download the available video or image.',
+        'Find it in Files → Downloads. For video, tap Share → Save Video to add it to Photos.',
       ],
     },
     {
       id: 'desktop',
       label: 'PC / Mac',
       steps: [
-        'Copy the Pin URL from your browser.',
-        'Paste the link into kikpin.me.',
-        'Choose Download HD MP4, or right-click the download link to save it.',
+        'Copy the public Pin URL from Pinterest or your browser.',
+        'Paste it into KikPin and select Extract Media.',
+        'Choose an available source file and find the completed download in your browser’s Downloads folder.',
       ],
     },
   ];
-  const [activeId, setActiveId] = useState(deviceGuides[0].id);
-  const activeGuide = deviceGuides.find((guide) => guide.id === activeId) ?? deviceGuides[0];
-
-  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
-    let nextIndex = currentIndex;
-    if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % deviceGuides.length;
-    else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + deviceGuides.length) % deviceGuides.length;
-    else if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = deviceGuides.length - 1;
-    else return;
-
-    event.preventDefault();
-    const nextGuide = deviceGuides[nextIndex];
-    setActiveId(nextGuide.id);
-    document.getElementById(`device-tab-${nextGuide.id}`)?.focus();
-  };
 
   return (
     <section aria-labelledby="device-guides-heading" className="mt-12 border-t border-white/10 pt-10">
@@ -131,35 +114,20 @@ export function DeviceGuidesSection() {
         <h2 id="device-guides-heading" className="text-xl font-bold tracking-[-0.01em] text-white sm:text-2xl">Device-specific download guides</h2>
         <p className="mt-2 text-sm leading-relaxed text-zinc-400">Follow the steps for your device to save public Pinterest media with KikPin.</p>
       </div>
-      <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-[#141418]">
-        <div role="tablist" aria-label="Choose your device" className="flex flex-wrap gap-2 border-b border-white/10 p-3 sm:gap-3 sm:p-4">
-          {deviceGuides.map((guide, index) => (
-            <button
-              key={guide.id}
-              id={`device-tab-${guide.id}`}
-              type="button"
-              role="tab"
-              aria-selected={activeId === guide.id}
-              aria-controls="device-guide-panel"
-              tabIndex={activeId === guide.id ? 0 : -1}
-              onClick={() => setActiveId(guide.id)}
-              onKeyDown={(event) => handleTabKeyDown(event, index)}
-              className={`min-h-10 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3B53] sm:px-4 ${activeId === guide.id ? 'bg-[#242429] text-white' : 'text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200'}`}
-            >
-              {guide.label}
-            </button>
-          ))}
-        </div>
-        <div id="device-guide-panel" role="tabpanel" aria-labelledby={`device-tab-${activeGuide.id}`} tabIndex={0} className="p-5 outline-none sm:p-6">
-          <ol className="grid gap-4 sm:grid-cols-3">
-            {activeGuide.steps.map((step, index) => (
-              <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300">
-                <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#1C1C22] text-xs font-semibold text-[#FF3B53]">{index + 1}</span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <div className="mt-5 grid gap-4 md:grid-cols-3">
+        {deviceGuides.map((guide) => (
+          <article key={guide.id} className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
+            <h3 className="text-base font-semibold text-white">{guide.label}</h3>
+            <ol className="mt-4 grid gap-3">
+              {guide.steps.map((step, index) => (
+                <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300">
+                  <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#1C1C22] text-xs font-semibold text-[#FF3B53]">{index + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </article>
+        ))}
       </div>
     </section>
   );

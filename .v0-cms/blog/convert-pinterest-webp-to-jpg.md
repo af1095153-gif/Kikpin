@@ -8,7 +8,6 @@ image: /images/blog/understanding-pinterest-file-formats.svg
 category: Image formats
 excerpt: WebP keeps image files efficient, but some apps still prefer JPG or PNG. Check the original and convert a copy locally when needed.
 metaDescription: Understand Pinterest WebP downloads and convert them to JPG or PNG in your browser with a local Canvas tool.
-readTime: 7 min read
 locale: en
 coverAlt: Guide illustration comparing common Pinterest image formats, including WebP, JPG, and PNG.
 ---

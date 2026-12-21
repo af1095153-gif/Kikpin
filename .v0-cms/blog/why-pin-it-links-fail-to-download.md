@@ -8,7 +8,6 @@ image: /images/blog/troubleshooting-pinterest-downloads.svg
 category: Troubleshooting
 excerpt: Short links need to resolve to a public Pin. Check the redirect, account visibility, and copied URL before retrying an extraction.
 metaDescription: Fix common pin.it download problems by checking redirects, public access, copied links, and the full resolved Pin URL.
-readTime: 7 min read
 locale: en
 coverAlt: Troubleshooting illustration tracing a pin.it short link to a public Pinterest Pin.
 ---

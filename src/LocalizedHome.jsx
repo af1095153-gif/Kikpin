@@ -1,6 +1,6 @@
 import { ArrowRight, Check, ExternalLink } from 'lucide-react';
 import { getLocaleCopy } from '../lib/i18n';
-import { guides } from './components/BlogContent';
+import { getGuideReadTime, guides } from './components/BlogContent';
 import { DownloaderPanel } from './components/DownloaderPanel';
 import FAQStructuredData from './components/FAQStructuredData';
 import { Header } from './components/Header';
@@ -10,8 +10,18 @@ const edgeUrl = 'https://microsoftedge.microsoft.com/addons/detail/kikpin-pinter
 const firefoxUrl = 'https://addons.mozilla.org/addon/kikpin-pinterest-downloader/';
 const saasHubUrl = 'https://www.saashub.com/kikpin-alternatives';
 const trustpilotUrl = 'https://www.trustpilot.com/review/kikpin.me';
-const guideCards = guides.slice(0, 3).map(({ slug, title, category, readTime, date, excerpt, coverAlt }) => ({ slug, title, category, readTime, date, excerpt, coverAlt }));
+const guideCards = guides.slice(0, 3).map((guide) => ({ ...guide, readTime: getGuideReadTime(guide) }));
 const localizedEnglishCardLabels = {
+  es: [
+    { category: 'Derechos y seguridad', title: '¿Es legal y seguro descargar vídeos de Pinterest?', excerpt: 'Avisos, uso personal, derechos de autor y precauciones al elegir un descargador.' },
+    { category: 'Guía para móvil', title: 'Guardar vídeos de Pinterest en iPhone y Android', excerpt: 'Guarda un Pin público en Fotos o la galería sin instalar otra aplicación.' },
+    { category: 'Guía de vídeo', title: 'Descargar vídeos e Idea Pins con audio', excerpt: 'Comprueba el archivo de origen y conserva el sonido cuando esté disponible.' },
+  ],
+  pt: [
+    { category: 'Direitos e segurança', title: 'É legal e seguro baixar vídeos do Pinterest?', excerpt: 'Notificações, uso pessoal, direitos autorais e cuidados ao escolher um baixador.' },
+    { category: 'Guia para celular', title: 'Salvar vídeos do Pinterest no iPhone e Android', excerpt: 'Salve um Pin público no Fotos ou na galeria sem instalar outro aplicativo.' },
+    { category: 'Guia de vídeo', title: 'Baixar vídeos e Idea Pins com áudio', excerpt: 'Confira o arquivo de origem e mantenha o áudio quando estiver disponível.' },
+  ],
   fr: [
     { category: 'Droits et sécurité', title: 'Télécharger des vidéos Pinterest : est-ce légal et sûr ?', excerpt: 'Notifications, usage personnel, droits d’auteur et précautions pour les outils de téléchargement.' },
     { category: 'Guide mobile', title: 'Enregistrer des vidéos Pinterest sur iPhone et Android', excerpt: 'Étapes pour enregistrer un Pin public dans Photos ou la galerie, sans installer d’application.' },
@@ -22,6 +32,26 @@ const localizedEnglishCardLabels = {
     { category: 'Mobil-Anleitung', title: 'Pinterest-Videos auf iPhone und Android speichern', excerpt: 'So speicherst du einen öffentlichen Pin ohne zusätzliche App in Fotos oder Galerie.' },
     { category: 'Video-Anleitungen', title: 'Videos und Idea Pins mit Originalton herunterladen', excerpt: 'Prüfe die Quelldatei und behalte den Ton, sofern Pinterest ihn bereitstellt.' },
   ],
+  ru: [
+    { category: 'Права и безопасность', title: 'Законно и безопасно ли скачивать видео Pinterest?', excerpt: 'Уведомления, личное использование, авторские права и выбор безопасного загрузчика.' },
+    { category: 'Мобильная инструкция', title: 'Как сохранить видео Pinterest на iPhone и Android', excerpt: 'Сохраните открытый пин в Фото или Галерею без установки приложения.' },
+    { category: 'Видеоинструкции', title: 'Как скачать видео и пины-идеи со звуком', excerpt: 'Проверьте исходный файл: звук сохранится, если он доступен в источнике.' },
+  ],
+  hi: [
+    { category: 'अधिकार और सुरक्षा', title: 'क्या Pinterest वीडियो डाउनलोड करना कानूनी और सुरक्षित है?', excerpt: 'सूचनाएँ, निजी उपयोग, कॉपीराइट और सुरक्षित डाउनलोडर चुनने के सुझाव।' },
+    { category: 'मोबाइल गाइड', title: 'iPhone और Android पर Pinterest वीडियो सेव करें', excerpt: 'बिना ऐप इंस्टॉल किए सार्वजनिक Pin को Photos या Gallery में सेव करें।' },
+    { category: 'वीडियो गाइड', title: 'ऑडियो सहित वीडियो और Idea Pins डाउनलोड करें', excerpt: 'स्रोत फ़ाइल जाँचें; ऑडियो उपलब्ध होने पर वीडियो के साथ सुरक्षित रहता है।' },
+  ],
+};
+
+const localizedQuickLinks = {
+  en: ['Pinterest video downloader', 'KikPin browser extension', 'Pinterest download safety guide', 'Free creator tools'],
+  es: ['Descargador de vídeos de Pinterest', 'Extensión de KikPin para el navegador', 'Guía de seguridad para descargas de Pinterest', 'Herramientas gratuitas para creadores'],
+  pt: ['Baixador de vídeos do Pinterest', 'Extensão do KikPin para navegador', 'Guia de segurança para downloads do Pinterest', 'Ferramentas gratuitas para criadores'],
+  fr: ['Téléchargeur de vidéos Pinterest', 'Extension KikPin pour navigateur', 'Guide de sécurité des téléchargements Pinterest', 'Outils gratuits pour les créateurs'],
+  de: ['Pinterest-Video-Downloader', 'KikPin-Browser-Erweiterung', 'Sicherheitsratgeber für Pinterest-Downloads', 'Kostenlose Creator-Tools'],
+  ru: ['Загрузчик видео Pinterest', 'Расширение KikPin для браузера', 'Руководство по безопасной загрузке Pinterest', 'Бесплатные инструменты для авторов'],
+  hi: ['Pinterest वीडियो डाउनलोडर', 'KikPin ब्राउज़र एक्सटेंशन', 'Pinterest डाउनलोड सुरक्षा गाइड', 'क्रिएटर के लिए मुफ़्त टूल'],
 };
 
 function getBlogCards(locale, localizedGuides) {
@@ -48,6 +78,7 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
   const blogCards = getBlogCards(locale, localizedGuides).slice(0, 3);
   const copy = getLocaleCopy(locale) || getLocaleCopy('en');
   const labels = localizedLabels[locale] || localizedLabels.en;
+  const quickLinks = localizedQuickLinks[locale] || localizedQuickLinks.en;
   const homepageFeatures = locale === 'hi'
     ? [
         [copy.formats[0], 'सार्वजनिक वीडियो Pin का लिंक डालें और Pinterest द्वारा उपलब्ध कराई गई मूल वीडियो फ़ाइल डाउनलोड करें।'],
@@ -123,13 +154,13 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
           </div>
         </section>
 
-        <section className="mt-14"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">{labels.compare}</p><h2 className="mt-2 text-2xl font-bold text-white">{copy.whyTitle}</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">{copy.whyText}</p></div><ul className="mt-5 grid gap-3 md:grid-cols-3">{homepageFeatures.map(([feature, description]) => <li key={feature} className="rounded-xl border border-white/[0.08] bg-[#141418] p-5"><Check aria-hidden="true" className="size-5 text-zinc-400" /><h3 className="mt-3 text-sm font-semibold text-white">{feature}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p></li>)}</ul><div className="mt-6 overflow-x-auto rounded-2xl border border-white/10"><h3 className="sr-only">{labels.compare}</h3><table className="w-full min-w-[560px] text-left text-sm"><caption className="sr-only">{labels.compare}</caption><thead className="bg-[#141418] text-xs uppercase tracking-wide text-zinc-400"><tr>{labels.columns.map((column, index) => <th key={column} scope="col" className={`px-4 py-3 ${index === 1 ? 'text-white' : ''}`}>{column}</th>)}</tr></thead><tbody className="divide-y divide-white/10">{labels.rows.map(([label, kikpin, typical]) => <tr key={label}><th scope="row" className="px-4 py-3 font-medium text-white">{label}</th><td className="px-4 py-3 text-zinc-300">{kikpin}</td><td className="px-4 py-3 text-zinc-500">{typical}</td></tr>)}</tbody></table></div></section>
+        <section className="mt-14"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">KikPin</p><h2 className="mt-2 text-2xl font-bold text-white">{copy.whyTitle}</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">{copy.whyText}</p></div><ul className="mt-5 grid gap-3 md:grid-cols-3">{homepageFeatures.map(([feature, description]) => <li key={feature} className="rounded-xl border border-white/[0.08] bg-[#141418] p-5"><Check aria-hidden="true" className="size-5 text-zinc-400" /><h3 className="mt-3 text-sm font-semibold text-white">{feature}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p></li>)}</ul><div className="mt-6 overflow-x-auto rounded-2xl border border-white/10"><h3 className="mb-2 px-4 pt-4 text-lg font-semibold text-white">{labels.compare}</h3><table className="w-full min-w-[560px] text-left text-sm"><caption className="sr-only">{labels.columns.join(' · ')}</caption><thead className="bg-[#141418] text-xs uppercase tracking-wide text-zinc-400"><tr>{labels.columns.map((column, index) => <th key={column} scope="col" className={`px-4 py-3 ${index === 1 ? 'text-white' : ''}`}>{column}</th>)}</tr></thead><tbody className="divide-y divide-white/10">{labels.rows.map(([label, kikpin, typical]) => <tr key={label}><th scope="row" className="px-4 py-3 font-medium text-white">{label}</th><td className="px-4 py-3 text-zinc-300">{kikpin}</td><td className="px-4 py-3 text-zinc-500">{typical}</td></tr>)}</tbody></table></div></section>
 
         <section className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.devicesTitle}</h2><div className="mt-5 grid gap-3 md:grid-cols-3">{[['android', copy.android, copy.deviceAndroid], ['ios', copy.ios, copy.deviceIos], ['desktop', copy.desktop, copy.deviceDesktop]].map(([id, title, body]) => <article key={id} className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{body}</p></article>)}</div></section>
 
         {copy.howToTitle && <section aria-labelledby="localized-how-to-heading" className="mt-14"><h2 id="localized-how-to-heading" className="text-2xl font-bold text-white">{copy.howToTitle}</h2><ol className="mt-5 grid gap-3 md:grid-cols-3">{copy.howToSteps.map((step) => <li key={step.title} className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="font-semibold text-white">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{step.description}</p></li>)}</ol></section>}
 
-        <section className="mt-14 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7"><h2 className="text-2xl font-bold text-white">{copy.formatsTitle}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{copy.formats.map((format) => <li key={format} className="flex items-center gap-3 rounded-xl border border-white/5 bg-black/20 p-4 text-sm text-zinc-300"><Check aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />{format}</li>)}</ul><a href="/supported-urls" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-zinc-400">{labels.supported} <ArrowRight aria-hidden="true" className="size-4" /></a><nav aria-label="Explore KikPin pages" className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm"><a href="/pinterest-video-downloader" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">Pinterest video downloader</a><a href="/extension" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">KikPin browser extension</a><a href="/blog/is-it-legal-safe-to-download-pinterest-videos" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">Pinterest download safety guide</a><a href="/tools" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">Free creator tools</a></nav></section>
+        <section className="mt-14 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7"><h2 className="text-2xl font-bold text-white">{copy.formatsTitle}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{copy.formats.map((format) => <li key={format} className="flex items-center gap-3 rounded-xl border border-white/5 bg-black/20 p-4 text-sm text-zinc-300"><Check aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />{format}</li>)}</ul><a href="/supported-urls" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-zinc-400">{labels.supported} <ArrowRight aria-hidden="true" className="size-4" /></a><nav aria-label="Explore KikPin pages" className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm"><a href="/pinterest-video-downloader" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[0]}</a><a href="/extension" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[1]}</a><a href="/blog/is-it-legal-safe-to-download-pinterest-videos" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[2]}</a><a href="/tools" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[3]}</a></nav></section>
 
         <section className="mt-14"><div className="flex items-end justify-between gap-4"><h2 className="text-2xl font-bold text-white">{copy.blogTitle}</h2><a href="/blog" className="text-sm font-semibold text-zinc-300 hover:text-white">{copy.blogLink} <ArrowRight aria-hidden="true" className="ml-1 inline size-4" /></a></div><div className="mt-5 grid gap-3 md:grid-cols-3">{blogCards.map((guide) => <a key={guide.routePath || guide.slug} href={guide.routePath || `/blog/${guide.slug}`} className="overflow-hidden rounded-xl border border-white/10 bg-[#141418] transition-colors hover:border-[#E60023]/40"><img src={guide.image || `/images/blog/${guide.slug}.svg`} alt={guide.coverAlt || guide.title} width="1200" height="675" loading="lazy" decoding="async" className="aspect-video w-full border-b border-white/10 object-cover"/><div className="p-5"><p className="text-xs font-semibold text-zinc-400">{guide.category} · {guide.readTime}{guide.english && <span className="ml-1 text-zinc-500">(EN)</span>}</p><h3 className="mt-3 text-base font-bold leading-snug text-white">{guide.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">{guide.excerpt}</p><p className="mt-3 text-xs text-zinc-500">{guide.date}</p></div></a>)}</div></section>
 

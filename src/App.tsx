@@ -26,7 +26,7 @@ import {
 } from './utils/pinterestClient';
 import { getSeoPage } from './seoPages';
 import SeoLandingSection from './components/SeoLandingSection';
-import { SiteFooter, ToolLinks } from './components/ToolLinks';
+import { SiteFooter } from './components/ToolLinks';
 import { LatestBlog, TrustpilotBadge } from './components/BlogContent';
 
 function getFriendlyExtractionError(payload: { code?: string; error?: string }, status: number) {
@@ -242,7 +242,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
                 ))}
               </ul>
             </section>
-            <ToolLinks />
+
           </>
         ) : (
           <>
@@ -314,7 +314,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
         {!seoPage && <WhoUsesKikPinSection />}
         {!seoPage && <LatestBlog />}
         {!seoPage && <FaqSection />}
-        {seoPage && <ToolLinks />}
+
           </>
         )}
       </main>

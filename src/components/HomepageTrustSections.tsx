@@ -17,7 +17,7 @@ export function WhyKikPinSection() {
     {
       title: 'Privacy-first browser extension',
       description:
-        'The official Microsoft Edge add-on is Manifest V3, requests only activeTab permission, and collects no browsing history or analytics.',
+        'The Mozilla Firefox and Microsoft Edge add-ons use Manifest V3, request only activeTab permission, and collect no browsing history or analytics.',
       href: edgeListingUrl,
       linkLabel: 'View the Edge listing',
     },

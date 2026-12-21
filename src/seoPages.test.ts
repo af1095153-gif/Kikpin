@@ -99,8 +99,21 @@ test('English, Spanish, and Hindi homepage FAQs cover localized search needs', (
   assert.ok(hindi.faqs.some(([question]) => question.includes('iPhone')));
 });
 
-test('homepage links to its video, extension, safety guide, and creator tools pages', () => {
+test('homepage presents supported formats, device steps, and clear-use FAQs', () => {
   const homepage = readFileSync(new URL('./LocalizedHome.jsx', import.meta.url), 'utf8');
+  const sections = readFileSync(new URL('./components/InfoSections.tsx', import.meta.url), 'utf8');
+  const english = getLocaleCopy('en');
+  assert.equal(english.h1, 'Pinterest downloader for videos, images & GIFs');
+  assert.match(sections, /How to download from Pinterest/);
+  assert.match(sections, /Supported media and devices/);
+  for (const question of [
+    'How do I download Pinterest videos, images, and GIFs?',
+    'Do I need a Pinterest account or login?',
+    'Can private or deleted Pinterest pins be downloaded?',
+    'Is KikPin affiliated with Pinterest?',
+  ]) {
+    assert.ok(sections.includes(question));
+  }
   for (const pathname of [
     '/pinterest-video-downloader',
     '/extension',
@@ -109,6 +122,18 @@ test('homepage links to its video, extension, safety guide, and creator tools pa
   ]) {
     assert.ok(homepage.includes(pathname));
   }
+});
+
+test('root and primary downloader metadata have route-specific SEO signals', () => {
+  const homepage = readFileSync(new URL('../app/page.js', import.meta.url), 'utf8');
+  const downloader = readFileSync(new URL('../app/pinterest-video-downloader/page.tsx', import.meta.url), 'utf8');
+  assert.match(homepage, /title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs'/);
+  assert.match(homepage, /keywords: \[/);
+  assert.match(homepage, /canonical: `\$\{site\}\/`/);
+  assert.match(downloader, /canonical: 'https:\/\/kikpin\.me\/pinterest-video-downloader'/);
+  assert.match(downloader, /url: 'https:\/\/kikpin\.me\/pinterest-video-downloader'/);
+  assert.match(downloader, /twitter:\s*\{[\s\S]*?card: 'summary_large_image'/);
+  assert.match(downloader, /title: 'Pinterest Video Downloader — Save Available Source-Quality MP4 \| KikPin'/);
 });
 
 test('Next route metadata includes exact titles, descriptions, and canonical URLs', () => {
@@ -138,6 +163,17 @@ test('Next route metadata includes exact titles, descriptions, and canonical URL
     assert.ok(source.includes(expected.title));
     assert.ok(source.includes(expected.description));
     assert.ok(source.includes(`https://kikpin.me${expected.route}`));
+  }
+});
+
+test('About and Terms pages explain product limits, permissions, and independent status', () => {
+  const about = readFileSync(new URL('../app/about/page.tsx', import.meta.url), 'utf8');
+  const trustPages = readFileSync(new URL('./components/TrustPages.tsx', import.meta.url), 'utf8');
+  for (const topic of ['What KikPin does—and what it cannot do', 'Built &amp; maintained independently', 'Product principles']) {
+    assert.ok(about.includes(topic));
+  }
+  for (const topic of ['Use public links responsibly', 'You are responsible for permissions', 'Third-party platforms and availability', 'Independent service', 'Questions and notices']) {
+    assert.ok(trustPages.includes(topic));
   }
 });
 
