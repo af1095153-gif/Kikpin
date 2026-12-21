@@ -20,10 +20,6 @@ export const SAMPLE_PIN_OPTIONS: SamplePinOption[] = [
     label: 'Sample Recipe Pin',
     url: 'https://www.pinterest.com/pin/368450813289142680/',
   },
-  {
-    label: 'Test Invalid Link',
-    url: 'https://example.com/not-a-pinterest-pin',
-  },
 ];
 
 interface UrlExtractorBarProps {

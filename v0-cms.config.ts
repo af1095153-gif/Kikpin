@@ -15,5 +15,11 @@ export default defineConfig({
         coverAlt: fields.text().optional(),
       }),
     }),
+    glossary: defineCollection({
+      label: 'Glossary',
+      schema: defaultSchema.extend({
+        relatedUrl: fields.text().optional(),
+      }),
+    }),
   },
 });

@@ -1,5 +1,5 @@
 import { PinterestThumbnailDownloader } from '../../src/components/PinterestThumbnailDownloader';
-import { InfoPageShell } from '../../src/components/InfoPageShell';
+import { ToolPageFrame } from '../../src/components/creator-tools/ToolPageFrame';
 
 export const metadata = {
   title: 'Pinterest Thumbnail Downloader — Video Cover Image JPG | KikPin',
@@ -7,6 +7,12 @@ export const metadata = {
   alternates: { canonical: 'https://kikpin.me/pinterest-thumbnail-downloader' },
 };
 
+const faqs = [
+  ['Which Pins work with the thumbnail downloader?', 'It can save a cover image when Pinterest exposes a poster for a public video Pin. Private, deleted, restricted, or poster-less Pins are unavailable.'],
+  ['Is the JPG conversion uploaded?', 'No. The source thumbnail is fetched through the existing public Pin resolver, then the JPG conversion is performed locally in your browser.'],
+  ['Why is a thumbnail missing?', 'Some Pins do not expose a separate poster image. Try a different public video Pin or use the image downloader if the Pin provides a full image source.'],
+];
+
 export default function PinterestThumbnailDownloaderPage() {
-  return <InfoPageShell eyebrow="Pinterest video cover tool" title="Pinterest Thumbnail & Cover Image Downloader" description="Extract the highest-resolution poster image Pinterest exposes for a public video Pin, preview it, and save a JPG copy."><PinterestThumbnailDownloader /><section className="rounded-2xl border border-white/10 bg-[#141418] p-5"><h2 className="text-lg font-bold text-white">What works and what does not</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">Works when Pinterest provides a public Pin thumbnail. Private, deleted, or restricted Pins and Pins without a visible poster image cannot be processed. The JPG is converted locally in your browser.</p></section></InfoPageShell>;
+  return <ToolPageFrame eyebrow="Pinterest video cover tool" title="Pinterest Thumbnail & Cover Image Downloader" description="Preview the cover image Pinterest exposes for a public video Pin and save a JPG copy." howTo="Paste a public Pinterest or pin.it video link, select the available cover image, preview it, then save the JPG to your device." faqs={faqs}><PinterestThumbnailDownloader /><section className="rounded-2xl border border-white/10 bg-[#141418] p-5"><h2 className="text-lg font-bold text-white">What works and what does not</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">Works when Pinterest provides a public Pin thumbnail. Private, deleted, or restricted Pins and Pins without a visible poster image cannot be processed. The JPG is converted locally in your browser.</p></section></ToolPageFrame>;
 }
