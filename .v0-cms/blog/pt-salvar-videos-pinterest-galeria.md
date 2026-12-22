@@ -2,6 +2,7 @@
 title: Como salvar vídeos do Pinterest na galeria do celular
 description: Veja como salvar um vídeo público do Pinterest no Fotos do iPhone ou na galeria do Android, sem instalar outro aplicativo.
 date: '2026-12-20'
+modifiedDate: '2026-12-22'
 status: published
 tags: [Pinterest, celular, iPhone, Android]
 image: /images/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery.svg
@@ -32,7 +33,7 @@ O Safari pode pedir confirmação para iniciar o download. Se você não encontr
 3. Escolha o vídeo e confirme o download no navegador.
 4. Procure o arquivo em **Downloads**. O app Galeria pode levar alguns instantes para indexá-lo.
 
-Se o vídeo não aparecer na galeria, abra-o pelo gerenciador de arquivos. Verifique também se o Chrome pode salvar arquivos e se há espaço disponível no aparelho.
+Se o vídeo não aparecer na galeria, abra-o pelo gerenciador de arquivos. Verifique também se o Chrome pode salvar arquivos e se há espaço disponível no aparelho. Quando o download terminar, use **Mover** ou **Copiar** no gerenciador de arquivos para colocá-lo em uma pasta personalizada; os nomes e a indexação da Galeria variam conforme o aparelho.
 
 ## Link, áudio e qualidade
 
@@ -40,7 +41,7 @@ Um link `pin.it` é um endereço curto que redireciona ao Pin. Se não funcionar
 
 O áudio permanece quando está incluído no arquivo de origem que o Pinterest expõe. Se não houver som, teste o Pin original e reproduza o arquivo em outro player. A resolução também depende da fonte: se o Pinterest disponibiliza 720p, o download não cria 1080p nem 4K real. O KikPin não adiciona marca d’água. Para solucionar o áudio, leia o guia de [vídeos e Idea Pins com som](/pt/blog/baixar-videos-pinterest-com-audio).
 
-Salve apenas conteúdo público que seja seu ou que você tenha autorização para usar. Se o navegador falhar, copie o link novamente e confira a conexão antes de tentar outro download.
+Salve apenas conteúdo público que seja seu ou que você tenha autorização para usar. Se o navegador falhar, copie o link novamente e confira a conexão antes de tentar outro download. O download nativo do Pinterest está disponível apenas para algumas imagens: a ajuda atual orienta abrir o menu de três pontos do Pin e escolher **Baixar imagem**; essa opção não foi transferida universalmente para o menu Compartilhar. Se não aparecer, tente os três pontos do Pin no feed ou use um navegador. Essa opção nativa não baixa vídeos. Consulte a [ajuda oficial do Pinterest sobre baixar imagens](https://help.pinterest.com/en/article/download-an-image).
 
 ## Salvar pelo Chrome no Android
 

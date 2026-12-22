@@ -52,7 +52,7 @@ export const guides = [
     metaDescription: 'Step-by-step guide to saving public Pinterest videos, Idea Pins, and pin.it links directly to iPhone Photos (iOS Safari) and Android Gallery in HD without watermarks or apps.',
     date: 'Nov 27, 2026',
     datePublished: mobileArticleDate,
-    dateModified: '2026-12-20',
+    dateModified: '2026-12-22',
     intro: 'You do not need another app just to save a public Pin. Use Safari on iPhone or Chrome on Android, then move the file to Photos or Gallery. The source audio remains in the video when Pinterest includes it in the file.',
     tip: 'A pin.it link is just a short share URL. Paste it into KikPin and it resolves to the public Pin. A looping Pin may still download as an MP4; the preview can look like a GIF while the source is video. Save Video moves the downloaded file to Photos without changing its source audio.',
     points: ['Only public Pins can be downloaded; a private Pin stays inaccessible.', 'On iPhone, Safari puts the file in Files first. Use Share → Save Video to move it into Photos; audio is preserved when it is in the source file.', 'On Android, Chrome saves to Downloads. Gallery apps may take a moment to index it.', 'Pinterest decides the file and resolution available. A 720p source cannot become real 4K through a downloader.'],
@@ -64,7 +64,7 @@ export const guides = [
       ]],
       ['Android Chrome: Downloads and Gallery', [
         'On Android, copy the Pin URL from the Share menu, open KikPin in Chrome, paste it, and choose Extract Media. Check the preview and duration, then download the desired source. Keep Chrome open until the download finishes and check its Downloads list for the final status. The file usually lives in the phone’s Downloads folder. If Gallery does not show it immediately, open it from the file manager first and allow the media library time to index it. Check free storage and the browser’s download permissions if Chrome pauses or fails.',
-        'Avoid starting several copies at once. A single completed download is easier to find and compare with the original. If a file is unusually small or stops before the Pin’s duration, it may be incomplete; remove that partial copy and retry once after confirming the connection is stable. You do not need to install an unknown gallery app simply because indexing is delayed.',
+        'Avoid starting several copies at once. A single completed download is easier to find and compare with the original. If a file is unusually small or stops before the Pin’s duration, it may be incomplete; remove that partial copy and retry once after confirming the connection is stable. You do not need to install an unknown gallery app simply because indexing is delayed. To keep a finished file in a custom folder, open it in the Android file manager and choose Move or Copy after Chrome reports completion; folder names and Gallery indexing vary by device.',
       ]],
       ['Desktop browser: choose and locate the source', [
         'The same public Pin can be opened on a computer. Copy its URL from Share or the address bar and paste it into KikPin. Confirm the link points to an individual Pin rather than a board, inspect the available media and choose the intended variant. Use the browser’s Downloads panel to see whether the transfer completed and choose Show in folder to locate it. Compare the thumbnail, file type, size, and duration before moving it elsewhere. If the Pin has multiple scenes, each can be listed as a separate clip.',
@@ -73,8 +73,12 @@ export const guides = [
         'Pinterest may serve a video through HLS, where a playlist describes short video segments and audio can be a separate track. The Pinterest player joins those tracks for playback; a saved file retains sound only when the matching audio source is available to the extraction. If the source upload is silent or Pinterest does not expose that audio track, a phone setting cannot restore it. Compare the original Pin with the completed download, test a second player, and check mute, volume, and Bluetooth output. For multi-scene Idea Pins, sound can differ from one clip to another.',
         'A `pin.it` link may open the Pinterest app or fail to redirect. Copy it again from Share or open the Pin in a browser and copy its full URL. If KikPin cannot find media, verify that the Pin is public and that the link is not a board or search page. Private and deleted Pins are not available through a public link. Retry an interrupted transfer only after checking the network and storage. Use the video downloader to review available sources and the Tools hub for browser-based image tasks. Save only content you own or have permission to use; never send your password or browser cookies to a downloader.',
       ]],
+      ['Pinterest’s built-in image download option', [
+        'Pinterest’s own Download image option is for eligible image Pins, not video downloads. Pinterest’s current help instructions say to open the Pin and use its ellipsis menu; the menu can appear underneath or at the top-right depending on the app and device. The option is not available for every Pin. If it is missing, Pinterest recommends trying the ellipsis menu from the home feed or using a browser. This option has not been universally moved to Share; Share is used to copy a public Pin link for KikPin.',
+        'If Pinterest cannot natively download a video Pin, use a public Pin link with KikPin to check whether a downloadable source is available. Pinterest may still restrict or omit some media. See Pinterest’s official image download instructions in the related links.',
+      ]],
     ],
-    relatedLinks: [['Pinterest video downloader', '/pinterest-video-downloader'], ['Free creator tools', '/tools'], ['Audio troubleshooting guide', '/blog/why-pinterest-videos-have-no-sound-fix']],
+    relatedLinks: [['Pinterest video downloader', '/pinterest-video-downloader'], ['Free creator tools', '/tools'], ['Audio troubleshooting guide', '/blog/why-pinterest-videos-have-no-sound-fix'], ['Pinterest Help: Download an image', 'https://help.pinterest.com/en/article/download-an-image']],
     coverAlt: 'KikPin mobile Pinterest saving guide cover showing a Pin link moving through KikPin to iPhone Photos and Android Gallery.',
     visuals: [
       { src: inlineImage('save-pinterest-videos-to-iphone-camera-roll-android-gallery', 1), alt: 'Three-step mobile diagram: copy a public Pinterest link, paste and extract it on KikPin, then save it to Photos or Gallery.', caption: 'Copy the public Pin link, extract the available file in KikPin, and save it to your phone.' },
@@ -149,7 +153,7 @@ export const guides = [
     ],
   },
   {
-    slug: 'troubleshooting-pinterest-downloads', category: 'Troubleshooting', title: 'Troubleshooting Pinterest downloads', excerpt: 'Fix common link, preview, and download problems with a few practical checks.', date: 'Nov 26, 2026', datePublished: articleDate, dateModified: '2026-12-20', intro: 'When a Pinterest download fails, the cause is often the link type, Pin visibility, or a browser download setting. Work through these checks before trying another source.', tip: 'If a short link does not open, open the Pin in Pinterest and copy its direct URL. Make sure it is public and still available.', points: ['Confirm the URL points to a single Pin, not a board or search page.', 'Try a fresh public link and allow the browser to save the file.', 'Private, removed, or restricted Pins cannot be extracted.'],
+    slug: 'troubleshooting-pinterest-downloads', category: 'Troubleshooting', title: 'Troubleshooting Pinterest downloads', excerpt: 'Fix common link, preview, and download problems with a few practical checks.', date: 'Nov 26, 2026', datePublished: articleDate, dateModified: '2026-12-22', intro: 'When a Pinterest download fails, the cause is often the link type, Pin visibility, or a browser download setting. Work through these checks before trying another source.', tip: 'If a short link does not open, open the Pin in Pinterest and copy its direct URL. Make sure it is public and still available.', points: ['Confirm the URL points to a single Pin, not a board or search page.', 'Try a fresh public link and allow the browser to save the file.', 'Private, removed, or restricted Pins cannot be extracted.'],
     coverAlt: 'KikPin troubleshooting cover with a public Pin, valid pin.it URL, and browser download checklist.',
     articleSections: [
       ['Check the link and the Pin first', [
@@ -163,6 +167,9 @@ export const guides = [
       ['Separate playback problems from source problems', [
         'Some Pinterest videos use HLS playlists that reference short video segments. Audio may be delivered as a separate track, which the Pinterest player combines with the video. A download can retain sound only if the matching audio track is available to the extraction. Play the original Pin with sound on, then test the saved file in another trusted player. Check device volume, muted tabs, and Bluetooth headphones before concluding the file is silent. If the source upload itself has no sound, or Pinterest does not expose its audio track, no downloader can restore it.',
         'When a still image or animation looks wrong, check the file extension and open it with a compatible viewer. A looping Pin may be an MP4 rather than a GIF. A resolution label describes the source Pinterest provides; a 720p file cannot become genuine 4K simply by downloading it again. For a clean public URL, try the pin.it Link Expander; to check available source files, open the Pinterest downloader. Only save media you own or have permission to use, and never share account passwords or browser cookies with a repair service. When you contact support about a failed public download, describe the browser, whether the Pin opens without signing in, and the visible error. Do not include private account information, session tokens, or cookies. Keep the original link intact when you retry so you can tell whether a new extraction used the same Pin. If a different public Pin works, the issue may be specific to the first Pin’s visibility or source rather than the device. These checks narrow the cause before you change browser settings or install another tool.',
+      ]],
+      ['If a Pinterest video opens in a new browser tab instead of downloading', [
+        'First check whether the new tab is a direct `.mp4` file. If it is, use the video player’s Download control or its three-dot menu when available; on desktop, right-click the video and choose Save video as if the browser offers that option. Keep the `.mp4` extension and confirm the saved file plays. If the new tab shows a `.m3u8` playlist, that is a streaming manifest rather than a complete MP4; do not simply rename it. Paste the public Pin URL into KikPin and download an MP4 source only when Pinterest exposes one that KikPin can resolve.',
       ]],
     ],
     visuals: [
@@ -179,7 +186,7 @@ export const guides = [
     ],
   },
   {
-    slug: 'understanding-pinterest-file-formats', category: 'Media formats', title: 'Understanding Pinterest file formats', excerpt: 'Learn what MP4, GIF, JPG, PNG, and WebP mean for the media you save from Pinterest.', date: 'Nov 26, 2026', datePublished: articleDate, dateModified: '2026-12-20', intro: 'Pinterest media can be delivered as a video stream, animation, or image. The file format you receive reflects what Pinterest exposes for that Pin.', tip: 'A Pin that looks like a GIF may be served as an MP4 video. Check the downloaded extension and open it with a compatible player.', points: ['MP4 is commonly used for video Pins and clips.', 'Images may be delivered as JPG, PNG, or WebP.', 'HLS is a segmented streaming format that may be assembled into a playable video when accessible.'],
+    slug: 'understanding-pinterest-file-formats', category: 'Media formats', title: 'Understanding Pinterest file formats', excerpt: 'Learn what MP4, GIF, JPG, PNG, and WebP mean for the media you save from Pinterest.', date: 'Nov 26, 2026', datePublished: articleDate, dateModified: '2026-12-22', intro: 'Pinterest media can be delivered as a video stream, animation, or image. The file format you receive reflects what Pinterest exposes for that Pin.', tip: 'A Pin that looks like a GIF may be served as an MP4 video. Check the downloaded extension and open it with a compatible player.', points: ['MP4 is commonly used for video Pins and clips.', 'Images may be delivered as JPG, PNG, or WebP.', 'HLS is a segmented streaming format that may be assembled into a playable video when accessible.'],
     coverAlt: 'KikPin format guide cover comparing MP4 video, GIF animation, JPG photo, and WebP image cards.',
     articleSections: [
       ['How to identify the downloaded format', [
@@ -194,6 +201,9 @@ export const guides = [
         'On Android, open a public Pin in Pinterest, select Share → Copy link, paste it into KikPin in Chrome, and download the chosen source. Check Chrome’s Downloads list, then open the file from Downloads if Gallery has not indexed it yet. On iPhone, use Safari, wait for the transfer, open Files → Downloads, and choose Share → Save Video to add an MP4 to Photos. On desktop, paste the single-Pin URL into KikPin and use the browser’s Downloads list or Show in folder to locate the completed file.',
         'If the file is missing, check that the URL points to one public Pin rather than a board and that the download status says complete. A pin.it short link may open the app; copy the full Pin URL from a browser if needed. If a video is silent, compare it with the original, check another player and audio output, and remember that HLS may keep audio on a separate track that is not available in every source. For browser-based image conversion and resizing, open the creator tools. Save only content you own or have permission to use.',
       ]],
+      ['Editor-ready MP4 and HLS playlists', [
+        'A `.m3u8` URL is an HLS playlist, not a standalone video file to import as if it were MP4. KikPin tries available MP4 source variants for supported public Pins and prefers widely compatible H.264/AVC options when they are available; Pinterest’s source determines the result, so H.264 is not guaranteed for every Pin. For Premiere, DaVinci Resolve, or CapCut, use the completed MP4 download and check the codec and resolution in your editor. If KikPin cannot resolve a downloadable MP4, it cannot promise an editor-ready file for that Pin.',
+      ]],
     ],
     relatedLinks: [['Pinterest video downloader', '/pinterest-video-downloader'], ['Free creator tools', '/tools']],
     visuals: [
@@ -202,7 +212,7 @@ export const guides = [
     ],
   },
   {
-    slug: 'save-pinterest-carousels-stories-gifs-hd', category: 'Media formats', title: 'Save Pinterest carousels, stories, and GIFs in HD', excerpt: 'Understand what is downloadable from image sets, animated Pins, and short-form Pinterest media.', date: 'Nov 26, 2026', datePublished: articleDate, dateModified: '2026-12-20', intro: 'Pinterest Pins can contain a single image, carousel, GIF, or video-like story content. Available files depend on the public Pin source.', tip: 'For a carousel, copy the link from the Pin rather than the board and review each slide exposed in the result.', points: ['Use the direct public Pin link.', 'Let KikPin identify the image, animation, or video source.', 'Choose the original available file; quality depends on Pinterest.'],
+    slug: 'save-pinterest-carousels-stories-gifs-hd', category: 'Media formats', title: 'Save Pinterest carousels, stories, and GIFs in HD', excerpt: 'Understand what is downloadable from image sets, animated Pins, and short-form Pinterest media.', date: 'Nov 26, 2026', datePublished: articleDate, dateModified: '2026-12-22', intro: 'Pinterest Pins can contain a single image, carousel, GIF, or video-like story content. Available files depend on the public Pin source.', tip: 'For a carousel, copy the link from the Pin rather than the board and review each slide exposed in the result.', points: ['Use the direct public Pin link.', 'Let KikPin identify the image, animation, or video source.', 'Choose the original available file; quality depends on Pinterest.'],
     coverAlt: 'KikPin carousel and GIF guide with separate Pin slides and an animated source preview.',
     articleSections: [
       ['Choose the right item in a multi-slide Pin', [
@@ -217,7 +227,20 @@ export const guides = [
         'A looping preview does not prove a Pin is a GIF. Pinterest may deliver motion as MP4 video, and an MP4 can include sound. Some video is served through HLS, where playlists identify short segments and audio may be provided as a separate track. A player combines the tracks, but a downloaded file retains audio only if the matching source is accessible. If Pinterest’s source has no audio, no conversion can restore it. Test the original Pin, the completed download, another player, and the phone’s output setting before diagnosing a missing track.',
         'Image dimensions and video resolution also come from the available source. Saving an image in a different folder or converting its format does not recreate pixels lost upstream. If a short pin.it URL fails, open it in a browser and copy the full Pin address. Check that the Pin is public and that the URL identifies one item. The free creator tools are useful for working with your own images in the browser; use the matching downloader to inspect Pinterest media. Save only work you own or have permission to use. For a carousel you are organizing for personal reference, keep the slide order clear by checking each preview before saving and naming copies consistently. If one slide is missing, confirm that you selected the actual carousel Pin rather than a board containing several Pins. A separate media result can represent a different slide, so compare the preview with the Pin page instead of assuming a failed download. On mobile, open each file once before moving it to a shared album or project folder; this catches incomplete transfers and makes it easier to preserve the correct source and creator context.',
       ]],
+      ['Whole-board downloads, ZIP files, and metadata', [
+        'KikPin does not bulk-download an entire Pinterest board or package a board as a ZIP. It processes an individual public Pin and lists the media Pinterest exposes for that Pin. On mobile and laptop, save Pins one at a time with the direct Pin link; a laptop makes it easier to rename and sort files, while a phone saves them through the browser’s Downloads or Photos flow. Pinterest’s Save action keeps a Pin on a Pinterest board; it does not create a local ZIP archive.',
+        'For a personal reference archive, record each Pin’s title, creator, source URL, and date saved in a note or filename. Pinterest may not include titles or descriptions in the downloaded media file, so copy any public descriptive text you need manually. Avoid extensions or websites that ask for Pinterest passwords or session cookies to scrape a board: cookies can grant access to an account session. Use the official store listings and inspect permissions, and do not install tools that promise private or board-wide access KikPin does not provide.',
+      ]],
     ],
+    boardComparison: {
+      title: 'Pinterest board downloads: mobile vs. laptop',
+      headers: ['Device', 'KikPin workflow', 'Typical save location', 'Whole-board ZIP'],
+      rows: [
+        ['Mobile', 'Download each available item from an individual public Pin.', 'Android: Downloads; iPhone: Files or Photos.', 'Not supported; save Pins individually.'],
+        ['Laptop', 'Download each available item from an individual public Pin.', 'Browser Downloads folder.', 'Not supported; save Pins individually.'],
+      ],
+      note: 'KikPin does not crawl boards or create ZIP archives. Pinterest’s own Save action adds a Pin to a board inside Pinterest, not to a local download archive.',
+    },
     relatedLinks: [['Pinterest carousel downloader', '/pinterest-carousel-downloader'], ['Pinterest GIF downloader', '/pinterest-gif-downloader'], ['Free creator tools', '/tools']],
     visuals: [
       { src: inlineImage('save-pinterest-carousels-stories-gifs-hd', 1), alt: 'Carousel diagram with three separate source slides to review and save from a public Pinterest Pin.', caption: 'A carousel Pin may expose several original images as separate slides.' },
@@ -256,7 +279,10 @@ function getGuideReadingText(guide) {
     `iPhone: copy the Pin link, open KikPin in Safari, save from Files or Downloads. ${guide.points[1]}`,
     `Desktop: copy the Pin URL, paste it into KikPin, and download the source. ${guide.points[2]}`,
   ];
-  const referenceText = (guide.quickReference || []).flat();
+  const referenceText = [
+    ...(guide.quickReference || []).flat(),
+    ...(guide.boardComparison ? [guide.boardComparison.title, ...guide.boardComparison.headers, ...guide.boardComparison.rows.flat(), guide.boardComparison.note] : []),
+  ];
   const visualText = (guide.visuals || []).map(({ caption }) => caption);
   const sectionText = (guide.articleSections || []).flatMap(([heading, paragraphs]) => [heading, ...paragraphs]);
   const templateText = guide.mobileSteps
@@ -320,6 +346,10 @@ function ArticleSections({ sections = [], links = [] }) {
 }
 
 function QuickReference({ guide }) {
+  if (guide.boardComparison) {
+    return <section><h3 className="text-xl font-bold text-white">{guide.boardComparison.title}</h3><div className="mt-4 overflow-x-auto rounded-xl border border-white/10"><table className="w-full min-w-[720px] text-left text-sm"><caption className="sr-only">{guide.boardComparison.title}</caption><thead className="bg-white/[0.04] text-xs uppercase tracking-wide text-zinc-400"><tr>{guide.boardComparison.headers.map((header) => <th key={header} scope="col" className="px-4 py-3">{header}</th>)}</tr></thead><tbody className="divide-y divide-white/10 text-zinc-300">{guide.boardComparison.rows.map(([device, workflow, location, archive]) => <tr key={device}><th scope="row" className="px-4 py-3 font-medium text-white">{device}</th><td className="px-4 py-3">{workflow}</td><td className="px-4 py-3">{location}</td><td className="px-4 py-3">{archive}</td></tr>)}</tbody></table></div><p className="mt-3 text-xs leading-relaxed text-zinc-500">{guide.boardComparison.note}</p></section>;
+  }
+
   if (guide.quickReference) {
     return <section><h3 className="text-xl font-bold text-white">Quick reference: where your video saves</h3><div className="mt-4 overflow-x-auto rounded-xl border border-white/10"><table className="w-full min-w-[640px] text-left text-sm"><thead className="bg-white/[0.04] text-xs uppercase tracking-wide text-zinc-400"><tr><th className="px-4 py-3">Device</th><th className="px-4 py-3">Browser / tool</th><th className="px-4 py-3">Save location</th><th className="px-4 py-3">Common format</th></tr></thead><tbody className="divide-y divide-white/10 text-zinc-300">{guide.quickReference.map(([device, browser, location, format]) => <tr key={device}><th className="px-4 py-3 font-medium text-white">{device}</th><td className="px-4 py-3">{browser}</td><td className="px-4 py-3">{location}</td><td className="px-4 py-3">{format}</td></tr>)}</tbody></table></div><p className="mt-3 text-xs text-zinc-500">Pinterest controls which source files and formats are available for each Pin.</p></section>;
   }

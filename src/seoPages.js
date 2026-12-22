@@ -35,7 +35,7 @@ export const seoPages = {
     pathname: '/pinterest-image-downloader',
     title: 'Pinterest Image Downloader — Save Full-Resolution HD Photos | KikPin',
     description:
-      'Download original full-resolution Pinterest images and carousels in JPG/PNG without compression or login using KikPin.me.',
+      'Download the largest public Pinterest image or carousel source KikPin can resolve in its available JPG, PNG, or WebP format, without additional re-encoding by KikPin.',
     h1: 'Pinterest Image Downloader',
     eyebrow: 'Original Resolution · Photos · Carousels',
     lead:
@@ -43,6 +43,17 @@ export const seoPages = {
     sectionTitle: 'Save Pinterest photos at source resolution',
     sectionIntro:
       'KikPin resolves the largest image available for public Pins instead of saving only a small preview.',
+    imageVariantComparison: {
+      title: 'Pinterest image URL variants: preview sizes vs. originals',
+      headers: ['Pinterest path', 'Typical role', 'What to expect'],
+      rows: [
+        ['236x', 'Small preview rendition', 'Useful for quick previews; usually fewer pixels than larger variants.'],
+        ['564x', 'Medium preview rendition', 'A resized delivery variant; dimensions can vary by image.'],
+        ['736x', 'Larger preview rendition', 'Often a higher-resolution preview, but not necessarily the largest source.'],
+        ['originals', 'Largest exposed source path', 'May provide more detail; it is not a guarantee of an untouched upload or a fixed resolution.'],
+      ],
+      note: 'These path labels describe Pinterest delivery variants, not guaranteed pixel dimensions. KikPin looks for the largest source it can resolve and does not re-encode it; Pinterest may already have resized or compressed the image. Inspect the downloaded file dimensions when exact size matters.',
+    },
     topics: [
       { title: 'Full-resolution photos', description: 'Download the source image Pinterest serves, without re-encoding or adding compression.' },
       { title: 'Image carousels', description: 'Review the images available in a multi-image Pin and save the slide you need.' },
@@ -56,10 +67,10 @@ export const seoPages = {
     ],
     faqTitle: 'Pinterest image downloader FAQs',
     faqs: [
-      { question: 'Are images saved in their original resolution?', answer: 'KikPin selects the largest source image available from Pinterest for that public Pin. Resolution depends on the file Pinterest provides.' },
+      { question: 'Are images saved in their original resolution?', answer: 'KikPin selects the largest source image it can resolve for that public Pin, preferring an available originals source and then larger image renditions. Pinterest may resize or recompress media before KikPin receives it, so check the downloaded pixel dimensions; KikPin does not re-encode the selected source.' },
       { question: 'Can I download images from a Pinterest carousel?', answer: 'Yes. When Pinterest exposes multiple images, KikPin lists the available slides so you can preview and save each one.' },
       { question: 'How do I save Pinterest images on mobile?', answer: 'Open KikPin in Safari or Chrome, paste the Pin link, and download the image. On iPhone, use Files or Share > Save Image; on Android, find it in Downloads or Gallery.' },
-      { question: 'Can I download Pinterest images as JPG, PNG, or WebP?', answer: 'KikPin saves the image format Pinterest provides for that Pin, such as JPG, PNG, or WebP when available. The available format depends on the source.' },
+      { question: 'Can I download Pinterest images as JPG, PNG, or WebP?', answer: 'KikPin saves the image format Pinterest provides for that Pin, such as JPG, PNG, or WebP when available. If Pinterest provides a PNG with transparency, the source transparency is preserved; downloading cannot create transparency that is absent from the source.' },
       { question: 'Do I need an account or app to download an HD Pinterest image?', answer: 'No. Open KikPin in a browser, paste the public Pin link, and download the available source image. No KikPin account or app is required, and no watermark is added.' },
     ],
   },

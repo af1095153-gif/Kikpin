@@ -12,20 +12,20 @@ const languages = {
   de: `${site}/de`,
 };
 const paths = [
-  ['', 'daily', 1],
-  ['/ru', 'weekly', 0.9],
-  ['/hi', 'weekly', 0.9],
-  ['/es', 'weekly', 0.9],
-  ['/pt', 'weekly', 0.9],
-  ['/fr', 'weekly', 0.9],
-  ['/de', 'weekly', 0.9],
+  ['', 'daily', 1, '2026-12-22'],
+  ['/ru', 'weekly', 0.9, '2026-12-22'],
+  ['/hi', 'weekly', 0.9, '2026-12-22'],
+  ['/es', 'weekly', 0.9, '2026-12-22'],
+  ['/pt', 'weekly', 0.9, '2026-12-22'],
+  ['/fr', 'weekly', 0.9, '2026-12-22'],
+  ['/de', 'weekly', 0.9, '2026-12-22'],
   ['/pinterest-video-downloader', 'weekly', 0.9],
-  ['/pinterest-image-downloader', 'weekly', 0.8],
+  ['/pinterest-image-downloader', 'weekly', 0.8, '2026-12-22'],
   ['/pinterest-gif-downloader', 'weekly', 0.8],
   ['/pinterest-idea-pin-downloader', 'weekly', 0.8],
   ['/pinterest-story-downloader', 'weekly', 0.8],
   ['/pinterest-carousel-downloader', 'weekly', 0.8],
-  ['/pinterest-thumbnail-downloader', 'weekly', 0.7, '2026-12-20'],
+  ['/pinterest-thumbnail-downloader', 'weekly', 0.7, '2026-12-22'],
   ['/pin-it-link-expander', 'weekly', 0.7, '2026-12-20'],
   ['/supported-urls', 'monthly', 0.7],
   ['/extension', 'weekly', 0.8],
@@ -41,12 +41,12 @@ const paths = [
   ['/how-to-download-pinterest-videos', 'monthly', 0.6],
   ['/blog/how-to-download-pinterest-videos-idea-pins-with-audio', 'monthly', 0.7, '2026-12-20'],
   ['/blog/save-pinterest-content-offline-without-account', 'monthly', 0.7, '2026-12-20'],
-  ['/blog/troubleshooting-pinterest-downloads', 'monthly', 0.7, '2026-12-20'],
+  ['/blog/troubleshooting-pinterest-downloads', 'monthly', 0.7, '2026-12-22'],
   ['/blog/pinterest-video-quality-720p-1080p-4k', 'monthly', 0.7],
-  ['/blog/understanding-pinterest-file-formats', 'monthly', 0.7, '2026-12-20'],
-  ['/blog/save-pinterest-carousels-stories-gifs-hd', 'monthly', 0.7, '2026-12-20'],
+  ['/blog/understanding-pinterest-file-formats', 'monthly', 0.7, '2026-12-22'],
+  ['/blog/save-pinterest-carousels-stories-gifs-hd', 'monthly', 0.7, '2026-12-22'],
   ['/blog/privacy-first-pinterest-downloader-extension', 'monthly', 0.7, '2026-12-20'],
-  ['/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery', 'monthly', 0.7, '2026-12-20'],
+  ['/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery', 'monthly', 0.7, '2026-12-22'],
   ['/blog/is-it-legal-safe-to-download-pinterest-videos', 'monthly', 0.8, '2026-12-20'],
 ];
 const toolPaths = [
@@ -67,7 +67,7 @@ export async function GET() {
   const cmsEntries = (await cms.getEntries('blog')).filter(({ data }) => data.status === 'published');
   const existingPaths = new Set([...paths, ...toolPaths].map(([path]) => path));
   const cmsPaths = cmsEntries
-    .map(({ slug, data }) => [data.routePath || `/blog/${slug}`, 'monthly', 0.7, data.date || lastModified])
+    .map(({ slug, data }) => [data.routePath || `/blog/${slug}`, 'monthly', 0.7, data.modifiedDate || data.date || lastModified])
     .filter(([path]) => !existingPaths.has(path));
   const groups = new Map();
   for (const { data } of cmsEntries) {

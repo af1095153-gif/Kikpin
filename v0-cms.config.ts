@@ -9,6 +9,7 @@ export default defineConfig({
         category: fields.text(),
         excerpt: fields.textarea(),
         metaDescription: fields.textarea().optional(),
+        modifiedDate: fields.date().optional(),
         locale: z.enum(['en', 'es', 'pt', 'ru', 'hi']).default('en'),
         routePath: fields.text().optional(),
         translationOf: fields.text().optional(),

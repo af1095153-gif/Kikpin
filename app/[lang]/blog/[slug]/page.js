@@ -41,6 +41,8 @@ export async function generateMetadata({ params }) {
       type: 'article',
       url: `${site}${entry.data.routePath}`,
       images: entry.data.image ? [{ url: `${site}${entry.data.image}`, width: 1200, height: 675, alt: entry.data.coverAlt || entry.title }] : undefined,
+      publishedTime: entry.data.date,
+      modifiedTime: entry.data.modifiedDate || entry.data.date,
     },
   };
 }

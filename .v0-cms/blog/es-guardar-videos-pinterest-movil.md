@@ -2,6 +2,7 @@
 title: Cómo guardar videos de Pinterest en la galería del móvil
 description: Pasos para guardar un video público de Pinterest en Fotos de iPhone o en la galería de Android, sin instalar otra aplicación.
 date: '2026-12-20'
+modifiedDate: '2026-12-22'
 status: published
 tags: [Pinterest, móvil, iPhone, Android]
 image: /images/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery.svg
@@ -32,7 +33,7 @@ Safari puede pedir confirmación antes de descargar. Si no ves el archivo, revis
 3. Elige el video y acepta la descarga del navegador.
 4. Busca el archivo en **Descargas**. La aplicación Galería puede tardar un momento en indexarlo.
 
-Si el archivo no aparece en la galería, ábrelo desde el administrador de archivos. Comprueba también que Chrome tenga permiso para guardar archivos y que haya espacio disponible en el teléfono.
+Si el archivo no aparece en la galería, ábrelo desde el administrador de archivos. Comprueba también que Chrome tenga permiso para guardar archivos y que haya espacio disponible en el teléfono. Cuando la descarga haya terminado, usa la opción **Mover** o **Copiar** del administrador de archivos para guardarla en una carpeta personalizada; los nombres y la indexación de Galería varían según el dispositivo.
 
 ## Enlaces, audio y calidad
 
@@ -40,7 +41,7 @@ Un enlace `pin.it` es una dirección corta que redirige al Pin. Si no se resuelv
 
 El audio se conserva cuando está incluido en el archivo fuente que Pinterest expone. Comprueba el Pin original y reproduce el archivo en otro reproductor si no oyes sonido. La resolución también depende de cada fuente: si Pinterest ofrece 720p, descargarlo al móvil no crea 1080p ni 4K real. KikPin no añade marcas de agua. Para más pasos sobre sonido, consulta la guía de [videos e Idea Pins con audio](/es/blog/descargar-videos-pinterest-con-audio).
 
-Guarda solo contenido público que te pertenezca o que tengas permiso para utilizar. Si el navegador falla, vuelve a copiar el enlace y comprueba la conexión antes de intentar otra descarga.
+Guarda solo contenido público que te pertenezca o que tengas permiso para utilizar. Si el navegador falla, vuelve a copiar el enlace y comprueba la conexión antes de intentar otra descarga. La descarga nativa de Pinterest solo está disponible para algunas imágenes: su ayuda actual indica abrir el menú de tres puntos del Pin y elegir **Descargar imagen**; no se ha trasladado de forma universal al menú Compartir. Si no aparece, prueba los tres puntos del Pin en el feed o un navegador. Los videos no se descargan con esta opción nativa. Consulta la [ayuda oficial de Pinterest sobre descargar imágenes](https://help.pinterest.com/en/article/download-an-image).
 
 ## Guardar en un ordenador
 

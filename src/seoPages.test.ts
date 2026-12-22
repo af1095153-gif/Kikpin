@@ -17,7 +17,7 @@ const expectedPages = [
     route: '/pinterest-image-downloader',
     title: 'Pinterest Image Downloader — Save Full-Resolution HD Photos | KikPin',
     description:
-      'Download original full-resolution Pinterest images and carousels in JPG/PNG without compression or login using KikPin.me.',
+      'Download the largest public Pinterest image or carousel source KikPin can resolve in its available JPG, PNG, or WebP format, without additional re-encoding by KikPin.',
     h1: 'Pinterest Image Downloader',
   },
   {
