@@ -7,7 +7,11 @@ import { languages } from '../../lib/i18n.js';
 export const Header = memo(function Header({ onPasteAction, actionLabel = 'Paste Link', locale = 'en' }) {
   function changeLanguage(event) {
     const code = event.target.value;
-    window.location.href = code === 'en' ? '/' : `/${code}`;
+    const destination = code === 'en' ? '/' : `/${code}`;
+    if (locale === 'ar' && code !== 'ar') {
+      document.cookie = `kikpin_locale_switch=1; Path=/; Max-Age=10; SameSite=Lax${window.location.protocol === 'https:' ? '; Secure' : ''}`;
+    }
+    window.location.href = destination;
   }
 
   async function handlePasteAction() {
@@ -34,6 +38,7 @@ export const Header = memo(function Header({ onPasteAction, actionLabel = 'Paste
     de: ['Videos', 'Bilder', 'GIFs', 'Idea Pins', 'Tools', 'Erweiterung', 'Blog', 'Vergleich'],
     ru: ['Видео', 'Изображения', 'GIF', 'Пины-идеи', 'Инструменты', 'Расширение', 'Блог', 'Сравнение'],
     hi: ['वीडियो', 'इमेज', 'GIF', 'Idea Pins', 'टूल', 'एक्सटेंशन', 'ब्लॉग', 'तुलना'],
+    ar: ['فيديو', 'صور', 'GIF', 'شرائح Idea Pin', 'الأدوات', 'الإضافة', 'المدونة', 'مقارنة'],
   };
   const navItems = [
     ['/pinterest-video-downloader', 'Video'], ['/pinterest-image-downloader', 'Images'],
@@ -43,26 +48,26 @@ export const Header = memo(function Header({ onPasteAction, actionLabel = 'Paste
   const labels = navLabels[locale] || navLabels.en;
   const languageLabels = {
     en: 'Choose language', es: 'Elegir idioma', pt: 'Escolher idioma',
-    fr: 'Choisir la langue', de: 'Sprache wählen', ru: 'Выбрать язык', hi: 'भाषा चुनें',
+    fr: 'Choisir la langue', de: 'Sprache wählen', ru: 'Выбрать язык', hi: 'भाषा चुनें', ar: 'اختيار اللغة',
   };
   const languageLabel = languageLabels[locale] || languageLabels.en;
 
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0B0B0E]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-2 sm:px-6 lg:h-14 lg:flex-nowrap lg:justify-between lg:gap-4 lg:py-0">
-        <a href="/" className="order-1 flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md text-lg font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
+        <a href={locale === 'ar' ? '/ar' : '/'} className="order-1 flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md text-lg font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
           <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-lg bg-[#E60023] text-sm font-extrabold">K</span>
           <span>KikPin</span>
         </a>
-        <nav aria-label="Primary navigation" className="order-3 flex w-full gap-4 overflow-x-auto pb-1 text-xs font-medium text-zinc-400 lg:order-2 lg:w-auto lg:gap-5 lg:overflow-visible lg:pb-0 lg:text-sm">
-          {navItems.map(([href], index) => <a key={href} href={href} className="shrink-0 whitespace-nowrap hover:text-white">{labels[index]}</a>)}
+        <nav aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'} className="order-3 flex w-full gap-4 overflow-x-auto pb-1 text-xs font-medium text-zinc-400 lg:order-2 lg:w-auto lg:gap-5 lg:overflow-visible lg:pb-0 lg:text-sm">
+          {(locale === 'ar' ? navItems.slice(0, 4) : navItems).map(([href], index) => <a key={href} href={locale === 'ar' ? `/ar${href}` : href} className="shrink-0 whitespace-nowrap hover:text-white">{labels[index]}</a>)}
         </nav>
         <div className="order-2 ml-auto flex shrink-0 items-center gap-2 lg:order-3 lg:ml-0">
           <label className="flex h-10 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 text-xs text-zinc-200 focus-within:ring-2 focus-within:ring-[#E60023]">
             <Globe2 aria-hidden="true" className="size-4 text-[#FF7182]" />
             <span className="sr-only">{languageLabel}</span>
-            <select aria-label={languageLabel} value={locale} onChange={changeLanguage} className="max-w-[74px] cursor-pointer bg-transparent text-white outline-none">
-              {languages.map((language) => <option key={language.code} value={language.code} className="bg-[#141418]">{language.code.toUpperCase()}</option>)}
+            <select aria-label={languageLabel} value={locale} onChange={changeLanguage} className={`${locale === 'ar' ? 'max-w-[112px]' : 'max-w-[74px]'} cursor-pointer bg-transparent text-white outline-none`}>
+              {languages.map((language) => <option key={language.code} value={language.code} className="bg-[#141418]">{language.code === 'ar' ? 'العربية' : language.code.toUpperCase()}</option>)}
             </select>
             <ChevronDown aria-hidden="true" className="size-3 text-zinc-500" />
           </label>

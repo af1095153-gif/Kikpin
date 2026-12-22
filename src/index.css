@@ -36,3 +36,50 @@
 .text-balance {
   text-wrap: balance;
 }
+
+html[lang="ar"] {
+  font-family: "Noto Sans Arabic", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+  font-family: "Noto Sans Arabic", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+html[dir="rtl"] .float-right {
+  float: left;
+}
+
+html[dir="rtl"] input[dir="ltr"],
+html[dir="rtl"] textarea[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] footer div:has(> a[href*="dofollow.tools"]),
+html[dir="rtl"] footer div:has(> a[href*="launchbuff.com"]),
+html[dir="rtl"] footer a[href^="https://"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[dir="rtl"] .lucide-arrow-right {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .font-mono {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

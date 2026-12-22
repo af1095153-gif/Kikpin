@@ -40,22 +40,30 @@ const formatNotes = {
 };
 
 export default function SeoLandingSection({ page }) {
-  const notes = formatNotes[page.pathname];
+  const isArabic = page.locale === 'ar';
+  const ui = isArabic
+    ? { works: 'ما الذي يعمل', limits: 'القيود', troubleshooting: 'استكشاف الأخطاء',
+      defaultHeading: 'حدود المصدر ومشكلات التنزيل', defaultLimits: 'تتوقف الإتاحة والصيغة والدقة على الملفات العامة التي يتيحها Pinterest لهذا Pin. لا يتجاوز KikPin إعدادات الخصوصية ولا يستعيد ملفات مفقودة.',
+      defaultHelp: 'تحقق من أن الرابط يشير إلى Pin عام واحد، ثم راجع معاينة الملف وأبعاده قبل التنزيل.' }
+    : { works: 'What works', limits: 'What does not', troubleshooting: 'Troubleshooting', defaultHeading: 'Troubleshooting and source limits', defaultLimits: 'Availability, format, and resolution depend on the public files Pinterest exposes for this Pin.', defaultHelp: 'Check that the link points to one public Pin, then review the preview and dimensions before downloading.' };
+  const notes = isArabic
+    ? { heading: ui.defaultHeading, works: page.sectionIntro, limits: ui.defaultLimits, help: ui.defaultHelp }
+    : formatNotes[page.pathname];
   return (
     <section className="mt-16 border-t border-white/10 pt-12">
       <FAQStructuredData faqs={page.faqs} />
       <h2 className="text-xl font-bold tracking-[-0.01em] text-white sm:text-2xl">{page.sectionTitle}</h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">{page.sectionIntro}</p>
-      {page.imageVariantComparison && <section aria-labelledby="image-variant-comparison-heading" className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-[#141418]"><h3 id="image-variant-comparison-heading" className="px-5 pt-5 text-lg font-semibold text-white">{page.imageVariantComparison.title}</h3><div className="mt-4 overflow-x-auto"><table className="w-full min-w-[640px] text-left text-sm"><caption className="sr-only">{page.imageVariantComparison.title}</caption><thead className="bg-white/[0.04] text-xs uppercase tracking-wide text-zinc-400"><tr>{page.imageVariantComparison.headers.map((header) => <th key={header} scope="col" className="px-5 py-3">{header}</th>)}</tr></thead><tbody className="divide-y divide-white/10 text-zinc-300">{page.imageVariantComparison.rows.map(([path, role, detail]) => <tr key={path}><th scope="row" className="whitespace-nowrap px-5 py-3 font-mono font-semibold text-white">{path}</th><td className="px-5 py-3">{role}</td><td className="px-5 py-3">{detail}</td></tr>)}</tbody></table></div><p className="px-5 pb-5 pt-3 text-xs leading-relaxed text-zinc-500">{page.imageVariantComparison.note}</p></section>}
+      {page.imageVariantComparison && <section aria-labelledby="image-variant-comparison-heading" className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-[#141418]"><h3 id="image-variant-comparison-heading" className="px-5 pt-5 text-lg font-semibold text-white">{page.imageVariantComparison.title}</h3><div className="mt-4 overflow-x-auto"><table className="w-full min-w-[640px] text-start text-sm"><caption className="sr-only">{page.imageVariantComparison.title}</caption><thead className="bg-white/[0.04] text-xs uppercase tracking-wide text-zinc-400"><tr>{page.imageVariantComparison.headers.map((header) => <th key={header} scope="col" className="px-5 py-3">{header}</th>)}</tr></thead><tbody className="divide-y divide-white/10 text-zinc-300">{page.imageVariantComparison.rows.map(([path, role, detail]) => <tr key={path}><th scope="row" className="whitespace-nowrap px-5 py-3 font-mono font-semibold text-white">{path}</th><td className="px-5 py-3">{role}</td><td className="px-5 py-3">{detail}</td></tr>)}</tbody></table></div><p className="px-5 pb-5 pt-3 text-xs leading-relaxed text-zinc-500">{page.imageVariantComparison.note}</p></section>}
       {notes && (
         <section aria-labelledby="format-guidance-heading" className="mt-8 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
           <h3 id="format-guidance-heading" className="text-lg font-semibold text-white">{notes.heading}</h3>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <article><h4 className="text-sm font-semibold text-zinc-200">What works</h4><p className="mt-2 text-sm leading-relaxed text-zinc-400">{notes.works}</p></article>
-            <article><h4 className="text-sm font-semibold text-zinc-200">What does not</h4><p className="mt-2 text-sm leading-relaxed text-zinc-400">{notes.limits}</p></article>
+            <article><h4 className="text-sm font-semibold text-zinc-200">{ui.works}</h4><p className="mt-2 text-sm leading-relaxed text-zinc-400">{notes.works}</p></article>
+            <article><h4 className="text-sm font-semibold text-zinc-200">{ui.limits}</h4><p className="mt-2 text-sm leading-relaxed text-zinc-400">{notes.limits}</p></article>
           </div>
           <details className="mt-4 border-t border-white/10 pt-4">
-            <summary className="cursor-pointer text-sm font-semibold text-zinc-200">Troubleshooting</summary>
+            <summary className="cursor-pointer text-sm font-semibold text-zinc-200">{ui.troubleshooting}</summary>
             <p className="mt-2 text-sm leading-relaxed text-zinc-400">{notes.help}</p>
           </details>
         </section>

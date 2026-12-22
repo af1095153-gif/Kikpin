@@ -10,7 +10,7 @@ export default defineConfig({
         excerpt: fields.textarea(),
         metaDescription: fields.textarea().optional(),
         modifiedDate: fields.date().optional(),
-        locale: z.enum(['en', 'es', 'pt', 'ru', 'hi']).default('en'),
+        locale: z.enum(['en', 'es', 'pt', 'ru', 'hi', 'ar']).default('en'),
         routePath: fields.text().optional(),
         translationOf: fields.text().optional(),
         coverAlt: fields.text().optional(),

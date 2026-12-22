@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { getSeoPage, seoPages } from './seoPages';
-import { getLocaleCopy } from '../lib/i18n.js';
+import { getLocaleCopy, languages, locales, translations } from '../lib/i18n.js';
 import { GET as getSitemap } from '../app/sitemap.xml/route.js';
 
 const expectedPages = [
@@ -250,4 +250,58 @@ test('Next layout preserves the KikPin typography and theme metadata', () => {
   assert.doesNotMatch(layout, /Plus\+Jakarta\+Sans|JetBrains\+Mono/);
   assert.match(layout, /themeColor:\s*'#0B0B0E'/);
   assert.match(layout, /metadataBase:\s*new URL\('https:\/\/kikpin\.me'\)/);
+});
+
+test('Arabic locale is unique, complete for the homepage, and sets RTL document direction', () => {
+  assert.equal(locales.filter((locale) => locale === 'ar').length, 1);
+  assert.equal(languages.filter(({ code }) => code === 'ar').length, 1);
+  const arabic = getLocaleCopy('ar');
+  assert.ok(arabic);
+  for (const key of Object.keys(translations.en)) assert.ok(key in arabic, `Missing Arabic homepage key: ${key}`);
+  assert.match(arabic.title, /[\u0600-\u06FF]/);
+  assert.match(arabic.faqs[0][0], /[\u0600-\u06FF]/);
+  const layout = readFileSync(new URL('../app/layout.js', import.meta.url), 'utf8');
+  assert.match(layout, /lang=\{locale\} dir=\{locale === 'ar' \? 'rtl' : 'ltr'\}/);
+});
+
+test('Arabic core downloader pages have localized titles, copy, and route metadata', () => {
+  const routes = [
+    '/pinterest-video-downloader', '/pinterest-image-downloader', '/pinterest-gif-downloader',
+    '/pinterest-idea-pin-downloader', '/pinterest-story-downloader', '/pinterest-carousel-downloader',
+  ];
+  for (const route of routes) {
+    const page = getSeoPage(route, 'ar');
+    assert.ok(page, `Missing Arabic SEO page: ${route}`);
+    assert.match(page.title, /[\u0600-\u06FF]/);
+    assert.match(page.description, /[\u0600-\u06FF]/);
+    assert.ok(page.faqs.length > 0, `Missing Arabic FAQs: ${route}`);
+    assert.ok(page.steps.every((step) => /[\u0600-\u06FF]/.test(step.description)), `Missing Arabic steps: ${route}`);
+  }
+});
+
+test('Arabic core sitemap URLs are unique and paired bidirectionally with English', async () => {
+  const xml = await (await getSitemap()).text();
+  const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+  const locations = blocks.map((block) => block.match(/<loc>([^<]+)<\/loc>/)?.[1]).filter(Boolean);
+  assert.equal(new Set(locations).size, locations.length);
+  const pairs = [
+    ['/pinterest-video-downloader', '/ar/pinterest-video-downloader'],
+    ['/pinterest-image-downloader', '/ar/pinterest-image-downloader'],
+    ['/pinterest-gif-downloader', '/ar/pinterest-gif-downloader'],
+    ['/pinterest-idea-pin-downloader', '/ar/pinterest-idea-pin-downloader'],
+    ['/pinterest-story-downloader', '/ar/pinterest-story-downloader'],
+    ['/pinterest-carousel-downloader', '/ar/pinterest-carousel-downloader'],
+    ['/pinterest-thumbnail-downloader', '/ar/pinterest-thumbnail-downloader'],
+    ['/pin-it-link-expander', '/ar/pin-it-link-expander'],
+  ];
+  for (const [englishPath, arabicPath] of pairs) {
+    for (const path of [englishPath, arabicPath]) {
+      const block = blocks.find((entry) => entry.includes(`<loc>https://kikpin.me${path}</loc>`));
+      assert.ok(block, `Missing sitemap entry ${path}`);
+      const alternates = [...block.matchAll(/hreflang="([^"]+)"/g)].map((match) => match[1]);
+      assert.equal(alternates.filter((language) => language === 'en').length, 1, `Expected one English alternate for ${path}`);
+      assert.equal(alternates.filter((language) => language === 'ar').length, 1, `Expected one Arabic alternate for ${path}`);
+      assert.equal(alternates.filter((language) => language === 'x-default').length, 1, `Expected one x-default alternate for ${path}`);
+    }
+  }
 });

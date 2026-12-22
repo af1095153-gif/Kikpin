@@ -23,6 +23,7 @@ export async function generateMetadata({ params }) {
     description: copy.description,
     alternates: { canonical: `${siteUrl}/${lang}`, languages: hreflangs },
     openGraph: { title: copy.title, description: copy.description, url: `${siteUrl}/${lang}`, siteName: 'KikPin', type: 'website' },
+    twitter: { card: 'summary_large_image', title: copy.title, description: copy.description },
   };
 }
 

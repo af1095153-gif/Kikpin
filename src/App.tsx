@@ -25,11 +25,19 @@ import {
   validatePinUrlInput,
 } from './utils/pinterestClient';
 import { getSeoPage } from './seoPages';
+import { getLocaleCopy } from '../lib/i18n.js';
 import SeoLandingSection from './components/SeoLandingSection';
 import { SiteFooter } from './components/ToolLinks';
 import { LatestBlog, TrustpilotBadge } from './components/BlogContent';
 
-function getFriendlyExtractionError(payload: { code?: string; error?: string }, status: number) {
+function getFriendlyExtractionError(payload: { code?: string; error?: string }, status: number, locale = 'en') {
+  if (locale === 'ar') {
+    if (payload.code === 'UPSTREAM_RATE_LIMIT' || status === 429) return 'قيّد Pinterest الطلبات مؤقتًا. انتظر قليلًا ثم أعد المحاولة.';
+    if (payload.code === 'PRIVATE_OR_RESTRICTED_PIN' || payload.code === 'PIN_NOT_FOUND') return 'هذا Pin خاص أو محذوف أو غير متاح. يعالج KikPin المنشورات العامة فقط.';
+    if (payload.code === 'INVALID_URL' || payload.code === 'UNSUPPORTED_HOST') return 'أدخل رابط Pin عامًّا صالحًا من Pinterest أو pin.it.';
+    if (payload.code === 'UPSTREAM_FETCH_ERROR' || status >= 500) return 'تعذّر الوصول إلى Pinterest الآن. انتظر قليلًا ثم أعد المحاولة.';
+    return 'تعذّر استخراج الوسائط من هذا الرابط. تحقق من أن Pin عام ثم أعد المحاولة.';
+  }
   if (payload.code === 'UPSTREAM_RATE_LIMIT' || status === 429) {
     return 'Pinterest temporarily limited requests. Wait a moment and retry.';
   }
@@ -45,8 +53,9 @@ function getFriendlyExtractionError(payload: { code?: string; error?: string }, 
   return payload.error || `Failed to extract Pin media (HTTP ${status}).`;
 }
 
-export default function App({ pathname = '/' }: { pathname?: string }) {
-  const seoPage = getSeoPage(pathname);
+export default function App({ pathname = '/', locale = 'en' }: { pathname?: string; locale?: string }) {
+  const copy = getLocaleCopy(locale) || getLocaleCopy('en')!;
+  const seoPage = getSeoPage(pathname, locale);
   const [urlInput, setUrlInput] = useState('');
   const [status, setStatus] = useState<ExtractionStatus>('idle');
   const [result, setResult] = useState<PinMediaResult | null>(null);
@@ -72,7 +81,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
     if (!validation.valid || !validation.normalized) {
       setStatus('error');
       setResult(null);
-      setErrorMessage(validation.error || 'Please enter a valid Pinterest URL.');
+      setErrorMessage(locale === 'ar' ? copy.error : validation.error || 'Please enter a valid Pinterest URL.');
       return;
     }
 
@@ -91,7 +100,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
       if (!response.ok) {
         setStatus('error');
         setResult(null);
-        setErrorMessage(getFriendlyExtractionError(payload || {}, response.status));
+        setErrorMessage(getFriendlyExtractionError(payload || {}, response.status, locale));
         return;
       }
 
@@ -108,12 +117,12 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
       if (requestId !== activeRequestIdRef.current) return;
       setStatus('error');
       setResult(null);
-      setErrorMessage('Network error while contacting the extractor. Please try again.');
+      setErrorMessage(locale === 'ar' ? 'حدث خطأ في الشبكة أثناء الاتصال بخدمة الاستخراج. أعد المحاولة.' : 'Network error while contacting the extractor. Please try again.');
     }
   }, [urlInput]);
 
   useEffect(() => {
-    if (queryUrlHandledRef.current || pathname !== '/') return;
+    if (queryUrlHandledRef.current) return;
     queryUrlHandledRef.current = true;
 
     const queryUrl = new URLSearchParams(window.location.search).get('url');
@@ -126,7 +135,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
     const inputEl = document.getElementById('pin-url-input') as HTMLInputElement | null;
 
     if (!navigator.clipboard || typeof navigator.clipboard.readText !== 'function') {
-      setClipboardNotice('Clipboard access is restricted here. Focus the input and press Ctrl+V or Cmd+V.');
+      setClipboardNotice(locale === 'ar' ? 'الوصول إلى الحافظة مقيّد هنا. اضغط داخل الحقل ثم استخدم Ctrl+V أو Cmd+V.' : 'Clipboard access is restricted here. Focus the input and press Ctrl+V or Cmd+V.');
       inputEl?.focus();
       return;
     }
@@ -135,7 +144,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
       const text = await navigator.clipboard.readText();
       const trimmed = (text || '').trim();
       if (!trimmed) {
-        setClipboardNotice('Your clipboard is empty. Copy a Pinterest link first, then click Paste.');
+        setClipboardNotice(locale === 'ar' ? 'الحافظة فارغة. انسخ رابط Pinterest أولًا ثم اضغط لصق.' : 'Your clipboard is empty. Copy a Pinterest link first, then click Paste.');
         inputEl?.focus();
         return;
       }
@@ -145,11 +154,11 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
       if (check.valid) {
         await runExtraction(trimmed);
       } else {
-        setClipboardNotice('Pasted clipboard text. Make sure it is a pinterest.com or pin.it link.');
+        setClipboardNotice(locale === 'ar' ? 'تم لصق النص. تحقق من أنه رابط pinterest.com أو pin.it.' : 'Pasted clipboard text. Make sure it is a pinterest.com or pin.it link.');
         inputEl?.focus();
       }
     } catch {
-      setClipboardNotice('Browser blocked clipboard read. Click inside the box and press Ctrl+V or Cmd+V.');
+      setClipboardNotice(locale === 'ar' ? 'منع المتصفح قراءة الحافظة. اضغط داخل الحقل ثم استخدم Ctrl+V أو Cmd+V.' : 'Browser blocked clipboard read. Click inside the box and press Ctrl+V or Cmd+V.');
       inputEl?.focus();
     }
   }, [runExtraction]);
@@ -182,10 +191,11 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
         onPasteAction:
           pathname === '/extension'
             ? () => {
-                window.location.href = '/pinterest-video-downloader#downloader';
+                window.location.href = `${locale === 'ar' ? '/ar' : ''}/pinterest-video-downloader#downloader`;
               }
             : handlePasteFromClipboard,
-        actionLabel: pathname === '/extension' ? 'Open Downloader' : undefined,
+        actionLabel: locale === 'ar' ? copy.paste : pathname === '/extension' ? 'Open Downloader' : undefined,
+        locale,
       }} />
 
       <main className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14">
@@ -274,6 +284,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
               onSubmit={runExtraction}
               onPasteClick={handlePasteFromClipboard}
               pathname={pathname}
+              locale={locale}
               onClear={handleClear}
             />
           </div>
@@ -286,6 +297,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
         <MediaResultCard
           key={result ? `${result.sourceUrl}-${result.mediaUrl}` : status}
           status={status}
+          locale={locale}
           result={result}
           errorMessage={errorMessage}
           onRetry={() => runExtraction()}
@@ -307,6 +319,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
 
         <RecentHistorySection
           items={history}
+          locale={locale}
           onSelectHistoryItem={handleSelectHistoryItem}
           onClearHistory={handleClearHistory}
         />
@@ -319,7 +332,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
         )}
       </main>
 
-      <SiteFooter />
+      <SiteFooter locale={locale} />
     </div>
   );
 }

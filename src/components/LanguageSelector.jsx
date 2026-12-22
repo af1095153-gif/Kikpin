@@ -6,7 +6,11 @@ import { languages } from '../../lib/i18n.js';
 export function LanguageSelector({ locale }) {
   function changeLanguage(event) {
     const code = event.target.value;
-    window.location.href = code === 'en' ? '/' : `/${code}`;
+    const destination = code === 'en' ? '/' : `/${code}`;
+    if (locale === 'ar' && code !== 'ar') {
+      document.cookie = `kikpin_locale_switch=1; Path=/; Max-Age=10; SameSite=Lax${window.location.protocol === 'https:' ? '; Secure' : ''}`;
+    }
+    window.location.href = destination;
   }
 
   return (

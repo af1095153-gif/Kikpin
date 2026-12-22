@@ -1,3 +1,5 @@
+import { arabicSeoPages } from './arabicSeoPages.js';
+
 export const seoPages = {
   '/pinterest-video-downloader': {
     pathname: '/pinterest-video-downloader',
@@ -251,6 +253,7 @@ export const seoPages = {
   },
 };
 
-export function getSeoPage(pathname) {
+export function getSeoPage(pathname, locale = 'en') {
+  if (locale === 'ar') return arabicSeoPages[pathname] || null;
   return seoPages[pathname] || null;
 }

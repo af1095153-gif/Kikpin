@@ -10,6 +10,7 @@ const languages = {
   pt: `${site}/pt`,
   fr: `${site}/fr`,
   de: `${site}/de`,
+  ar: `${site}/ar`,
 };
 const paths = [
   ['', 'daily', 1, '2026-12-22'],
@@ -19,8 +20,17 @@ const paths = [
   ['/pt', 'weekly', 0.9, '2026-12-22'],
   ['/fr', 'weekly', 0.9, '2026-12-22'],
   ['/de', 'weekly', 0.9, '2026-12-22'],
+  ['/ar', 'weekly', 0.9, '2026-12-22'],
   ['/pinterest-video-downloader', 'weekly', 0.9],
   ['/pinterest-image-downloader', 'weekly', 0.8, '2026-12-22'],
+  ['/ar/pinterest-video-downloader', 'weekly', 0.9, '2026-12-22'],
+  ['/ar/pinterest-image-downloader', 'weekly', 0.8, '2026-12-22'],
+  ['/ar/pinterest-gif-downloader', 'weekly', 0.8, '2026-12-22'],
+  ['/ar/pinterest-idea-pin-downloader', 'weekly', 0.8, '2026-12-22'],
+  ['/ar/pinterest-story-downloader', 'weekly', 0.8, '2026-12-22'],
+  ['/ar/pinterest-carousel-downloader', 'weekly', 0.8, '2026-12-22'],
+  ['/ar/pinterest-thumbnail-downloader', 'weekly', 0.7, '2026-12-22'],
+  ['/ar/pin-it-link-expander', 'weekly', 0.7, '2026-12-22'],
   ['/pinterest-gif-downloader', 'weekly', 0.8],
   ['/pinterest-idea-pin-downloader', 'weekly', 0.8],
   ['/pinterest-story-downloader', 'weekly', 0.8],
@@ -79,6 +89,21 @@ export async function GET() {
   const alternatesByUrl = new Map();
   for (const group of groups.values()) {
     group['x-default'] = group.en;
+    const links = Object.entries(group).map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`).join('\n');
+    for (const href of Object.values(group)) alternatesByUrl.set(href, links);
+  }
+  const corePairs = [
+    ['/pinterest-video-downloader', '/ar/pinterest-video-downloader'],
+    ['/pinterest-image-downloader', '/ar/pinterest-image-downloader'],
+    ['/pinterest-gif-downloader', '/ar/pinterest-gif-downloader'],
+    ['/pinterest-idea-pin-downloader', '/ar/pinterest-idea-pin-downloader'],
+    ['/pinterest-story-downloader', '/ar/pinterest-story-downloader'],
+    ['/pinterest-carousel-downloader', '/ar/pinterest-carousel-downloader'],
+    ['/pinterest-thumbnail-downloader', '/ar/pinterest-thumbnail-downloader'],
+    ['/pin-it-link-expander', '/ar/pin-it-link-expander'],
+  ];
+  for (const [englishPath, arabicPath] of corePairs) {
+    const group = { en: `${site}${englishPath}`, ar: `${site}${arabicPath}`, 'x-default': `${site}${englishPath}` };
     const links = Object.entries(group).map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`).join('\n');
     for (const href of Object.values(group)) alternatesByUrl.set(href, links);
   }

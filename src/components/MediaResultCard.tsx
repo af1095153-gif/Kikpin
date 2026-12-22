@@ -19,7 +19,13 @@ interface MediaResultCardProps {
   errorMessage: string | null;
   onRetry: () => void;
   onReset: () => void;
+  locale?: string;
 }
+
+const labels = {
+  en: { section: 'Extracted media preview', loading: 'Extracting Pinterest media', loadPreview: 'Preview blocked by browser; direct download still works.', slides: 'Idea Pin Slides', slide: 'Slide', errorTitle: 'Could not extract media from this link', errorFallback: 'Please check that the Pin is public and try again.', retry: 'Retry', dismiss: 'Dismiss', sourceQuality: 'Source quality', containerFormat: 'Container Format', detectedQuality: 'Detected Quality', preparing: 'Preparing File', started: 'Download Started', download: 'Download HD to Device', downloadCover: 'Download Cover JPG', openRaw: 'Open Raw Media Link', downloadFailed: 'Download could not start automatically. Use "Open Raw Media Link" instead.', coverFetchFailed: 'Could not fetch the cover image.', coverPrepareFailed: 'Your browser could not prepare the JPG.', coverEncodeFailed: 'Could not convert the cover to JPG.', coverDownloadFailed: 'Cover JPG download failed.', proxy: 'Files stream directly from Pinterest CDN through our SSRF-protected proxy with attachment headers.' },
+  ar: { section: 'معاينة الوسائط المستخرجة', loading: 'جارٍ استخراج وسائط Pinterest', loadPreview: 'تعذّرت معاينة الملف في المتصفح؛ لا يزال التنزيل المباشر متاحًا.', slides: 'شرائح Idea Pin', slide: 'الشريحة', errorTitle: 'تعذّر استخراج الوسائط من هذا الرابط', errorFallback: 'تحقق من أن Pin عام ثم أعد المحاولة.', retry: 'إعادة المحاولة', dismiss: 'إغلاق', sourceQuality: 'جودة المصدر', containerFormat: 'صيغة الملف', detectedQuality: 'الجودة المكتشفة', preparing: 'جارٍ تجهيز الملف', started: 'بدأ التنزيل', download: 'تنزيل HD إلى الجهاز', downloadCover: 'تنزيل الغلاف بصيغة JPG', openRaw: 'فتح رابط الوسائط المباشر', downloadFailed: 'تعذّر بدء التنزيل تلقائيًا. استخدم «فتح رابط الوسائط المباشر».', coverFetchFailed: 'تعذّر جلب صورة الغلاف.', coverPrepareFailed: 'تعذّر تجهيز JPG في المتصفح.', coverEncodeFailed: 'تعذّر تحويل الغلاف إلى JPG.', coverDownloadFailed: 'تعذّر تنزيل الغلاف بصيغة JPG.', proxy: 'تُنقل الملفات مباشرة من شبكة Pinterest عبر وسيط محمي قبل إرسالها إلى جهازك.' },
+};
 
 export function MediaResultCard({
   status,
@@ -27,7 +33,9 @@ export function MediaResultCard({
   errorMessage,
   onRetry,
   onReset,
+  locale = 'en',
 }: MediaResultCardProps) {
+  const copy = locale === 'ar' ? labels.ar : labels.en;
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(0);
   const [selectedVariantUrl, setSelectedVariantUrl] = useState<string | null>(null);
   const [downloading, setDownloading] = useState(false);
@@ -42,7 +50,7 @@ export function MediaResultCard({
   if (status === 'loading') {
     return (
       <section
-        aria-label="Extracting Pinterest media"
+        aria-label={copy.loading}
         aria-busy="true"
         data-testid="extraction-loading-skeleton"
         className="mt-8 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7"
@@ -83,9 +91,9 @@ export function MediaResultCard({
           <div className="flex items-start gap-3.5">
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#FF3B53]" aria-hidden="true" />
             <div>
-              <h2 className="text-base font-semibold text-white">Could not extract media from this link</h2>
+              <h2 className="text-base font-semibold text-white">{copy.errorTitle}</h2>
               <p className="mt-1 text-sm text-zinc-300">
-                {errorMessage || 'Please check that the Pin is public and try again.'}
+                {errorMessage || copy.errorFallback}
               </p>
             </div>
           </div>
@@ -96,14 +104,14 @@ export function MediaResultCard({
               className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] cursor-pointer"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Retry</span>
+              <span>{copy.retry}</span>
             </button>
             <button
               type="button"
               onClick={onReset}
               className="inline-flex min-h-[42px] items-center rounded-xl px-3.5 py-2 text-xs font-medium text-zinc-300 whitespace-nowrap transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] cursor-pointer"
             >
-              Dismiss
+              {copy.dismiss}
             </button>
           </div>
         </div>
@@ -142,7 +150,7 @@ export function MediaResultCard({
     try {
       const response = await fetch(proxyUrl);
       if (!response.ok) {
-        throw new Error(`Proxy responded with ${response.status}`);
+        throw new Error(locale === 'ar' ? 'تعذّر استلام الملف من المصدر.' : `Proxy responded with ${response.status}`);
       }
       const blob = await response.blob();
       const objectUrl = URL.createObjectURL(blob);
@@ -163,7 +171,7 @@ export function MediaResultCard({
         setDownloadSuccess(true);
         setTimeout(() => setDownloadSuccess(false), 3500);
       } catch {
-        setDownloadError('Download could not start automatically. Use "Open Raw Media Link" instead.');
+        setDownloadError(copy.downloadFailed);
       }
     } finally {
       setDownloading(false);
@@ -176,17 +184,17 @@ export function MediaResultCard({
     setDownloadError(null);
     try {
       const response = await fetch(buildDownloadProxyUrl(activeThumbUrl, 'image'));
-      if (!response.ok) throw new Error('Could not fetch the cover image.');
+      if (!response.ok) throw new Error(copy.coverFetchFailed);
       const bitmap = await createImageBitmap(await response.blob());
       const canvas = document.createElement('canvas');
       canvas.width = bitmap.width;
       canvas.height = bitmap.height;
       const context = canvas.getContext('2d');
-      if (!context) throw new Error('Your browser could not prepare the JPG.');
+      if (!context) throw new Error(copy.coverPrepareFailed);
       context.drawImage(bitmap, 0, 0);
       bitmap.close();
       const jpgBlob = await new Promise<Blob>((resolve, reject) => {
-        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Could not convert the cover to JPG.')), 'image/jpeg', 0.94);
+        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error(copy.coverEncodeFailed)), 'image/jpeg', 0.94);
       });
       const objectUrl = URL.createObjectURL(jpgBlob);
       const anchor = document.createElement('a');
@@ -195,7 +203,7 @@ export function MediaResultCard({
       anchor.click();
       URL.revokeObjectURL(objectUrl);
     } catch (error) {
-      setDownloadError(error instanceof Error ? error.message : 'Cover JPG download failed.');
+      setDownloadError(error instanceof Error ? error.message : copy.coverDownloadFailed);
     } finally {
       setDownloading(false);
     }
@@ -203,7 +211,7 @@ export function MediaResultCard({
 
   return (
     <section
-      aria-label="Extracted media preview"
+      aria-label={copy.section}
       data-testid="extraction-result-card"
       className="mt-8 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7"
     >
@@ -240,7 +248,7 @@ export function MediaResultCard({
               <div className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 bg-gradient-to-b from-[#1A1A20] to-[#0E0E12] p-6 text-center">
                 <ImageIcon className="h-10 w-10 text-zinc-500" aria-hidden="true" />
                 <p className="text-sm font-medium text-zinc-300">{result.title}</p>
-                <p className="text-xs text-zinc-500">Preview blocked by browser; direct download still works.</p>
+                <p className="text-xs text-zinc-500">{copy.loadPreview}</p>
               </div>
             )}
           </div>
@@ -250,7 +258,7 @@ export function MediaResultCard({
             <div className="mt-3">
               <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-zinc-400">
                 <Layers className="h-3.5 w-3.5 text-[#E60023]" aria-hidden="true" />
-                <span className="tabular-nums">Idea Pin Slides ({slides.length})</span>
+                <span className="tabular-nums" dir="auto">{copy.slides} ({slides.length})</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {slides.map((slide, idx) => {
@@ -274,7 +282,7 @@ export function MediaResultCard({
                       ) : (
                         <ImageIcon className="h-3 w-3" aria-hidden="true" />
                       )}
-                      <span className="tabular-nums">Slide {idx + 1}</span>
+                      <span className="tabular-nums">{copy.slide} {idx + 1}</span>
                     </button>
                   );
                 })}
@@ -298,7 +306,7 @@ export function MediaResultCard({
               {result.author && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span>By {result.author}</span>
+                  <span>{locale === 'ar' ? `بواسطة ${result.author}` : `By ${result.author}`}</span>
                 </>
               )}
             </div>
@@ -309,7 +317,7 @@ export function MediaResultCard({
 
             {!activeSlide && sourceVariants.length > 1 && (
               <fieldset className="mt-4">
-                <legend className="text-xs font-semibold text-zinc-400">Source quality</legend>
+                <legend className="text-xs font-semibold text-zinc-400">{copy.sourceQuality}</legend>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {sourceVariants.map((variant) => (
                     <button
@@ -319,7 +327,7 @@ export function MediaResultCard({
                       onClick={() => setSelectedVariantUrl(variant.url)}
                       className={`min-h-10 rounded-lg border px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] ${activeMediaUrl === variant.url ? 'border-[#E60023] bg-[#E60023]/15 text-white' : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/25'}`}
                     >
-                      Source · {variant.resolution}
+                      {locale === 'ar' ? 'المصدر ·' : 'Source ·'} {variant.resolution}
                     </button>
                   ))}
                 </div>
@@ -329,13 +337,13 @@ export function MediaResultCard({
             {/* Clean hairline specs row */}
             <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-white/10 py-4 text-sm">
               <div>
-                <dt className="text-xs text-zinc-500">Container Format</dt>
+                <dt className="text-xs text-zinc-500">{copy.containerFormat}</dt>
                 <dd className="mt-1 font-mono text-sm font-medium text-zinc-200">
-                  {activeType === 'video' ? 'MP4 (H.264)' : 'Original Image'}
+                  {activeType === 'video' ? 'MP4 (H.264)' : locale === 'ar' ? 'الصورة الأصلية' : 'Original Image'}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-zinc-500">Detected Quality</dt>
+                <dt className="text-xs text-zinc-500">{copy.detectedQuality}</dt>
                 <dd className="mt-1 font-mono text-sm font-medium tabular-nums text-zinc-200">
                   {activeResolution}
                 </dd>
@@ -354,17 +362,17 @@ export function MediaResultCard({
                 {downloading ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    <span>Preparing File</span>
+                    <span>{copy.preparing}</span>
                   </>
                 ) : downloadSuccess ? (
                   <>
                     <Check className="h-4 w-4" aria-hidden="true" />
-                    <span>Download Started</span>
+                    <span>{copy.started}</span>
                   </>
                 ) : (
                   <>
                     <Download className="h-4 w-4" aria-hidden="true" />
-                    <span>Download HD to Device</span>
+                    <span>{copy.download}</span>
                   </>
                 )}
               </button>
@@ -377,7 +385,7 @@ export function MediaResultCard({
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-zinc-100 whitespace-nowrap transition-colors hover:bg-white/10 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]"
                 >
                   <ImageIcon className="size-4" aria-hidden="true" />
-                  <span>Download Cover JPG</span>
+                  <span>{copy.downloadCover}</span>
                 </button>
               )}
 
@@ -388,7 +396,7 @@ export function MediaResultCard({
                 className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-zinc-100 whitespace-nowrap transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]"
               >
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                <span>Open Raw Media Link</span>
+                <span>{copy.openRaw}</span>
               </a>
             </div>
 
@@ -399,7 +407,7 @@ export function MediaResultCard({
             )}
 
             <p className="text-xs text-zinc-500">
-              Files stream directly from Pinterest CDN through our SSRF-protected proxy with attachment headers.
+{copy.proxy}
             </p>
           </div>
         </div>

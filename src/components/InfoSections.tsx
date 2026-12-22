@@ -193,24 +193,29 @@ export function SupportedFormatsSection() {
 
 interface RecentHistorySectionProps {
   items: HistoryItem[];
+  locale?: string;
   onSelectHistoryItem: (item: HistoryItem) => void;
   onClearHistory: () => void;
 }
 
 export function RecentHistorySection({
   items,
+  locale = 'en',
   onSelectHistoryItem,
   onClearHistory,
 }: RecentHistorySectionProps) {
+  const copy = locale === 'ar'
+    ? { title: 'عمليات الاستخراج الأخيرة', stored: 'تُحفظ محليًا في متصفحك لإعادة التنزيل بسرعة.', clear: 'مسح السجل', empty: 'لم تستخرج أي Pins بعد. ألصق رابط Pinterest أو جرّب أحد الأمثلة أعلاه.', load: 'تحميل' }
+    : { title: 'Recent Extractions', stored: 'Stored locally in your browser for quick re-downloading.', clear: 'Clear History', empty: 'No pins extracted yet. Paste any Pinterest link or try one of the sample buttons above.', load: 'Load' };
   return (
     <section id="recent" className="mt-16 border-t border-white/10 pt-12">
       <div className="flex items-center justify-between gap-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold tracking-[-0.01em] text-white">
-            Recent Extractions
+            {copy.title}
           </h2>
           <p className="mt-1 text-sm text-zinc-400">
-            Stored locally in your browser for quick re-downloading.
+            {copy.stored}
           </p>
         </div>
 
@@ -221,14 +226,14 @@ export function RecentHistorySection({
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/10 bg-[#141418] px-3.5 py-2 text-xs font-medium text-zinc-300 whitespace-nowrap transition-colors hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] cursor-pointer"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Clear History</span>
+            <span>{copy.clear}</span>
           </button>
         )}
       </div>
 
       {items.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-white/8 bg-[#121216] p-6 text-sm text-zinc-400">
-          No pins extracted yet. Paste any Pinterest link or try one of the sample buttons above.
+          {copy.empty}
         </div>
       ) : (
         <ul className="mt-6 divide-y divide-white/8 rounded-2xl border border-white/10 bg-[#141418]">
@@ -251,7 +256,7 @@ export function RecentHistorySection({
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-zinc-300">
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Load</span>
+                  <span>{copy.load}</span>
                 </span>
               </button>
             </li>

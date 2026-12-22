@@ -3,7 +3,7 @@ import { cms } from '../lib/cms';
 import { getReadingTime } from '../lib/blog-reading-time.js';
 
 const site = 'https://kikpin.me';
-const languages = { en: `${site}/`, ru: `${site}/ru`, hi: `${site}/hi`, es: `${site}/es`, pt: `${site}/pt`, fr: `${site}/fr`, de: `${site}/de`, 'x-default': `${site}/` };
+const languages = { en: `${site}/`, ru: `${site}/ru`, hi: `${site}/hi`, es: `${site}/es`, pt: `${site}/pt`, fr: `${site}/fr`, de: `${site}/de`, ar: `${site}/ar`, 'x-default': `${site}/` };
 
 export const metadata = {
   title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs',

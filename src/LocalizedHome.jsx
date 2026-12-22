@@ -52,6 +52,7 @@ const localizedQuickLinks = {
   de: ['Pinterest-Video-Downloader', 'KikPin-Browser-Erweiterung', 'Sicherheitsratgeber für Pinterest-Downloads', 'Kostenlose Creator-Tools'],
   ru: ['Загрузчик видео Pinterest', 'Расширение KikPin для браузера', 'Руководство по безопасной загрузке Pinterest', 'Бесплатные инструменты для авторов'],
   hi: ['Pinterest वीडियो डाउनलोडर', 'KikPin ब्राउज़र एक्सटेंशन', 'Pinterest डाउनलोड सुरक्षा गाइड', 'क्रिएटर के लिए मुफ़्त टूल'],
+  ar: ['منزّل فيديوهات Pinterest', 'منزّل صور Pinterest', 'منزّل GIF من Pinterest', 'منزّل Idea Pin'],
 };
 
 function getBlogCards(locale, localizedGuides) {
@@ -72,6 +73,7 @@ const localizedLabels = {
   de: { verified: 'Geprüft und verfügbar bei', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'KikPin bei SaaSHub', 'Bewertungen auf Trustpilot'], compare: 'KikPin im Vergleich zu Downloadern mit Werbung', columns: ['Kriterium', 'KikPin', 'Übliche Downloader'], rows: [['Pop-ups und Konto', 'Keine Pop-ups · kein Login', 'Werbung und Anmeldung variieren'], ['Qualität und Ton', 'Originalquelle; Ton, wenn enthalten', 'Qualität und Ton je nach Dienst'], ['Berechtigungen', 'Manifest V3 · nur activeTab', 'Berechtigungen variieren']], supported: 'Unterstützte Links und Formate', edgeButton: 'Für Microsoft Edge holen', firefoxButton: 'Für Firefox holen' },
   ru: { verified: 'Проверено и доступно в', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'KikPin на SaaSHub', 'Отзывы на Trustpilot'], compare: 'KikPin и загрузчики с рекламой', columns: ['Критерий', 'KikPin', 'Обычные загрузчики'], rows: [['Всплывающая реклама и вход', 'Без всплывающей рекламы и аккаунта', 'Реклама и регистрация зависят от сервиса'], ['Качество и звук', 'Исходный файл; звук при наличии', 'Качество и звук различаются'], ['Разрешения', 'Manifest V3 · только activeTab', 'Разрешения различаются']], supported: 'Поддерживаемые ссылки и форматы', edgeButton: 'Для Microsoft Edge', firefoxButton: 'Для Firefox' },
   hi: { verified: 'सत्यापित और उपलब्ध', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'SaaSHub पर KikPin', 'Trustpilot पर समीक्षा'], compare: 'KikPin और विज्ञापन वाले डाउनलोडर', columns: ['ज़रूरी बात', 'KikPin', 'आम डाउनलोडर'], rows: [['पॉप-अप और लॉगिन', 'पॉप-अप नहीं · लॉगिन नहीं', 'विज्ञापन और साइन-अप अलग-अलग'], ['क्वालिटी और ऑडियो', 'मूल फ़ाइल; उपलब्ध होने पर ऑडियो', 'क्वालिटी और ऑडियो सेवा पर निर्भर'], ['अनुमतियाँ', 'Manifest V3 · केवल activeTab', 'अनुमतियाँ अलग-अलग']], supported: 'समर्थित लिंक और फ़ॉर्मेट', edgeButton: 'Microsoft Edge के लिए पाएँ', firefoxButton: 'Firefox के लिए पाएँ' },
+  ar: { verified: 'موثّق ومتاح على', badges: ['إضافة Microsoft Edge', 'إضافة Firefox', 'KikPin على SaaSHub', 'مراجعات Trustpilot'], compare: 'مقارنة KikPin بأدوات التنزيل', columns: ['الميزة', 'تطبيق KikPin', 'ما ينبغي التحقق منه'], rows: [['النوافذ المنبثقة وتسجيل الدخول', 'بلا نوافذ منبثقة أو حساب', 'تختلف الإعلانات ومتطلبات الحساب'], ['جودة المصدر والصوت', 'ملف المصدر؛ والصوت عند توفره', 'تختلف الجودة والصوت حسب الخدمة'], ['صلاحيات الإضافة', 'Manifest V3 وصلاحية activeTab', 'تحقق من الصلاحيات المطلوبة']], supported: 'الروابط والصيغ المدعومة', edgeButton: 'لـ Microsoft Edge', firefoxButton: 'لـ Firefox' },
 };
 
 export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
@@ -79,7 +81,16 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
   const copy = getLocaleCopy(locale) || getLocaleCopy('en');
   const labels = localizedLabels[locale] || localizedLabels.en;
   const quickLinks = localizedQuickLinks[locale] || localizedQuickLinks.en;
-  const homepageFeatures = locale === 'hi'
+  const quickLinkHrefs = locale === 'ar'
+    ? ['/ar/pinterest-video-downloader', '/ar/pinterest-image-downloader', '/ar/pinterest-gif-downloader', '/ar/pinterest-idea-pin-downloader']
+    : ['/pinterest-video-downloader', '/extension', '/blog/is-it-legal-safe-to-download-pinterest-videos', '/tools'];
+  const homepageFeatures = locale === 'ar'
+    ? [
+        [copy.formats[0], 'نزّل ملف الفيديو الذي يتيحه Pinterest لهذا Pin العام؛ ويبقى الصوت إذا كان موجودًا في المصدر.'],
+        [copy.formats[1], 'عاين مقاطع وصور Idea Pin المتاحة واحفظ كل عنصر على حدة.'],
+        [copy.formats[4], 'احفظ صورة المصدر بأكبر أبعاد متاحة؛ لا يضيف KikPin علامة مائية ولا يرفع الدقة اصطناعيًا.'],
+      ]
+    : locale === 'hi'
     ? [
         [copy.formats[0], 'सार्वजनिक वीडियो Pin का लिंक डालें और Pinterest द्वारा उपलब्ध कराई गई मूल वीडियो फ़ाइल डाउनलोड करें।'],
         [copy.formats[1], 'मल्टी-पेज Idea Pin में उपलब्ध क्लिप चुनें; स्रोत में मौजूद ऑडियो ही वीडियो के साथ रहेगा।'],
@@ -127,9 +138,9 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
       <Header locale={locale} actionLabel={copy.paste} />
 
       <main className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
-        <DownloaderPanel copy={copy} />
+        <DownloaderPanel copy={copy} locale={locale} />
 
-        <section aria-label="Verified and listed on" className="mt-10 border-y border-white/10 py-5">
+        <section aria-label={locale === 'ar' ? 'موثّق ومتاح على' : 'Verified and listed on'} className="mt-10 border-y border-white/10 py-5">
           <h2 className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">{labels.verified}</h2>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             {[
@@ -140,7 +151,7 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
             ].map((listing) => (
               <a key={listing.label} href={listing.href} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-10 items-center rounded-lg border border-white/[0.08] bg-white/[0.025] px-4 py-2 text-xs font-semibold text-zinc-400 transition-colors hover:border-white/20 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
                 <span className={`grayscale transition-[filter,color] ${listing.accent}`}>{listing.label}</span>
-                <span className="sr-only"> (opens in a new tab)</span>
+                <span className="sr-only">{locale === 'ar' ? ' (يفتح في علامة تبويب جديدة)' : ' (opens in a new tab)'}</span>
               </a>
             ))}
           </div>
@@ -160,9 +171,9 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
 
         {copy.howToTitle && <section aria-labelledby="localized-how-to-heading" className="mt-14"><h2 id="localized-how-to-heading" className="text-2xl font-bold text-white">{copy.howToTitle}</h2><ol className="mt-5 grid gap-3 md:grid-cols-3">{copy.howToSteps.map((step) => <li key={step.title} className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="font-semibold text-white">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{step.description}</p></li>)}</ol></section>}
 
-        <section className="mt-14 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7"><h2 className="text-2xl font-bold text-white">{copy.formatsTitle}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{copy.formats.map((format) => <li key={format} className="flex items-center gap-3 rounded-xl border border-white/5 bg-black/20 p-4 text-sm text-zinc-300"><Check aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />{format}</li>)}</ul><a href="/supported-urls" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-zinc-400">{labels.supported} <ArrowRight aria-hidden="true" className="size-4" /></a><nav aria-label="Explore KikPin pages" className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm"><a href="/pinterest-video-downloader" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[0]}</a><a href="/extension" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[1]}</a><a href="/blog/is-it-legal-safe-to-download-pinterest-videos" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[2]}</a><a href="/tools" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[3]}</a></nav></section>
+        <section className="mt-14 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7"><h2 className="text-2xl font-bold text-white">{copy.formatsTitle}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{copy.formats.map((format) => <li key={format} className="flex items-center gap-3 rounded-xl border border-white/5 bg-black/20 p-4 text-sm text-zinc-300"><Check aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />{format}</li>)}</ul><a href={locale === 'ar' ? '/ar/pinterest-image-downloader' : '/supported-urls'} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-zinc-400">{labels.supported} <ArrowRight aria-hidden="true" className="size-4" /></a><nav aria-label={locale === 'ar' ? 'استكشف صفحات KikPin' : 'Explore KikPin pages'} className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm"><a href={quickLinkHrefs[0]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[0]}</a><a href={quickLinkHrefs[1]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[1]}</a><a href={quickLinkHrefs[2]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[2]}</a><a href={quickLinkHrefs[3]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[3]}</a></nav></section>
 
-        <section className="mt-14"><div className="flex items-end justify-between gap-4"><h2 className="text-2xl font-bold text-white">{copy.blogTitle}</h2><a href="/blog" className="text-sm font-semibold text-zinc-300 hover:text-white">{copy.blogLink} <ArrowRight aria-hidden="true" className="ml-1 inline size-4" /></a></div><div className="mt-5 grid gap-3 md:grid-cols-3">{blogCards.map((guide) => <a key={guide.routePath || guide.slug} href={guide.routePath || `/blog/${guide.slug}`} className="overflow-hidden rounded-xl border border-white/10 bg-[#141418] transition-colors hover:border-[#E60023]/40"><img src={guide.image || `/images/blog/${guide.slug}.svg`} alt={guide.coverAlt || guide.title} width="1200" height="675" loading="lazy" decoding="async" className="aspect-video w-full border-b border-white/10 object-cover"/><div className="p-5"><p className="text-xs font-semibold text-zinc-400">{guide.category} · {guide.readTime}{guide.english && <span className="ml-1 text-zinc-500">(EN)</span>}</p><h3 className="mt-3 text-base font-bold leading-snug text-white">{guide.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">{guide.excerpt}</p><p className="mt-3 text-xs text-zinc-500">{guide.date}</p></div></a>)}</div></section>
+        {locale !== 'ar' && <section className="mt-14"><div className="flex items-end justify-between gap-4"><h2 className="text-2xl font-bold text-white">{copy.blogTitle}</h2><a href="/blog" className="text-sm font-semibold text-zinc-300 hover:text-white">{copy.blogLink} <ArrowRight aria-hidden="true" className="ml-1 inline size-4" /></a></div><div className="mt-5 grid gap-3 md:grid-cols-3">{blogCards.map((guide) => <a key={guide.routePath || guide.slug} href={guide.routePath || `/blog/${guide.slug}`} className="overflow-hidden rounded-xl border border-white/10 bg-[#141418] transition-colors hover:border-[#E60023]/40"><img src={guide.image || `/images/blog/${guide.slug}.svg`} alt={guide.coverAlt || guide.title} width="1200" height="675" loading="lazy" decoding="async" className="aspect-video w-full border-b border-white/10 object-cover"/><div className="p-5"><p className="text-xs font-semibold text-zinc-400">{guide.category} · {guide.readTime}{guide.english && <span className="ml-1 text-zinc-500">(EN)</span>}</p><h3 className="mt-3 text-base font-bold leading-snug text-white">{guide.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">{guide.excerpt}</p><p className="mt-3 text-xs text-zinc-500">{guide.date}</p></div></a>)}</div></section>}
 
         <section id="faq" className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.faqTitle}</h2><div className="mt-5 divide-y divide-white/10 border-y border-white/10">{copy.faqs.map(([question, answer]) => <details key={question} className="group py-4"><summary className="cursor-pointer list-none text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">{question}<span className="float-right text-zinc-400 group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{answer}</p></details>)}</div></section>
       </main>
