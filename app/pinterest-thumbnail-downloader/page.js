@@ -11,6 +11,7 @@ const faqs = [
   ['Which Pins work with the thumbnail downloader?', 'It can save a cover image when Pinterest exposes a poster for a public video Pin. Private, deleted, restricted, or poster-less Pins are unavailable.'],
   ['Is the JPG conversion uploaded?', 'No. The source thumbnail is fetched through the existing public Pin resolver, then the JPG conversion is performed locally in your browser.'],
   ['Why is a thumbnail missing?', 'Some Pins do not expose a separate poster image. Try a different public video Pin or use the image downloader if the Pin provides a full image source.'],
+  ['Can I download the cover without a play button?', 'KikPin saves the poster image Pinterest exposes, not a screenshot of the video player, so player controls are not captured. If a play icon is part of the source poster itself, it cannot be removed without changing the source image.'],
 ];
 
 export default function PinterestThumbnailDownloaderPage() {

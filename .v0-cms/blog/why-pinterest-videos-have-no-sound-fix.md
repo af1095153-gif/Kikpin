@@ -2,6 +2,7 @@
 title: Why Downloaded Pinterest Videos Have No Sound (and How to Fix HLS Audio)
 description: Practical checks for silent Pinterest downloads, separate HLS audio tracks, browser playback, and source files that never included sound.
 date: '2026-12-20'
+modifiedDate: '2026-12-22'
 status: published
 tags: [Pinterest video, audio, troubleshooting]
 image: /images/blog/how-to-download-pinterest-videos-idea-pins-with-audio.svg
@@ -49,3 +50,7 @@ A downloader can preserve the audio track Pinterest provides when it can access 
 If sound still fails after checking the original, trying another player, confirming a complete download, and extracting a fresh public link, treat that Pin as a source-availability limitation rather than repeatedly installing converters. You can also use the [Pinterest video downloader](/pinterest-video-downloader) to inspect the media KikPin can access. Download only content you own or have permission to save and reuse.
 
 When comparing two copies, use the same player and the same device output so a muted app is not mistaken for a broken file. Check that the video duration and file size look plausible; a very small or unusually short file may be an interrupted transfer. If you retry, use the exact public Pin URL and wait for one download to complete before starting another. Keep the first file until the replacement has played successfully. These checks separate playback problems from a missing source track without exposing your Pinterest account or installing untrusted software.
+
+## MP3 export and audio-only downloads
+
+KikPin does not extract an audio-only MP3 from a Pinterest video or Idea Pin. It downloads the public media source Pinterest makes available, typically as a video file when a compatible source can be resolved. An `.m3u8` address is a streaming playlist, not an MP3. Do not rename an MP4 to `.mp3`; changing the extension does not convert the audio. If you own the source or have permission to use it, use a trusted local media editor that supports the downloaded file, and respect rights and any licensing on audio used inside Pinterest.

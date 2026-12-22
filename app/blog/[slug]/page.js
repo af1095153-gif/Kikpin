@@ -38,7 +38,7 @@ alternates: { canonical, ...(Object.keys(languages).length ? { languages: { en: 
         url: canonical,
         images: data.image ? [{ url: `${site}${data.image}`, width: 1200, height: 675, alt: data.coverAlt || publishedEntry.title }] : undefined,
         publishedTime: data.date,
-        modifiedTime: data.date,
+        modifiedTime: data.modifiedDate || data.date,
       },
       twitter: { card: 'summary_large_image', title: publishedEntry.title, description: data.metaDescription || data.description || data.excerpt, images: data.image ? [`${site}${data.image}`] : undefined },
     };

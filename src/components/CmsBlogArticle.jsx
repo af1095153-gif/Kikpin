@@ -10,7 +10,7 @@ export function CmsBlogArticle({ entry, canonicalUrl }) {
     description: data.metaDescription || data.description || data.excerpt,
     image: data.image ? `https://kikpin.me${data.image}` : undefined,
     datePublished: data.date,
-    dateModified: data.date,
+    dateModified: data.modifiedDate || data.date,
     inLanguage: data.locale,
     author: { '@type': 'Organization', name: 'KikPin', url: 'https://kikpin.me' },
     publisher: { '@type': 'Organization', name: 'KikPin', url: 'https://kikpin.me' },

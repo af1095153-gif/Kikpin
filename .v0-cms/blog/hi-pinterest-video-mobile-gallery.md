@@ -2,6 +2,7 @@
 title: Pinterest वीडियो को मोबाइल गैलरी में कैसे सेव करें
 description: बिना नया app install किए public Pinterest video को iPhone Photos या Android Gallery में सेव करने के आसान निर्देश।
 date: '2026-12-20'
+modifiedDate: '2026-12-22'
 status: published
 tags: [Pinterest, मोबाइल, iPhone, Android]
 image: /images/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery.svg
@@ -32,7 +33,7 @@ Safari download confirm करने को कह सकता है। File �
 3. Video चुनें और browser download confirm करें।
 4. **Downloads** folder में file देखें। Gallery app को file दिखाने में थोड़ा समय लग सकता है।
 
-Gallery में न दिखे तो file manager से video खोलें। Chrome को files save करने की अनुमति और फोन में खाली storage भी जाँचें।
+Gallery में न दिखे तो file manager से video खोलें। Chrome को files save करने की अनुमति और फोन में खाली storage भी जाँचें। Download पूरा होने के बाद file manager में **Move** या **Copy** चुनकर file को अपनी पसंद के folder में रखें; folder के नाम और Gallery indexing device के अनुसार बदल सकते हैं।
 
 ## Link, audio और quality
 
@@ -40,7 +41,7 @@ Gallery में न दिखे तो file manager से video खोले
 
 Audio तभी रहता है जब Pinterest के उपलब्ध original file में audio track हो। Sound missing लगे तो original Pin और कोई दूसरा player जाँचें। Source quality भी Pinterest पर निर्भर है: 720p file को download करने से असली 1080p या 4K नहीं बनता। KikPin watermark नहीं जोड़ता। Sound के लिए [Pinterest वीडियो और Idea Pin audio गाइड](/hi/blog/pinterest-video-audio-ke-saath-download) देखें।
 
-सिर्फ वही public content सेव करें जिसे रखने या reuse करने की अनुमति आपके पास है। Download शुरू न हो तो link फिर से copy करें और connection जाँचें।
+सिर्फ वही public content सेव करें जिसे रखने या reuse करने की अनुमति आपके पास है। Download शुरू न हो तो link फिर से copy करें और connection जाँचें। Pinterest का native download केवल कुछ images के लिए उपलब्ध है: उसकी मौजूदा help में Pin के तीन-dot menu से **Download image** चुनने को कहा गया है; यह विकल्प हर जगह Share menu में नहीं गया है। विकल्प न दिखे तो Home feed में Pin का तीन-dot menu या browser आज़माएँ। यह native विकल्प videos डाउनलोड नहीं करता। Pinterest की [images डाउनलोड करने की official help](https://help.pinterest.com/en/article/download-an-image) देखें।
 
 ## कंप्यूटर पर वीडियो डाउनलोड करें
 
