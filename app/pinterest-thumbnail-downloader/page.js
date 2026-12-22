@@ -4,7 +4,7 @@ import { ToolPageFrame } from '../../src/components/creator-tools/ToolPageFrame'
 export const metadata = {
   title: 'Pinterest Thumbnail Downloader — Video Cover Image JPG | KikPin',
   description: 'Preview and download the cover image exposed by a public Pinterest video Pin as a JPG. Free, in-browser preview with no login.',
-  alternates: { canonical: 'https://kikpin.me/pinterest-thumbnail-downloader' },
+  alternates: { canonical: 'https://kikpin.me/pinterest-thumbnail-downloader', languages: { en: 'https://kikpin.me/pinterest-thumbnail-downloader', ar: 'https://kikpin.me/ar/pinterest-thumbnail-downloader', 'x-default': 'https://kikpin.me/pinterest-thumbnail-downloader' } },
 };
 
 const faqs = [

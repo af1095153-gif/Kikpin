@@ -4,7 +4,7 @@ import { CmsBlogArticle } from '../../../../src/components/CmsBlogArticle';
 import { InfoPageShell } from '../../../../src/components/InfoPageShell';
 
 const site = 'https://kikpin.me';
-const supportedLocales = ['es', 'pt', 'ru', 'hi'];
+const supportedLocales = ['es', 'pt', 'ru', 'hi', 'ar'];
 
 async function getLocalizedEntry(lang, slug) {
   const entries = await cms.getEntries('blog');

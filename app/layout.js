@@ -72,13 +72,23 @@ const structuredData = {
 export default async function RootLayout({ children }) {
   const requestHeaders = await headers();
   const locale = requestHeaders.get('x-kikpin-locale') || 'en';
+  const pageStructuredData = locale === 'ar'
+    ? {
+        ...structuredData,
+        '@graph': structuredData['@graph'].map((entry) => entry['@type'] === 'Organization'
+          ? { ...entry, description: 'KikPin أداة مستقلة لتنزيل الوسائط العامة التي يتيحها Pinterest.' }
+          : entry['@type'] === 'WebApplication'
+            ? { ...entry, description: 'أداة مجانية لتنزيل فيديوهات Pinterest وشرائح Idea Pin وملفات GIF والصور بالجودة التي يتيحها المصدر، من دون علامة مائية مضافة.', browserRequirements: 'يتطلب JavaScript ويعمل في المتصفحات الحديثة.' }
+            : entry),
+      }
+    : structuredData;
   return (
-    <html lang={locale} className="dark scroll-smooth">
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="dark scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageStructuredData) }} />
       </head>
       <body className="bg-[#0B0B0E] text-[#F4F4F6] antialiased selection:bg-[#E60023]/30 selection:text-white">
         {children}

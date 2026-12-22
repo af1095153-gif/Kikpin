@@ -7,9 +7,31 @@ export function proxy(request) {
     '/idea-pin-downloader': '/pinterest-idea-pin-downloader',
   };
   const pathname = request.nextUrl.pathname;
-  const redirectPath = redirects[pathname];
-  if (redirectPath) {
-    return NextResponse.redirect(new URL(redirectPath, request.url), 301);
+  const isStaticAsset = /\.(?:avif|gif|ico|jpe?g|png|svg|webp|css|mjs|js|woff2?|json|txt|xml|map|webmanifest)$/i.test(pathname);
+  const localeSwitch = request.cookies.get('kikpin_locale_switch')?.value === '1';
+  const referer = request.headers.get('referer');
+  let refererPath = '';
+  try {
+    const parsedReferer = referer ? new URL(referer) : null;
+    if (parsedReferer?.origin === request.nextUrl.origin) refererPath = parsedReferer.pathname;
+  } catch {
+    refererPath = '';
+  }
+  const isArabicReferer = refererPath.startsWith('/ar/') || refererPath === '/ar';
+  const hasArabicPreference = request.cookies.get('kikpin_locale')?.value === 'ar';
+  const isArabicPath = pathname === '/ar' || pathname.startsWith('/ar/');
+  const localizedPath = (isArabicReferer || hasArabicPreference) && !isArabicPath && !localeSwitch && !isStaticAsset && pathname !== '/sitemap.xml' && pathname !== '/robots.txt'
+    ? `/ar${pathname === '/' ? '' : pathname}`
+    : pathname;
+  const localizedAlias = localizedPath.startsWith('/ar/') ? localizedPath.slice(3) : localizedPath;
+  const redirectPath = redirects[localizedAlias];
+  const destinationPath = redirectPath
+    ? `${localizedPath.startsWith('/ar/') ? '/ar' : ''}${redirectPath}`
+    : localizedPath;
+  if (destinationPath !== pathname) {
+    const destination = new URL(destinationPath, request.url);
+    destination.search = request.nextUrl.search;
+    return NextResponse.redirect(destination, 307);
   }
 
   const firstSegment = pathname.split('/').filter(Boolean)[0];
@@ -17,7 +39,13 @@ export function proxy(request) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-kikpin-locale', locale);
   const response = NextResponse.next({ request: { headers: requestHeaders } });
-  const isStaticAsset = /\.(?:avif|gif|ico|jpe?g|png|svg|webp|css|mjs|js|woff2?)$/i.test(pathname);
+  if (localeSwitch) {
+    response.cookies.set('kikpin_locale', '', { path: '/', maxAge: 0 });
+    response.cookies.set('kikpin_locale_switch', '', { path: '/', maxAge: 0 });
+  }
+  else if (locale === 'ar' && !isStaticAsset && pathname !== '/sitemap.xml' && pathname !== '/robots.txt') {
+    response.cookies.set('kikpin_locale', 'ar', { path: '/', maxAge: 31536000, sameSite: 'lax', secure: request.nextUrl.protocol === 'https:' });
+  }
   const isHtmlPage = request.headers.get('accept')?.includes('text/html')
     && pathname !== '/sitemap.xml'
     && pathname !== '/robots.txt';

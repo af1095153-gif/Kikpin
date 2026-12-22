@@ -31,6 +31,7 @@ interface UrlExtractorBarProps {
   onPasteClick: () => void;
   onClear: () => void;
   pathname?: string;
+  locale?: string;
 }
 
 export const UrlExtractorBar = memo(function UrlExtractorBar({
@@ -42,8 +43,19 @@ export const UrlExtractorBar = memo(function UrlExtractorBar({
   onPasteClick,
   onClear,
   pathname = '/',
+  locale = 'en',
 }: UrlExtractorBarProps) {
   const isLoading = status === 'loading';
+  const isArabic = locale === 'ar';
+  const labels = isArabic ? {
+    input: 'رابط Pinterest أو pin.it', placeholder: 'https://pin.it/...',
+    clear: 'مسح الرابط', paste: 'لصق', extract: 'استخراج الوسائط', extracting: 'جارٍ استخراج الوسائط…',
+    examples: 'أمثلة:', trySample: 'جرّب مثالًا:', video: 'مثال فيديو Pin', image: 'مثال صورة HD', recipe: 'مثال وصفة',
+  } : {
+    input: 'Pinterest or pin.it URL', placeholder: 'https://www.pinterest.com/pin/... or https://pin.it/...',
+    clear: 'Clear URL input', paste: 'Paste', extract: 'Extract Media', extracting: 'Extracting',
+    examples: 'Examples:', trySample: 'Try a sample:', video: 'Sample Video Pin', image: 'Sample HD Image', recipe: 'Sample Recipe Pin',
+  };
   const sampleOptions = pathname === '/pinterest-video-downloader'
     ? SAMPLE_PIN_OPTIONS.filter((sample) => sample.label === 'Sample Video Pin')
     : pathname === '/pinterest-image-downloader'
@@ -69,24 +81,25 @@ export const UrlExtractorBar = memo(function UrlExtractorBar({
             aria-hidden="true"
           />
           <label htmlFor="pin-url-input" className="sr-only">
-            Pinterest or pin.it URL
+            {labels.input}
           </label>
           <input
             id="pin-url-input"
             type="text"
+            dir={isArabic ? 'ltr' : undefined}
             inputMode="url"
             autoComplete="off"
             spellCheck={false}
             value={urlInput}
             onChange={(e) => onUrlChange(e.target.value)}
-            placeholder="https://www.pinterest.com/pin/... or https://pin.it/..."
+            placeholder={labels.placeholder}
             className="min-h-[46px] w-full rounded-xl bg-transparent py-2.5 pl-10 pr-10 font-mono text-sm text-white placeholder:text-zinc-500 focus:outline-none"
           />
           {urlInput && (
             <button
               type="button"
               onClick={onClear}
-              aria-label="Clear URL input"
+              aria-label={labels.clear}
               className="absolute right-1.5 flex h-9 w-9 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -102,7 +115,7 @@ export const UrlExtractorBar = memo(function UrlExtractorBar({
             className="inline-flex min-h-[46px] flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl border border-white/12 bg-[#1B1B21] px-4 py-2.5 text-sm font-medium text-zinc-200 whitespace-nowrap shrink-0 transition-colors hover:bg-[#23232B] hover:text-white disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] cursor-pointer"
           >
             <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
-            <span>Paste</span>
+              <span>{labels.paste}</span>
           </button>
 
           <button
@@ -113,11 +126,11 @@ export const UrlExtractorBar = memo(function UrlExtractorBar({
             {isLoading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                <span>Extracting</span>
+                <span>{labels.extracting}</span>
               </>
             ) : (
               <>
-                <span>Extract Media</span>
+                <span>{labels.extract}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </>
             )}
@@ -131,10 +144,10 @@ export const UrlExtractorBar = memo(function UrlExtractorBar({
         </p>
       )}
 
-      <p className="mt-2 text-xs text-zinc-500">Examples: <span className="font-mono">pinterest.com/pin/…</span> or <span className="font-mono">pin.it/…</span></p>
+      <p className="mt-2 text-xs text-zinc-500">{labels.examples}{' '}<span dir="ltr" className="font-mono">pinterest.com/pin/…</span> {isArabic ? 'أو' : 'or'} <span dir="ltr" className="font-mono">pin.it/…</span></p>
       {sampleOptions.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="w-full text-xs font-medium text-zinc-500 sm:w-auto sm:mr-1">Try a sample:</span>
+          <span className="w-full text-xs font-medium text-zinc-500 sm:w-auto sm:mr-1">{labels.trySample}</span>
           {sampleOptions.map((sample) => (
             <button
               key={sample.label}
@@ -143,7 +156,7 @@ export const UrlExtractorBar = memo(function UrlExtractorBar({
               onClick={() => onSubmit(sample.url)}
               className="min-h-[36px] rounded-lg border border-white/10 bg-[#141418] px-3 py-1.5 text-xs font-medium text-zinc-300 whitespace-nowrap transition-colors hover:border-white/25 hover:bg-[#1C1C22] hover:text-white disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] cursor-pointer"
             >
-              {sample.label}
+              {sample.label === 'Sample Video Pin' ? labels.video : sample.label === 'Sample HD Image' ? labels.image : labels.recipe}
             </button>
           ))}
         </div>
