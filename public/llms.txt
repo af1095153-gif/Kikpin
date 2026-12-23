@@ -1,68 +1,51 @@
 # KikPin
 
-KikPin (https://kikpin.me) is a free, ad-free, no-login Pinterest downloader. It saves public Pinterest videos in the highest source quality Pinterest provides, Idea Pins with original audio when present, GIFs, carousels, and HD images. It does not add watermarks or upscale source files. KikPin is built and maintained by an independent developer. Contact: support@kikpin.me.
+> KikPin is a free, ad-free, no-login Pinterest media downloader and client-side creator toolkit at https://kikpin.me. Download public Pinterest videos, Idea Pins with source audio, GIFs, carousels, and HD images in their original source quality without watermarks or fake upscaling.
 
-## Main Features
+## Core Downloaders
 
-- Download public Pinterest videos, Idea Pins, GIFs, carousels, and images: https://kikpin.me/
-- Video downloader: https://kikpin.me/pinterest-video-downloader
-- Image downloader: https://kikpin.me/pinterest-image-downloader
-- GIF downloader: https://kikpin.me/pinterest-gif-downloader
-- Idea Pin downloader: https://kikpin.me/pinterest-idea-pin-downloader
-- Carousel downloader: https://kikpin.me/pinterest-carousel-downloader
-- Story downloader: https://kikpin.me/pinterest-story-downloader
-- Browser extensions: https://kikpin.me/extension
-- Supported URLs and formats: https://kikpin.me/supported-urls
-- Pinterest video thumbnail downloader: https://kikpin.me/pinterest-thumbnail-downloader
-- pin.it link expander: https://kikpin.me/pin-it-link-expander
+- [KikPin Homepage](https://kikpin.me/): Free Pinterest downloader for videos, images, GIFs, Stories, carousels, and Idea Pins.
+- [Pinterest Video Downloader](https://kikpin.me/pinterest-video-downloader): Download public Pinterest videos as MP4 in the source quality Pinterest provides.
+- [Pinterest Image Downloader](https://kikpin.me/pinterest-image-downloader): Download public Pinterest images in HD original source quality.
+- [Pinterest GIF Downloader](https://kikpin.me/pinterest-gif-downloader): Save animated Pinterest GIFs without a watermark.
+- [Pinterest Story Downloader](https://kikpin.me/pinterest-story-downloader): Save public Pinterest Story clips.
+- [Pinterest Carousel Downloader](https://kikpin.me/pinterest-carousel-downloader): Download all slides of a public Pinterest carousel.
+- [Pinterest Idea Pin Downloader](https://kikpin.me/pinterest-idea-pin-downloader): Download Idea Pins with source audio when Pinterest provides it.
+- [Pinterest Thumbnail Downloader](https://kikpin.me/pinterest-thumbnail-downloader): Save the thumbnail image of a public Pinterest Pin.
+- [pin.it Link Expander](https://kikpin.me/pin-it-link-expander): Resolve a short pin.it link to its full Pinterest Pin URL.
 
-Pinterest determines which media files and resolutions are available for each Pin. KikPin does not upscale media or add a watermark. Download and reuse content only when you own it or have permission.
+## Free Client-Side Creator Tools
 
-## Multilingual Support (7 Languages)
+- [Creator Tools Hub](https://kikpin.me/tools): Free browser-based tools for Pinterest creators; files stay in your browser.
+- [Pinterest Font Generator](https://kikpin.me/tools/pinterest-font-generator): Create stylish text for Pinterest bios and Pin titles.
+- [Pinterest Image Resizer](https://kikpin.me/tools/pinterest-image-resizer): Resize images to common Pinterest sizes in your browser.
+- [Pinterest Color Palette Generator](https://kikpin.me/tools/pinterest-color-palette-generator): Extract a color palette from an image locally.
+- [Pinterest Character Counter](https://kikpin.me/tools/pinterest-character-counter): Count characters and check limits for Pinterest text.
+- [Pinterest Safe Zone Checker](https://kikpin.me/tools/pinterest-safe-zone-checker): Preview safe zones for Pinterest Pin and Idea Pin layouts.
+- [Pinterest WebP to JPG Converter](https://kikpin.me/tools/pinterest-webp-to-jpg): Convert WebP images to JPG in the browser.
 
-- English: https://kikpin.me/
-- Russian: https://kikpin.me/ru
-- Hindi: https://kikpin.me/hi
-- Spanish: https://kikpin.me/es
-- Portuguese: https://kikpin.me/pt
-- French: https://kikpin.me/fr
-- German: https://kikpin.me/de
+## Guides & Documentation
 
-## Free Browser-Based Creator Tools
+- [KikPin Blog](https://kikpin.me/blog): Guides and tips for downloading Pinterest media safely.
+- [Compare KikPin](https://kikpin.me/compare): Compare KikPin with other Pinterest downloaders.
+- [Browser Extension](https://kikpin.me/extension): Firefox and Edge add-ons with activeTab-only access.
+- [Glossary](https://kikpin.me/glossary): Pinterest media terms explained.
+- [Pricing](https://kikpin.me/pricing): KikPin is free to use.
+- [Why KikPin](https://kikpin.me/why-kikpin): How KikPin works and why it is privacy-first.
+- [Privacy Policy](https://kikpin.me/privacy): How KikPin handles data.
+- [Terms of Service](https://kikpin.me/terms): Rules for using KikPin.
+- [Supported URLs](https://kikpin.me/supported-urls): Pinterest link types and formats KikPin accepts.
+- [How to Download Pinterest Videos](https://kikpin.me/how-to-download-pinterest-videos): Step-by-step guide for iPhone, Android, and desktop.
+- [About KikPin](https://kikpin.me/about): About the independent developer behind KikPin.
+- [Contact](https://kikpin.me/contact): Support contact for KikPin.
 
-- Tools hub: https://kikpin.me/tools
-- Pinterest Font Generator: https://kikpin.me/tools/pinterest-font-generator
-- Pinterest Image Resizer: https://kikpin.me/tools/pinterest-image-resizer
-- Pinterest Color Palette Generator: https://kikpin.me/tools/pinterest-color-palette-generator
-- Pinterest Character Counter: https://kikpin.me/tools/pinterest-character-counter
-- Pinterest Safe Zone Checker: https://kikpin.me/tools/pinterest-safe-zone-checker
-- Pinterest WebP to JPG Converter: https://kikpin.me/tools/pinterest-webp-to-jpg
+## Languages
 
-## Official Browser Extensions
-
-- Mozilla Firefox Add-on: https://addons.mozilla.org/addon/kikpin-pinterest-downloader/
-- Microsoft Edge Add-on: https://microsoftedge.microsoft.com/addons/detail/kikpin-pinterest-video-/kpgnbgodaeeapgnahngpaoijkonoboae
-- Extension information: https://kikpin.me/extension
-
-## Key Guides and Blog
-
-- Blog: https://kikpin.me/blog
-- How to Download Pinterest Videos: https://kikpin.me/how-to-download-pinterest-videos
-- Is It Legal & Safe to Download Pinterest Videos?: https://kikpin.me/blog/is-it-legal-safe-to-download-pinterest-videos
-- How to Download Pinterest Videos & Idea Pins with Audio: https://kikpin.me/blog/how-to-download-pinterest-videos-idea-pins-with-audio
-- Save Pinterest Videos to iPhone Camera Roll & Android Gallery: https://kikpin.me/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery
-
-## Verified Profiles
-
-- SaaSHub: https://www.saashub.com/kikpin
-- Crunchbase: https://www.crunchbase.com/organization/kikpin
-- Microsoft Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/kikpin-pinterest-video-/kpgnbgodaeeapgnahngpaoijkonoboae
-- Mozilla Firefox Add-ons: https://addons.mozilla.org/addon/kikpin-pinterest-downloader/
-
-## Contact
-
-- Support: mailto:support@kikpin.me
-- About KikPin: https://kikpin.me/about
-- Pricing: https://kikpin.me/pricing
-- Privacy policy: https://kikpin.me/privacy
-- Terms: https://kikpin.me/terms
+- [English](https://kikpin.me/): KikPin in English.
+- [Russian](https://kikpin.me/ru): KikPin in Russian.
+- [Hindi](https://kikpin.me/hi): KikPin in Hindi.
+- [Spanish](https://kikpin.me/es): KikPin in Spanish.
+- [Portuguese](https://kikpin.me/pt): KikPin in Portuguese.
+- [French](https://kikpin.me/fr): KikPin in French.
+- [German](https://kikpin.me/de): KikPin in German.
+- [Arabic](https://kikpin.me/ar): KikPin in Arabic.

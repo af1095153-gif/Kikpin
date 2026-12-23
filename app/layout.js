@@ -1,4 +1,5 @@
 import { headers } from 'next/headers';
+import DeferredStartupBar from '../src/components/DeferredStartupBar';
 import '../src/index.css';
 
 const siteDescription = 'Download public Pinterest videos, Idea Pins with audio, carousels, GIFs, and original images in the best source quality available. Free, no login, and no pop-up ads.';
@@ -89,10 +90,10 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageStructuredData) }} />
-        <script async src="https://startupbar.co/widget/loader.js" data-startup-id="b43c33db-defa-472b-b00c-a5597cffa4f7"></script>
       </head>
       <body className="bg-[#0B0B0E] text-[#F4F4F6] antialiased selection:bg-[#E60023]/30 selection:text-white">
         {children}
+        <DeferredStartupBar />
       </body>
     </html>
   );
