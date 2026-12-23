@@ -1,4 +1,5 @@
 import { ArrowRight, Check, Clock3, Download, ShieldCheck, Star } from 'lucide-react';
+import { Fragment } from 'react';
 import { BlogFigure } from './BlogVisuals';
 import { countWords, getReadingTime } from '../../lib/blog-reading-time.js';
 
@@ -25,6 +26,7 @@ export const guides = [
       'Many Pinterest videos are delivered as HLS streams, not one MP4 file that a browser can save with right-click.',
       'Use tools that need no login, show no fake download ads, and offer extensions reviewed in official stores.',
     ],
+    tip: 'Pinterest does not notify a creator when you copy a public link or save a file. That is not permission to repost the work: ask the creator first.',
     coverAlt: 'Dark editorial illustration explaining Pinterest video downloads, creator privacy, and responsible personal use.',
     editorialType: 'legal-safety',
     articleSections: [
@@ -32,16 +34,43 @@ export const guides = [
         'Start with a public Pin and its individual share URL. A direct link identifies the item you want to review; a board URL can include many Pins and may not select the correct video. On Android, open the Pin, choose Share → Copy link, paste it into KikPin in Chrome, review the available source, and let Chrome finish the download. On iPhone, use Safari, then find the completed file in Files → Downloads and choose Share → Save Video to add an MP4 to Photos. On desktop, copy the Pin URL from Share or the address bar, paste it into KikPin, and use the browser Downloads list or Show in folder to locate the file.',
         'These steps save a copy for your own device; they do not change ownership or grant permission to publish the work. If you plan to edit, monetize, use the video in an advertisement, or upload it to another platform, ask the creator or rights holder first. Attribution can help viewers find the source, but a credit line does not replace permission. Copyright rules and exceptions vary by location and situation, so a general guide cannot determine whether a specific reuse is lawful.',
       ]],
-      ['What HLS means for video and audio', [
-        'Many online videos are served as HLS streams rather than a single file ready for a browser’s Save menu. HLS uses a playlist to describe short media segments. Video and audio may be represented by separate renditions that the Pinterest player combines while you watch. A downloaded file can keep audio only if the extraction can access the matching track and associate it with the selected video. If Pinterest does not expose that track, or the creator uploaded a silent source, no downloader can reliably reconstruct missing sound. A saved MP4 can therefore look correct and still be silent without proving that the creator was notified or that the original was silent.',
-        'When sound matters, play the original Pin with volume enabled, check each scene of a multi-part Idea Pin, and then test the downloaded file in a second trusted player. Check the device’s output route, mute state, and download completion. Bluetooth headphones, a muted browser tab, or an incomplete transfer can look like a missing source track. If the original plays sound but a complete download does not, treat that as a source-availability issue rather than trusting a site that promises universal audio repair.',
-      ]],
       ['Safer checks before using a downloader', [
         'Do not enter Pinterest credentials into an unrelated site or extension to reach a private Pin. A public link should be enough for a public source; if the page requires a signed-in account, stop rather than sharing cookies or trying to bypass the access restriction. Prefer a clear workflow with a visible source preview and a download action that identifies the file. For extensions, inspect the official store listing, publisher, and permission request before installation. Store review is helpful but is not a guarantee, and an extension should not need broad access unrelated to its stated task.',
         'If a Pin is removed, private, or restricted, a public downloader cannot restore its availability. If a short pin.it link fails, open it in a browser and copy the full Pin address; confirm it points to one Pin and that the Pin plays without signing in. If a download is incomplete, check the browser status and available device storage, then make one retry on a stable connection. Use the Pinterest video downloader to inspect public media and the Tools hub for browser-based creator utilities. Save only content you own or have permission to use, and respect Pinterest’s terms as well as the creator’s rights.',
       ]],
     ],
     relatedLinks: [['Pinterest video downloader', '/pinterest-video-downloader'], ['Free creator tools', '/tools'], ['Mobile saving guide', '/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery']],
+    safetyBlocks: {
+      tables: [
+        {
+          title: 'Does Pinterest Notify Creators?',
+          headers: ['Action', 'Notifies the creator?', 'What it means'],
+          rows: [
+            ['Saving a Pin to a board', 'Usually visible to the creator', 'A board save is a Pinterest action on the Pin. It can appear in the creator’s activity and notifications.'],
+            ['Downloading a Pin to your device', 'No notification', 'Pinterest sends nothing when you copy a public Pin link or save the file to your own device.'],
+          ],
+          note: 'No download notification does not mean the work is free to reuse.',
+        },
+        {
+          title: 'Personal Reference vs. Reposting',
+          headers: ['Use', 'Example', 'Permission needed?'],
+          rows: [
+            ['Personal reference', 'Saving a public Pin for private notes, study, or a mood board.', 'Not for a private copy. Keep it off public pages and other platforms.'],
+            ['Reposting or commercial use', 'Re-uploading the video, using it in an ad, or selling it.', 'Yes. Ask the creator or rights holder before you publish or monetize.'],
+          ],
+          note: 'Credit helps viewers find the source, but credit alone is not permission. Rules vary by location and situation.',
+        },
+      ],
+      checklist: {
+        title: '4-point safety checklist',
+        items: [
+          ['Never share your Pinterest login', 'A public Pin link should work without your password, cookies, or a signed-in session. Stop if a site asks for them.'],
+          ['Skip fake download buttons', 'Close pages that open pop-up ads or hide ads behind a Download button.'],
+          ['Check the extension listing', 'Read the official store page, the publisher, and the permissions before you install anything.'],
+          ['Save only what you may use', 'Keep private copies for reference, and ask for permission before reposting or monetizing.'],
+        ],
+      },
+    },
     visuals: [],
   },
   {
@@ -275,14 +304,21 @@ export const guides = [
 function getGuideReadingText(guide) {
   const stepText = Object.values(guide.mobileSteps || {}).flatMap((steps) => steps.flat());
   const standardSteps = guide.mobileSteps ? [] : [
-    `Android: copy the Pin link, open KikPin in Chrome, download the file. ${guide.points[0]}`,
-    `iPhone: copy the Pin link, open KikPin in Safari, save from Files or Downloads. ${guide.points[1]}`,
-    `Desktop: copy the Pin URL, paste it into KikPin, and download the source. ${guide.points[2]}`,
+    'Android: copy the Pin link, open KikPin in Chrome, download the file.',
+    'iPhone: copy the Pin link, open KikPin in Safari, save from Files or Downloads.',
+    'Desktop: copy the Pin URL, paste it into KikPin, and download the source.',
   ];
   const referenceText = [
     ...(guide.quickReference || []).flat(),
     ...(guide.boardComparison ? [guide.boardComparison.title, ...guide.boardComparison.headers, ...guide.boardComparison.rows.flat(), guide.boardComparison.note] : []),
   ];
+  const safetyText = guide.safetyBlocks
+    ? [
+        ...guide.safetyBlocks.tables.flatMap(({ title, headers, rows, note }) => [title, ...headers, ...rows.flat(), note]),
+        guide.safetyBlocks.checklist.title,
+        ...guide.safetyBlocks.checklist.items.flat(),
+      ]
+    : [];
   const visualText = (guide.visuals || []).map(({ caption }) => caption);
   const sectionText = (guide.articleSections || []).flatMap(([heading, paragraphs]) => [heading, ...paragraphs]);
   const templateText = guide.mobileSteps
@@ -300,6 +336,7 @@ function getGuideReadingText(guide) {
     'Pro tip',
     guide.tip,
     ...referenceText,
+    ...safetyText,
     ...sectionText,
     ...templateText,
     'Ready to save? Try the free Pinterest downloader. No login, pop-ups, or added watermark. Open video downloader. Check supported URLs. Use media responsibly. Only save content you own or have permission to use, and respect creators rights and Pinterest terms. More guides.',
@@ -329,20 +366,51 @@ function StepCards({ title, steps, columns = 4 }) {
   return <section><h3 className="text-xl font-bold text-white">{title}</h3><div className={`mt-4 grid gap-3 ${columns === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>{steps.map(([label, text], index) => <div key={label} className="rounded-2xl border border-white/10 bg-[#141418] p-5"><span className="font-mono text-xs text-zinc-300">STEP 0{index + 1}</span><h4 className="mt-3 text-base font-bold text-white">{label}</h4><p className="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p></div>)}</div></section>;
 }
 
-function ArticleSections({ sections = [], links = [] }) {
+function ArticleSections({ sections = [], links = [], midContent = null }) {
   if (!sections.length) return null;
 
   return (
     <div className="space-y-8">
-      {sections.map(([title, paragraphs]) => (
-        <section key={title} className="space-y-3">
-          <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">{title}</h2>
-          {paragraphs.map((paragraph, index) => <p key={`${title}-${index}`} className="text-sm leading-7 text-zinc-300">{paragraph}</p>)}
-        </section>
+      {sections.map(([title, paragraphs], sectionIndex) => (
+        <Fragment key={title}>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">{title}</h2>
+            {paragraphs.map((paragraph, index) => <p key={`${title}-${index}`} className="text-sm leading-7 text-zinc-300">{paragraph}</p>)}
+          </section>
+          {sectionIndex === 0 && midContent}
+        </Fragment>
       ))}
       {links.length > 0 && <nav aria-label="Related guides and tools" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">{links.map(([label, href]) => <a key={href} href={href} className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">{label}</a>)}</nav>}
     </div>
   );
+}
+
+function SafetyBlocks({ tables = [], checklist }) {
+  return <>
+    {tables.map(({ title, headers, rows, note }) => (
+      <section key={title}>
+        <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">{title}</h2>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <caption className="sr-only">{title}</caption>
+            <thead className="bg-white/[0.04] text-xs uppercase tracking-wide text-zinc-400"><tr>{headers.map((header) => <th key={header} scope="col" className="px-4 py-3">{header}</th>)}</tr></thead>
+            <tbody className="divide-y divide-white/10 text-zinc-300">
+              {rows.map(([label, ...cells]) => <tr key={label}><th scope="row" className="px-4 py-3 font-medium text-white">{label}</th>{cells.map((cell, index) => <td key={`${label}-${index}`} className="px-4 py-3">{cell}</td>)}</tr>)}
+            </tbody>
+          </table>
+        </div>
+        {note && <p className="mt-3 text-xs leading-relaxed text-zinc-500">{note}</p>}
+      </section>
+    ))}
+    {checklist && (
+      <section>
+        <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">{checklist.title}</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {checklist.items.map(([heading, description], index) => <li key={heading} className="rounded-xl border border-white/[0.08] bg-[#111114] p-4"><h3 className="text-sm font-semibold text-white">{index + 1}. {heading}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p></li>)}
+        </ul>
+      </section>
+    )}
+  </>;
 }
 
 function QuickReference({ guide }) {
@@ -379,9 +447,9 @@ export function BlogArticle({ slug }) {
   const coverUrl = `https://kikpin.me${blogImage(guide.slug)}`;
   const structuredData = { '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description: guide.metaDescription || guide.excerpt, image: coverUrl, datePublished: guide.datePublished, dateModified: guide.dateModified || guide.datePublished, author: { '@type': 'Organization', name: 'KikPin', url: 'https://kikpin.me' }, publisher: { '@type': 'Organization', name: 'KikPin', url: 'https://kikpin.me' }, mainEntityOfPage: `https://kikpin.me/blog/${guide.slug}` };
   const standardSteps = [
-    ['Android', `Open the Pin in Pinterest or your browser, tap Share, and copy the link. Open KikPin in Chrome, paste the URL, and save the file from Downloads. ${guide.points[0]}`],
-    ['iOS', `In Pinterest, choose Share and Copy Link. Open KikPin in Safari, paste the link, and save the available media from Safari Downloads or Files. ${guide.points[1]}`],
-    ['Desktop', `Copy the Pin URL from the address bar or Share menu, paste it into KikPin, and choose the source file you need. ${guide.points[2]}`],
+    ['Android', 'Open the Pin in Pinterest or your browser, tap Share, and copy the link. Open KikPin in Chrome, paste the URL, and save the file from Downloads.'],
+    ['iOS', 'In Pinterest, choose Share and Copy Link. Open KikPin in Safari, paste the link, and save the available media from Safari Downloads or Files.'],
+    ['Desktop', 'Copy the Pin URL from the address bar or Share menu, paste it into KikPin, and choose the source file you need.'],
   ];
-  return <><article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14"><nav aria-label="Breadcrumb" className="text-xs text-zinc-500"><a href="/blog" className="hover:text-white">Blog</a><span className="mx-2">/</span><span>{guide.category}</span></nav><header className="mt-6"><div className="flex flex-wrap items-center gap-3 text-xs"><span className="rounded-full border border-[#E60023]/30 bg-[#E60023]/10 px-3 py-1 font-semibold text-zinc-300">{guide.category}</span><span className="text-zinc-500">{getGuideReadTime(guide)}</span><time dateTime={guide.datePublished} className="text-zinc-500">{guide.date}</time></div><h1 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">{guide.title}</h1><p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-400">{guide.intro}</p></header><BlogFigure src={blogImage(guide.slug)} alt={guide.coverAlt} caption={`${guide.category} · KikPin guide`} loading="eager" className="mt-8"/><div className="mt-9"><div className="space-y-8"><section className="rounded-2xl border border-white/10 bg-white/[0.045] p-6 backdrop-blur sm:p-8"><div className="flex items-center gap-2 text-sm font-bold text-white"><Check aria-hidden="true" className="size-4 text-[#00B67A]"/>TL;DR / Key Takeaways</div><ul className="mt-4 grid gap-3 text-sm leading-relaxed text-zinc-300">{guide.points.map((point) => <li key={point} className="flex gap-3"><Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#00B67A]"/>{point}</li>)}</ul></section><BlogFigure {...guide.visuals[0]} className="my-8"/>{guide.mobileSteps ? <><StepCards title="iPhone (iOS Safari): save to Camera Roll" steps={guide.mobileSteps.iphone}/><BlogFigure {...guide.visuals[1]} className="my-8"/><StepCards title="Android (Chrome): save to Gallery" steps={guide.mobileSteps.android}/></> : <StepCards title="Step-by-step by device" steps={standardSteps} columns={2}/>}<aside className="rounded-xl border-l-2 border-[#E60023] bg-[#E60023]/[0.07] p-5"><p className="text-xs font-bold uppercase tracking-[0.12em] text-zinc-300">Pro tip</p><p className="mt-2 text-sm leading-relaxed text-zinc-300">{guide.tip}</p></aside>{guide.mobileSteps ? <QuickReference guide={guide}/> : <><BlogFigure {...guide.visuals[1]} className="my-8"/><QuickReference guide={guide}/></>}<ArticleSections sections={guide.articleSections} links={guide.relatedLinks}/><section className="flex flex-col gap-4 rounded-2xl border border-[#E60023]/25 bg-gradient-to-r from-[#231116] to-[#151518] p-6 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-semibold uppercase tracking-wide text-zinc-300">Ready to save?</p><h3 className="mt-2 text-xl font-bold text-white">Try the free Pinterest downloader</h3><p className="mt-1 text-sm text-zinc-400">No login, pop-ups, or added watermark.</p></div><div className="flex flex-wrap gap-3"><a href="/pinterest-video-downloader" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#E60023] px-5 text-sm font-bold text-white hover:bg-[#c9001f]">Open video downloader <ArrowRight aria-hidden="true" className="size-4"/></a><a href="/supported-urls" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-5 text-sm font-semibold text-zinc-200 hover:bg-white/5">Check supported URLs</a></div></section><section className="border-t border-white/10 pt-6"><div className="flex items-center gap-2 text-sm font-semibold text-white"><ShieldCheck aria-hidden="true" className="size-4 text-zinc-300"/>Use media responsibly</div><p className="mt-2 text-sm leading-relaxed text-zinc-400">Only save content you own or have permission to use, and respect creators’ rights and Pinterest’s terms.</p><a href="/blog" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 hover:text-white">More guides <ArrowRight aria-hidden="true" className="size-4"/></a></section></div></div></article><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /></>;
+  return <><article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14"><nav aria-label="Breadcrumb" className="text-xs text-zinc-500"><a href="/blog" className="hover:text-white">Blog</a><span className="mx-2">/</span><span>{guide.category}</span></nav><header className="mt-6"><div className="flex flex-wrap items-center gap-3 text-xs"><span className="rounded-full border border-[#E60023]/30 bg-[#E60023]/10 px-3 py-1 font-semibold text-zinc-300">{guide.category}</span><span className="text-zinc-500">{getGuideReadTime(guide)}</span><time dateTime={guide.datePublished} className="text-zinc-500">{guide.date}</time></div><h1 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">{guide.title}</h1><p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-400">{guide.intro}</p></header><BlogFigure src={blogImage(guide.slug)} alt={guide.coverAlt} caption={`${guide.category} · KikPin guide`} loading="eager" className="mt-8"/><div className="mt-9"><div className="space-y-8"><section className="rounded-2xl border border-white/10 bg-white/[0.045] p-6 backdrop-blur sm:p-8"><div className="flex items-center gap-2 text-sm font-bold text-white"><Check aria-hidden="true" className="size-4 text-[#00B67A]"/>TL;DR / Key Takeaways</div><ul className="mt-4 grid gap-3 text-sm leading-relaxed text-zinc-300">{guide.points.map((point) => <li key={point} className="flex gap-3"><Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#00B67A]"/>{point}</li>)}</ul></section><BlogFigure {...guide.visuals[0]} className="my-8"/>{guide.mobileSteps ? <><StepCards title="iPhone (iOS Safari): save to Camera Roll" steps={guide.mobileSteps.iphone}/><BlogFigure {...guide.visuals[1]} className="my-8"/><StepCards title="Android (Chrome): save to Gallery" steps={guide.mobileSteps.android}/></> : <StepCards title="Step-by-step by device" steps={standardSteps} columns={2}/>}{guide.tip ? <aside className="rounded-xl border-l-2 border-[#E60023] bg-[#E60023]/[0.07] p-5"><p className="text-xs font-bold uppercase tracking-[0.12em] text-zinc-300">Pro tip</p><p className="mt-2 text-sm leading-relaxed text-zinc-300">{guide.tip}</p></aside> : null}{guide.mobileSteps ? <QuickReference guide={guide}/> : <><BlogFigure {...guide.visuals[1]} className="my-8"/><QuickReference guide={guide}/></>}<ArticleSections sections={guide.articleSections} links={guide.relatedLinks} midContent={guide.safetyBlocks ? <SafetyBlocks tables={guide.safetyBlocks.tables} checklist={guide.safetyBlocks.checklist}/> : null}/><section className="flex flex-col gap-4 rounded-2xl border border-[#E60023]/25 bg-gradient-to-r from-[#231116] to-[#151518] p-6 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-semibold uppercase tracking-wide text-zinc-300">Ready to save?</p><h3 className="mt-2 text-xl font-bold text-white">Try the free Pinterest downloader</h3><p className="mt-1 text-sm text-zinc-400">No login, pop-ups, or added watermark.</p></div><div className="flex flex-wrap gap-3"><a href="/pinterest-video-downloader" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#E60023] px-5 text-sm font-bold text-white hover:bg-[#c9001f]">Open video downloader <ArrowRight aria-hidden="true" className="size-4"/></a><a href="/supported-urls" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-5 text-sm font-semibold text-zinc-200 hover:bg-white/5">Check supported URLs</a></div></section><section className="border-t border-white/10 pt-6"><div className="flex items-center gap-2 text-sm font-semibold text-white"><ShieldCheck aria-hidden="true" className="size-4 text-zinc-300"/>Use media responsibly</div><p className="mt-2 text-sm leading-relaxed text-zinc-400">Only save content you own or have permission to use, and respect creators’ rights and Pinterest’s terms.</p><a href="/blog" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 hover:text-white">More guides <ArrowRight aria-hidden="true" className="size-4"/></a></section></div></div></article><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /></>;
 }
