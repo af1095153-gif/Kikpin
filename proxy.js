@@ -50,7 +50,10 @@ export function proxy(request) {
     && pathname !== '/sitemap.xml'
     && pathname !== '/robots.txt';
 
-  if (isStaticAsset) {
+  if (pathname === '/llms.txt') {
+    response.headers.set('Content-Type', 'text/plain; charset=utf-8');
+    response.headers.set('Cache-Control', 'public, max-age=3600');
+  } else if (isStaticAsset) {
     response.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
   } else if (isHtmlPage) {
     response.headers.set('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
