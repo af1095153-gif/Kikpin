@@ -83,3 +83,32 @@ html[dir="rtl"] .font-mono {
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+html[lang="ar"] input::placeholder,
+html[lang="ar"] textarea::placeholder {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: plaintext;
+  font-family: "Noto Sans Arabic", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+html[lang="ar"] input[dir="ltr"] {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+@media (max-width: 360px) {
+  html[lang="ar"] input::placeholder,
+  html[lang="ar"] textarea::placeholder {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 340px) {
+  html[lang="ar"] input::placeholder,
+  html[lang="ar"] textarea::placeholder {
+    font-size: 10.5px;
+  }
+}
