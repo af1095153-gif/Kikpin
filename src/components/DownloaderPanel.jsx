@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRight, Clipboard, Download } from 'lucide-react';
+import { ArrowRight, Clipboard, Download, Image as ImageIcon } from 'lucide-react';
 
 export function DownloaderPanel({ copy, locale = 'en' }) {
   const isArabic = locale === 'ar';
@@ -9,7 +9,39 @@ export function DownloaderPanel({ copy, locale = 'en' }) {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const [result, setResult] = useState(null);
+  const [coverBusy, setCoverBusy] = useState(false);
   const media = result?.slides?.length ? result.slides : result ? [result] : [];
+
+  async function downloadCoverJpg(thumbnailUrl) {
+    if (!thumbnailUrl) return;
+    setCoverBusy(true);
+    setNotice('');
+    try {
+      const response = await fetch(`/api/download?url=${encodeURIComponent(thumbnailUrl)}&type=image`);
+      if (!response.ok) throw new Error(copy.coverError);
+      const bitmap = await createImageBitmap(await response.blob());
+      const canvas = document.createElement('canvas');
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error(copy.coverError);
+      context.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      const jpgBlob = await new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error(copy.coverError)), 'image/jpeg', 0.94);
+      });
+      const objectUrl = URL.createObjectURL(jpgBlob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = `KikPin-cover-${Date.now()}.jpg`;
+      anchor.click();
+      URL.revokeObjectURL(objectUrl);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : copy.coverError);
+    } finally {
+      setCoverBusy(false);
+    }
+  }
 
   async function extract(value = url) {
     const target = value.trim();
@@ -64,7 +96,7 @@ export function DownloaderPanel({ copy, locale = 'en' }) {
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500"><span>{copy.sample}</span><button type="button" disabled={busy} onClick={() => void extract('https://www.pinterest.com/pin/368450813289448972/')} className="rounded-full border border-white/10 px-3 py-1.5 text-zinc-300 hover:border-white/25 hover:text-white">{copy.sampleVideo}</button><button type="button" disabled={busy} onClick={() => void extract('https://www.pinterest.com/pin/368450813289143069/')} className="rounded-full border border-white/10 px-3 py-1.5 text-zinc-300 hover:border-white/25 hover:text-white">{copy.sampleImage}</button></div>
       {notice && <p role="alert" className="mt-3 text-sm text-amber-300">{notice}</p>}
       {busy && <p role="status" className="mt-5 rounded-xl border border-white/10 bg-[#141418] p-4 text-sm text-zinc-300">{copy.loading}</p>}
-      {result && <section aria-label={isArabic ? 'الوسائط المستخرجة' : 'Extracted media'} className="mt-6 rounded-2xl border border-white/10 bg-[#141418] p-4 sm:p-6"><p className="text-xs font-semibold uppercase tracking-wide text-[#FF7182]">{result.pinType || (isArabic ? 'وسائط Pinterest' : 'Pinterest media')} · {result.resolution || (isArabic ? 'جودة المصدر' : 'Original quality')}</p><h2 className="mt-2 text-xl font-bold text-white">{result.title || (isArabic ? 'الوسائط المتاحة' : 'Available media')}</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{media.map((item, index) => <article key={item.mediaUrl || index} className="overflow-hidden rounded-xl border border-white/10 bg-black/20"><div className="flex aspect-video items-center justify-center bg-black">{item.type === 'video' ? <video controls playsInline preload="metadata" poster={item.thumbnailUrl || undefined} src={item.mediaUrl} className="max-h-[420px] w-full" /> : <img src={item.thumbnailUrl || item.mediaUrl} alt={result.title || (isArabic ? `وسائط Pinterest ${index + 1}` : `Pinterest media ${index + 1}`)} width="736" height="736" loading="lazy" decoding="async" className="max-h-[420px] w-full object-contain" />}</div><div className="flex items-center justify-between gap-3 p-3"><span className="text-xs text-zinc-400">{media.length > 1 ? (isArabic ? `الشريحة ${index + 1}` : `Slide ${index + 1}`) : (item.resolution || result.resolution || (isArabic ? 'جودة المصدر' : 'Original quality'))}</span><a href={`/api/download?url=${encodeURIComponent(item.mediaUrl)}&type=${encodeURIComponent(item.type || result.type || '')}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#E60023] px-3 text-sm font-semibold text-white hover:bg-[#c9001f]"><Download aria-hidden="true" className="size-4" />{copy.download}</a></div></article>)}</div></section>}
+      {result && <section aria-label={isArabic ? 'الوسائط المستخرجة' : 'Extracted media'} className="mt-6 rounded-2xl border border-white/10 bg-[#141418] p-4 sm:p-6"><p className="text-xs font-semibold uppercase tracking-wide text-[#FF7182]">{result.pinType || (isArabic ? 'وسائط Pinterest' : 'Pinterest media')} · {result.resolution || (isArabic ? 'جودة المصدر' : 'Original quality')}</p><h2 className="mt-2 text-xl font-bold text-white">{result.title || (isArabic ? 'الوسائط المتاحة' : 'Available media')}</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{media.map((item, index) => <article key={item.mediaUrl || index} className="overflow-hidden rounded-xl border border-white/10 bg-black/20"><div className="flex aspect-video items-center justify-center bg-black">{item.type === 'video' ? <video controls playsInline preload="metadata" poster={item.thumbnailUrl || undefined} src={item.mediaUrl} className="max-h-[420px] w-full" /> : <img src={item.thumbnailUrl || item.mediaUrl} alt={result.title || (isArabic ? `وسائط Pinterest ${index + 1}` : `Pinterest media ${index + 1}`)} width="736" height="736" loading="lazy" decoding="async" className="max-h-[420px] w-full object-contain" />}</div><div className="flex flex-wrap items-center justify-between gap-3 p-3"><span className="text-xs text-zinc-400">{media.length > 1 ? (isArabic ? `الشريحة ${index + 1}` : `Slide ${index + 1}`) : (item.resolution || result.resolution || (isArabic ? 'جودة المصدر' : 'Original quality'))}</span><div className="flex flex-wrap items-center gap-2">{isArabic && item.type === 'video' && item.thumbnailUrl && <button type="button" onClick={() => void downloadCoverJpg(item.thumbnailUrl)} disabled={coverBusy} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 px-3 text-sm font-semibold text-zinc-100 hover:bg-white/10 disabled:opacity-50"><ImageIcon aria-hidden="true" className="size-4" />{copy.coverDownload}</button>}<a href={`/api/download?url=${encodeURIComponent(item.mediaUrl)}&type=${encodeURIComponent(item.type || result.type || '')}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#E60023] px-3 text-sm font-semibold text-white hover:bg-[#c9001f]"><Download aria-hidden="true" className="size-4" />{copy.download}</a></div></div></article>)}</div></section>}
     </section>
   );
 }

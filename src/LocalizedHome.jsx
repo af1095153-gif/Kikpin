@@ -76,6 +76,13 @@ const localizedLabels = {
   ar: { verified: 'موثّق ومتاح على', badges: ['إضافة Microsoft Edge', 'إضافة Firefox', 'KikPin على SaaSHub', 'مراجعات Trustpilot'], compare: 'مقارنة KikPin بأدوات التنزيل', columns: ['الميزة', 'تطبيق KikPin', 'ما ينبغي التحقق منه'], rows: [['النوافذ المنبثقة وتسجيل الدخول', 'بلا نوافذ منبثقة أو حساب', 'تختلف الإعلانات ومتطلبات الحساب'], ['جودة المصدر والصوت', 'ملف المصدر؛ والصوت عند توفره', 'تختلف الجودة والصوت حسب الخدمة'], ['صلاحيات الإضافة', 'Manifest V3 وصلاحية activeTab', 'تحقق من الصلاحيات المطلوبة']], supported: 'الروابط والصيغ المدعومة', edgeButton: 'لـ Microsoft Edge', firefoxButton: 'لـ Firefox' },
 };
 
+function withLtrTokens(text) {
+  if (typeof text !== 'string') return text;
+  return text.split(/((?:https?:\/\/)?(?:www\.)?(?:pin\.it|pinterest\.com|kikpin\.me)(?:\/[^\s،؛)]*)?)/g).map((part, index) => index % 2
+    ? <bdi key={index} dir="ltr" className="inline-block font-mono text-[0.92em]">{part}</bdi>
+    : part);
+}
+
 export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
   const blogCards = getBlogCards(locale, localizedGuides).slice(0, 3);
   const copy = getLocaleCopy(locale) || getLocaleCopy('en');
@@ -133,12 +140,46 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
               ];
 
   return (
-    <div className="min-h-screen bg-[#0B0B0E] text-[#F4F4F6]">
+    <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-[#0B0B0E] text-[#F4F4F6]">
       <FAQStructuredData faqs={copy.faqs} />
       <Header locale={locale} actionLabel={copy.paste} />
 
       <main className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
         <DownloaderPanel copy={copy} locale={locale} />
+
+        {locale === 'ar' && copy.howToTitle && (
+          <section aria-labelledby="ar-how-to-heading" className="mt-12">
+            <h2 id="ar-how-to-heading" className="text-2xl font-bold text-white">{copy.howToTitle}</h2>
+            <ol className="mt-5 grid gap-3 md:grid-cols-3">
+              {copy.howToSteps.map((step, index) => (
+                <li key={step.title} className="rounded-xl border border-white/10 bg-[#141418] p-5">
+                  <div className="flex items-start gap-3">
+                    <span aria-hidden="true" dir="ltr" className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E60023]/15 text-sm font-bold text-[#FF7182]">{index + 1}</span>
+                    <h3 className="pt-1 font-semibold text-white"><span className="sr-only">الخطوة {index + 1}: </span>{withLtrTokens(step.title)}</h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">{withLtrTokens(step.description)}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {locale === 'ar' && copy.featureHighlights?.length > 0 && (
+          <section aria-labelledby="ar-features-heading" className="mt-10">
+            <h2 id="ar-features-heading" className="text-2xl font-bold text-white">{copy.featuresTitle}</h2>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {copy.featureHighlights.map(([title, description]) => (
+                <li key={title} className="rounded-xl border border-white/[0.08] bg-[#141418] p-5">
+                  <div className="flex items-start gap-3">
+                    <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[#FF7182]" />
+                    <h3 className="text-sm font-semibold leading-relaxed text-white">{withLtrTokens(title)}</h3>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{withLtrTokens(description)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section aria-label={locale === 'ar' ? 'موثّق ومتاح على' : 'Verified and listed on'} className="mt-10 border-y border-white/10 py-5">
           <h2 className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">{labels.verified}</h2>
@@ -169,13 +210,13 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
 
         <section className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.devicesTitle}</h2><div className="mt-5 grid gap-3 md:grid-cols-3">{[['android', copy.android, copy.deviceAndroid], ['ios', copy.ios, copy.deviceIos], ['desktop', copy.desktop, copy.deviceDesktop]].map(([id, title, body]) => <article key={id} className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{body}</p></article>)}</div><p className="mt-4 text-xs leading-relaxed text-zinc-500">{copy.nativeDownloadNote}</p></section>
 
-        {copy.howToTitle && <section aria-labelledby="localized-how-to-heading" className="mt-14"><h2 id="localized-how-to-heading" className="text-2xl font-bold text-white">{copy.howToTitle}</h2><ol className="mt-5 grid gap-3 md:grid-cols-3">{copy.howToSteps.map((step) => <li key={step.title} className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="font-semibold text-white">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{step.description}</p></li>)}</ol></section>}
+        {locale !== 'ar' && copy.howToTitle && <section aria-labelledby="localized-how-to-heading" className="mt-14"><h2 id="localized-how-to-heading" className="text-2xl font-bold text-white">{copy.howToTitle}</h2><ol className="mt-5 grid gap-3 md:grid-cols-3">{copy.howToSteps.map((step) => <li key={step.title} className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="font-semibold text-white">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{step.description}</p></li>)}</ol></section>}
 
         <section className="mt-14 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7"><h2 className="text-2xl font-bold text-white">{copy.formatsTitle}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{copy.formats.map((format) => <li key={format} className="flex items-center gap-3 rounded-xl border border-white/5 bg-black/20 p-4 text-sm text-zinc-300"><Check aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />{format}</li>)}</ul><a href={locale === 'ar' ? '/ar/pinterest-image-downloader' : '/supported-urls'} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-zinc-400">{labels.supported} <ArrowRight aria-hidden="true" className="size-4" /></a><nav aria-label={locale === 'ar' ? 'استكشف صفحات KikPin' : 'Explore KikPin pages'} className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm"><a href={quickLinkHrefs[0]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[0]}</a><a href={quickLinkHrefs[1]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[1]}</a><a href={quickLinkHrefs[2]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[2]}</a><a href={quickLinkHrefs[3]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[3]}</a></nav></section>
 
         {locale !== 'ar' && <section className="mt-14"><div className="flex items-end justify-between gap-4"><h2 className="text-2xl font-bold text-white">{copy.blogTitle}</h2><a href="/blog" className="text-sm font-semibold text-zinc-300 hover:text-white">{copy.blogLink} <ArrowRight aria-hidden="true" className="ml-1 inline size-4" /></a></div><div className="mt-5 grid gap-3 md:grid-cols-3">{blogCards.map((guide) => <a key={guide.routePath || guide.slug} href={guide.routePath || `/blog/${guide.slug}`} className="overflow-hidden rounded-xl border border-white/10 bg-[#141418] transition-colors hover:border-[#E60023]/40"><img src={guide.image || `/images/blog/${guide.slug}.svg`} alt={guide.coverAlt || guide.title} width="1200" height="675" loading="lazy" decoding="async" className="aspect-video w-full border-b border-white/10 object-cover"/><div className="p-5"><p className="text-xs font-semibold text-zinc-400">{guide.category} · {guide.readTime}{guide.english && <span className="ml-1 text-zinc-500">(EN)</span>}</p><h3 className="mt-3 text-base font-bold leading-snug text-white">{guide.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">{guide.excerpt}</p><p className="mt-3 text-xs text-zinc-500">{guide.date}</p></div></a>)}</div></section>}
 
-        <section id="faq" className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.faqTitle}</h2><div className="mt-5 divide-y divide-white/10 border-y border-white/10">{copy.faqs.map(([question, answer]) => <details key={question} className="group py-4"><summary className="cursor-pointer list-none text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">{question}<span className="float-right text-zinc-400 group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{answer}</p></details>)}</div></section>
+        <section id="faq" className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.faqTitle}</h2><div className="mt-5 divide-y divide-white/10 border-y border-white/10">{copy.faqs.map(([question, answer]) => <details key={question} className="group py-4"><summary className="cursor-pointer list-none text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">{withLtrTokens(question)}<span className="float-right text-zinc-400 group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{withLtrTokens(answer)}</p></details>)}</div></section>
       </main>
 
       <SiteFooter locale={locale} />
