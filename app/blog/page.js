@@ -10,6 +10,7 @@ export const metadata = {
     canonical: 'https://kikpin.me/blog',
     languages: {
       en: 'https://kikpin.me/blog',
+      ar: 'https://kikpin.me/ar/blog',
       'hi-Latn': 'https://kikpin.me/hinglish/blog',
       'x-default': 'https://kikpin.me/blog',
     },

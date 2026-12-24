@@ -29,6 +29,13 @@
 - [KikPin Blog](https://kikpin.me/blog): Guides and tips for downloading Pinterest media safely.
 - [KikPin Hinglish Blog](https://kikpin.me/hinglish/blog): Pinterest video download guides Hinglish me — tips, fixes aur mobile saving answers.
 - [KikPin Hinglish Guides](https://kikpin.me/hinglish/guides): Pinterest se video kaise download kare — step-by-step Hinglish guides for Android, iPhone aur PC.
+- [KikPin Arabic Blog](https://kikpin.me/ar/blog): أدلة عربية لتحميل فيديوهات بنترست وبينتريست وحفظها بدون علامة مائية وبدون تطبيق.
+- [KikPin Arabic Guides](https://kikpin.me/ar/guides): كيفية تحميل فيديو من بنترست وبينتريست خطوة بخطوة على الآيفون والأندرويد والحاسوب.
+- [هل تحميل فيديو من بنترست قانوني وآمن؟](https://kikpin.me/ar/blog/is-it-legal-safe-to-download-pinterest-videos): إشعارات صاحب المنشور، حقوق النشر، والاستخدام الشخصي والأدوات الآمنة.
+- [حفظ فيديو بنترست في الاستديو على الآيفون والأندرويد](https://kikpin.me/ar/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery): مشاركة ← نسخ الرابط ← لصق في KikPin، خطوات Chrome وSafari والمعرض.
+- [تحميل فيديوهات بنترست وIdea Pins مع الصوت الأصلي](https://kikpin.me/ar/blog/how-to-download-pinterest-videos-idea-pins-with-audio): الشرائح المتعددة، الصوت من المصدر، وسبب عدم استخراج ملف MP3 منفصل.
+- [حل مشاكل عدم تحميل فيديوهات بنترست وروابط pin.it](https://kikpin.me/ar/blog/troubleshooting-pinterest-downloads): روابط pin.it، المنشورات الخاصة والمحذوفة، ومشاكل Safari على آيفون.
+- [دليل جودة فيديوهات بنترست وصيغ MP4 وGIF وWebP](https://kikpin.me/ar/blog/pinterest-video-quality-720p-1080p-4k): 720p و1080p و4K بدون رفع دقة وهمي، وتحويل WebP إلى JPG محلياً.
 - [Kya Pinterest Video Download Karna Safe aur Legal Hai?](https://kikpin.me/hinglish/blog/kya-pinterest-video-download-karna-safe-legal-hai): Creator notification, copyright aur safe downloader APK risks.
 - [iPhone Camera Roll aur Android Gallery Me Pinterest Video Kaise Save Kare](https://kikpin.me/hinglish/blog/iphone-camera-roll-android-gallery-pinterest-video-save): Android Chrome aur iPhone Safari ke exact saving steps.
 - [Pinterest Video aur Idea Pins Audio Ke Sath Kaise Download Kare](https://kikpin.me/hinglish/blog/pinterest-video-idea-pins-audio-ke-sath-download): Multi-slide Idea Pins aur source audio ka honest guide.
@@ -57,5 +64,5 @@
 - [Portuguese](https://kikpin.me/pt): KikPin in Portuguese.
 - [French](https://kikpin.me/fr): KikPin in French.
 - [German](https://kikpin.me/de): KikPin in German.
-- [Arabic](https://kikpin.me/ar): KikPin in Arabic.
+- [Arabic](https://kikpin.me/ar): KikPin in Arabic — منزّل فيديوهات وصور بنترست وبينتريست، مع مدونة عربية وأدلة خطوة بخطوة.
 - [KikPin Hinglish](https://kikpin.me/hinglish): Free Hinglish (Roman Hindi) Pinterest video, Idea Pin, image, GIF downloader aur 8 browser-based creator tools.

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     canonical: 'https://kikpin.me/how-to-download-pinterest-videos',
     languages: {
       en: 'https://kikpin.me/how-to-download-pinterest-videos',
+      ar: 'https://kikpin.me/ar/guides',
       'hi-Latn': 'https://kikpin.me/hinglish/guides',
       'x-default': 'https://kikpin.me/how-to-download-pinterest-videos',
     },

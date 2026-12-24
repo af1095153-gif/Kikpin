@@ -61,7 +61,7 @@ export const Header = memo(function Header({ onPasteAction, actionLabel = 'Paste
           <span>KikPin</span>
         </a>
         <nav aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'} className="order-3 flex w-full gap-4 overflow-x-auto pb-1 text-xs font-medium text-zinc-400 lg:order-2 lg:w-auto lg:gap-5 lg:overflow-visible lg:pb-0 lg:text-sm">
-          {(locale === 'ar' ? navItems.slice(0, 4) : navItems).map(([href], index) => <a key={href} href={locale === 'ar' ? `/ar${href}` : href} className="shrink-0 whitespace-nowrap hover:text-white">{labels[index]}</a>)}
+          {(locale === 'ar' ? [0, 1, 2, 3, 6] : navItems.map((_, index) => index)).map((index) => { const [href, fallbackLabel] = navItems[index]; return <a key={href} href={locale === 'ar' ? `/ar${href}` : href} className="shrink-0 whitespace-nowrap hover:text-white">{labels[index] || fallbackLabel}</a>; })}
         </nav>
         <div className="order-2 ml-auto flex shrink-0 items-center gap-2 lg:order-3 lg:ml-0">
           <label className="flex h-10 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 text-xs text-zinc-200 focus-within:ring-2 focus-within:ring-[#E60023]">

@@ -12,6 +12,7 @@ export const metadata = {
     canonical: `${site}/hinglish/guides`,
     languages: {
       en: `${site}/how-to-download-pinterest-videos`,
+      ar: `${site}/ar/guides`,
       'hi-Latn': `${site}/hinglish/guides`,
       'x-default': `${site}/how-to-download-pinterest-videos`,
     },
