@@ -20,7 +20,8 @@ export function proxy(request) {
   const isArabicReferer = refererPath.startsWith('/ar/') || refererPath === '/ar';
   const hasArabicPreference = request.cookies.get('kikpin_locale')?.value === 'ar';
   const isArabicPath = pathname === '/ar' || pathname.startsWith('/ar/');
-  const localizedPath = (isArabicReferer || hasArabicPreference) && !isArabicPath && !localeSwitch && !isStaticAsset && pathname !== '/sitemap.xml' && pathname !== '/robots.txt'
+  const isHinglishPath = pathname === '/hinglish' || pathname.startsWith('/hinglish/');
+  const localizedPath = (isArabicReferer || hasArabicPreference) && !isArabicPath && !isHinglishPath && !localeSwitch && !isStaticAsset && pathname !== '/sitemap.xml' && pathname !== '/robots.txt'
     ? `/ar${pathname === '/' ? '' : pathname}`
     : pathname;
   const localizedAlias = localizedPath.startsWith('/ar/') ? localizedPath.slice(3) : localizedPath;
@@ -35,7 +36,7 @@ export function proxy(request) {
   }
 
   const firstSegment = pathname.split('/').filter(Boolean)[0];
-  const locale = locales.includes(firstSegment) ? firstSegment : 'en';
+  const locale = isHinglishPath ? 'hi-Latn' : locales.includes(firstSegment) ? firstSegment : 'en';
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-kikpin-locale', locale);
   const response = NextResponse.next({ request: { headers: requestHeaders } });

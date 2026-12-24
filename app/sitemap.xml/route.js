@@ -11,6 +11,7 @@ const languages = {
   fr: `${site}/fr`,
   de: `${site}/de`,
   ar: `${site}/ar`,
+  'hi-Latn': `${site}/hinglish`,
 };
 const paths = [
   ['', 'daily', 1, '2026-12-22'],
@@ -21,6 +22,7 @@ const paths = [
   ['/fr', 'weekly', 0.9, '2026-12-22'],
   ['/de', 'weekly', 0.9, '2026-12-22'],
   ['/ar', 'weekly', 0.9, '2026-12-22'],
+  ['/hinglish', 'weekly', 0.9, '2026-12-24'],
   ['/pinterest-video-downloader', 'weekly', 0.9],
   ['/pinterest-image-downloader', 'weekly', 0.8, '2026-12-22'],
   ['/ar/pinterest-video-downloader', 'weekly', 0.9, '2026-12-22'],

@@ -7,7 +7,7 @@ import { languages } from '../../lib/i18n.js';
 export const Header = memo(function Header({ onPasteAction, actionLabel = 'Paste Link', locale = 'en' }) {
   function changeLanguage(event) {
     const code = event.target.value;
-    const destination = code === 'en' ? '/' : `/${code}`;
+    const destination = languages.find((language) => language.code === code)?.href || (code === 'en' ? '/' : `/${code}`);
     if (locale === 'ar' && code !== 'ar') {
       document.cookie = `kikpin_locale_switch=1; Path=/; Max-Age=10; SameSite=Lax${window.location.protocol === 'https:' ? '; Secure' : ''}`;
     }
@@ -48,7 +48,7 @@ export const Header = memo(function Header({ onPasteAction, actionLabel = 'Paste
   const labels = navLabels[locale] || navLabels.en;
   const languageLabels = {
     en: 'Choose language', es: 'Elegir idioma', pt: 'Escolher idioma',
-    fr: 'Choisir la langue', de: 'Sprache wählen', ru: 'Выбрать язык', hi: 'भाषा चुनें', ar: 'اختيار اللغة',
+    fr: 'Choisir la langue', de: 'Sprache wählen', ru: 'Выбрать язык', hi: 'भाषा चुनें', ar: 'اختيار اللغة', 'hi-Latn': 'Bhasha chunein',
   };
   const languageLabel = languageLabels[locale] || languageLabels.en;
 
@@ -66,8 +66,8 @@ export const Header = memo(function Header({ onPasteAction, actionLabel = 'Paste
           <label className="flex h-10 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 text-xs text-zinc-200 focus-within:ring-2 focus-within:ring-[#E60023]">
             <Globe2 aria-hidden="true" className="size-4 text-[#FF7182]" />
             <span className="sr-only">{languageLabel}</span>
-            <select aria-label={languageLabel} value={locale} onChange={changeLanguage} className={`${locale === 'ar' ? 'max-w-[112px]' : 'max-w-[74px]'} cursor-pointer bg-transparent text-white outline-none`}>
-              {languages.map((language) => <option key={language.code} value={language.code} className="bg-[#141418]">{language.code === 'ar' ? 'العربية' : language.code.toUpperCase()}</option>)}
+            <select aria-label={languageLabel} value={locale} onChange={changeLanguage} className={`${locale === 'ar' ? 'max-w-[112px]' : locale === 'hi-Latn' ? 'max-w-[96px]' : 'max-w-[74px]'} cursor-pointer bg-transparent text-white outline-none`}>
+              {languages.map((language) => <option key={language.code} value={language.code} className="bg-[#141418]">{language.code === 'ar' ? 'العربية' : language.code === 'hi-Latn' ? 'Hinglish' : language.code.toUpperCase()}</option>)}
             </select>
             <ChevronDown aria-hidden="true" className="size-3 text-zinc-500" />
           </label>

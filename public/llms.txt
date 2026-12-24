@@ -49,3 +49,4 @@
 - [French](https://kikpin.me/fr): KikPin in French.
 - [German](https://kikpin.me/de): KikPin in German.
 - [Arabic](https://kikpin.me/ar): KikPin in Arabic.
+- [KikPin Hinglish](https://kikpin.me/hinglish): Free Hinglish (Roman Hindi) Pinterest video, Idea Pin, image, GIF downloader aur 8 browser-based creator tools.
