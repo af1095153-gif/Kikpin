@@ -144,6 +144,12 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
       <FAQStructuredData faqs={copy.faqs} />
       <Header locale={locale} actionLabel={copy.paste} />
 
+      {locale === 'hi' && (
+        <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+          <p className="text-xs text-zinc-400">Hinglish (Roman Hindi) में पढ़ना चाहते हैं? <a href="/hinglish" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">→ /hinglish</a></p>
+        </div>
+      )}
+
       <main className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
         <DownloaderPanel copy={copy} locale={locale} />
 

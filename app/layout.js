@@ -82,7 +82,16 @@ export default async function RootLayout({ children }) {
             ? { ...entry, description: 'أداة مجانية لتنزيل فيديوهات Pinterest وشرائح Idea Pin وملفات GIF والصور بالجودة التي يتيحها المصدر، من دون علامة مائية مضافة.', browserRequirements: 'يتطلب JavaScript ويعمل في المتصفحات الحديثة.' }
             : entry),
       }
-    : structuredData;
+    : locale === 'hi-Latn'
+      ? {
+          ...structuredData,
+          '@graph': structuredData['@graph'].map((entry) => entry['@type'] === 'WebApplication'
+            ? { ...entry, '@id': 'https://kikpin.me/hinglish#webapp', name: 'KikPin Hinglish', url: 'https://kikpin.me/hinglish', inLanguage: 'hi-Latn', isAccessibleForFree: true, applicationCategory: 'MultimediaApplication', description: 'Pinterest se video, Idea Pin (audio ke sath), HD photo, GIF aur carousel free me download karein, bina login aur bina watermark ke.' }
+            : entry['@type'] === 'WebSite'
+              ? { ...entry, inLanguage: 'hi-Latn' }
+              : entry),
+        }
+      : structuredData;
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="dark scroll-smooth">
       <head>
