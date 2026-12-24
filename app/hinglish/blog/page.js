@@ -12,6 +12,7 @@ export const metadata = {
     canonical: `${site}/hinglish/blog`,
     languages: {
       en: `${site}/blog`,
+      ar: `${site}/ar/blog`,
       'hi-Latn': `${site}/hinglish/blog`,
       'x-default': `${site}/blog`,
     },

@@ -3,6 +3,13 @@ import { hinglishPosts } from '../../../../src/hinglishBlogPosts';
 import { HinglishBlogArticle } from '../../../../src/components/HinglishBlogArticle';
 
 const site = 'https://kikpin.me';
+const arabicSlugs = {
+  'kya-pinterest-video-download-karna-safe-legal-hai': 'is-it-legal-safe-to-download-pinterest-videos',
+  'iphone-camera-roll-android-gallery-pinterest-video-save': 'save-pinterest-videos-to-iphone-camera-roll-android-gallery',
+  'pinterest-video-idea-pins-audio-ke-sath-download': 'how-to-download-pinterest-videos-idea-pins-with-audio',
+  'pinterest-video-download-nahi-ho-raha-fix-guide': 'troubleshooting-pinterest-downloads',
+  'pinterest-video-quality-720p-1080p-4k-formats': 'pinterest-video-quality-720p-1080p-4k',
+};
 
 export function generateStaticParams() {
   return hinglishPosts.map((post) => ({ slug: post.slug }));
@@ -23,6 +30,7 @@ export async function generateMetadata({ params }) {
       canonical,
       languages: {
         en: englishCanonical,
+        ...(arabicSlugs[post.slug] ? { ar: `${site}/ar/blog/${arabicSlugs[post.slug]}` } : {}),
         'hi-Latn': canonical,
         'x-default': englishCanonical,
       },

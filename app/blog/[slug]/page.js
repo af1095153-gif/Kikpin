@@ -5,6 +5,13 @@ import { CmsBlogArticle } from '../../../src/components/CmsBlogArticle';
 import { InfoPageShell } from '../../../src/components/InfoPageShell';
 
 const site = 'https://kikpin.me';
+const arabicBlogSlugs = {
+  'is-it-legal-safe-to-download-pinterest-videos': 'is-it-legal-safe-to-download-pinterest-videos',
+  'save-pinterest-videos-to-iphone-camera-roll-android-gallery': 'save-pinterest-videos-to-iphone-camera-roll-android-gallery',
+  'how-to-download-pinterest-videos-idea-pins-with-audio': 'how-to-download-pinterest-videos-idea-pins-with-audio',
+  'troubleshooting-pinterest-downloads': 'troubleshooting-pinterest-downloads',
+  'pinterest-video-quality-720p-1080p-4k': 'pinterest-video-quality-720p-1080p-4k',
+};
 const hinglishBlogSlugs = {
   'is-it-legal-safe-to-download-pinterest-videos': 'kya-pinterest-video-download-karna-safe-legal-hai',
   'save-pinterest-videos-to-iphone-camera-roll-android-gallery': 'iphone-camera-roll-android-gallery-pinterest-video-save',
@@ -34,6 +41,7 @@ export async function generateMetadata({ params }) {
   const translations = (await cms.getEntries('blog')).filter(({ data }) => data.status === 'published' && data.translationOf === slug && data.routePath);
   const languages = Object.fromEntries([
     ...(hinglishBlogSlugs[slug] ? [['hi-Latn', `${site}/hinglish/blog/${hinglishBlogSlugs[slug]}`]] : []),
+    ...(arabicBlogSlugs[slug] ? [['ar', `${site}/ar/blog/${arabicBlogSlugs[slug]}`]] : []),
     ...translations.map(({ data }) => [data.locale, `${site}${data.routePath}`]),
   ]);
   const canonical = `${site}/blog/${slug}`;
