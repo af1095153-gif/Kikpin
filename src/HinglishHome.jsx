@@ -3,6 +3,7 @@ import { DownloaderPanel } from './components/DownloaderPanel';
 import FAQStructuredData from './components/FAQStructuredData';
 import { Header } from './components/Header';
 import { SiteFooter } from './components/ToolLinks';
+import { hinglishLatestCards } from './hinglishBlogPosts';
 
 const edgeUrl = 'https://microsoftedge.microsoft.com/addons/detail/kikpin-pinterest-video-/kpgnbgodaeeapgnahngpaoijkonoboae';
 const firefoxUrl = 'https://addons.mozilla.org/addon/kikpin-pinterest-downloader/';
@@ -172,6 +173,29 @@ export default function HinglishHome() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section aria-labelledby="hinglish-blog-heading" className="mt-14">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300">KikPin Hinglish</p>
+              <h2 id="hinglish-blog-heading" className="mt-2 text-2xl font-bold text-white">Latest from the Blog</h2>
+            </div>
+            <div className="flex flex-wrap gap-4 text-sm font-semibold text-zinc-300">
+              <a href="/hinglish/blog" className="hover:text-white">Sabhi articles <ArrowRight aria-hidden="true" className="ml-1 inline size-4" /></a>
+              <a href="/hinglish/guides" className="hover:text-white">Guides hub <ArrowRight aria-hidden="true" className="ml-1 inline size-4" /></a>
+            </div>
+          </div>
+          <div className="mt-5 grid gap-3 md:grid-cols-3">
+            {hinglishLatestCards.map((card) => (
+              <a key={card.id} href={card.href} className="flex flex-col rounded-xl border border-white/10 bg-[#141418] p-5 transition-colors hover:border-[#E60023]/40">
+                <p className="text-xs font-semibold text-zinc-400">{card.category} · {card.readTime}</p>
+                <h3 className="mt-3 text-base font-bold leading-snug text-white">{card.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{card.excerpt}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-zinc-300">Guide padhein <ArrowRight aria-hidden="true" className="size-3.5" /></span>
+              </a>
+            ))}
+          </div>
         </section>
 
         <section id="faq" aria-labelledby="hinglish-faq-heading" className="mt-14">

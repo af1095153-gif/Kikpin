@@ -27,6 +27,15 @@
 ## Guides & Documentation
 
 - [KikPin Blog](https://kikpin.me/blog): Guides and tips for downloading Pinterest media safely.
+- [KikPin Hinglish Blog](https://kikpin.me/hinglish/blog): Pinterest video download guides Hinglish me — tips, fixes aur mobile saving answers.
+- [KikPin Hinglish Guides](https://kikpin.me/hinglish/guides): Pinterest se video kaise download kare — step-by-step Hinglish guides for Android, iPhone aur PC.
+- [Kya Pinterest Video Download Karna Safe aur Legal Hai?](https://kikpin.me/hinglish/blog/kya-pinterest-video-download-karna-safe-legal-hai): Creator notification, copyright aur safe downloader APK risks.
+- [iPhone Camera Roll aur Android Gallery Me Pinterest Video Kaise Save Kare](https://kikpin.me/hinglish/blog/iphone-camera-roll-android-gallery-pinterest-video-save): Android Chrome aur iPhone Safari ke exact saving steps.
+- [Pinterest Video aur Idea Pins Audio Ke Sath Kaise Download Kare](https://kikpin.me/hinglish/blog/pinterest-video-idea-pins-audio-ke-sath-download): Multi-slide Idea Pins aur source audio ka honest guide.
+- [Pinterest Video Download Nahi Ho Raha? Fix Guide](https://kikpin.me/hinglish/blog/pinterest-video-download-nahi-ho-raha-fix-guide): Broken pin.it links, private Pins aur Safari download fixes.
+- [Pinterest Video Quality aur Formats Samjhein](https://kikpin.me/hinglish/blog/pinterest-video-quality-720p-1080p-4k-formats): 720p, 1080p, 4K, MP4, GIF aur WebP formats ka practical guide.
+- [Bina Account aur Bina Login Pinterest Content Offline Kaise Save Kare](https://kikpin.me/hinglish/blog/bina-account-bina-login-pinterest-content-offline-save): Privacy benefits, local browser history aur no-login offline saving.
+- [Safe Pinterest Downloader Extension Kaise Chune](https://kikpin.me/hinglish/blog/safe-pinterest-downloader-extension-kaise-chune): Firefox aur Edge Manifest V3, activeTab-only permission aur zero remote code checklist.
 - [Compare KikPin](https://kikpin.me/compare): Compare KikPin with other Pinterest downloaders.
 - [Browser Extension](https://kikpin.me/extension): Firefox and Edge add-ons with activeTab-only access.
 - [Glossary](https://kikpin.me/glossary): Pinterest media terms explained.
