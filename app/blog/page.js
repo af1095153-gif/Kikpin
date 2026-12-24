@@ -6,7 +6,14 @@ import { getReadingTime } from '../../lib/blog-reading-time.js';
 export const metadata = {
   title: 'Pinterest download guides, copyright & troubleshooting | KikPin',
   description: 'Straight answers on saving Pinterest videos, audio, phone downloads, copyright, creator notifications, and common download problems.',
-  alternates: { canonical: 'https://kikpin.me/blog' },
+  alternates: {
+    canonical: 'https://kikpin.me/blog',
+    languages: {
+      en: 'https://kikpin.me/blog',
+      'hi-Latn': 'https://kikpin.me/hinglish/blog',
+      'x-default': 'https://kikpin.me/blog',
+    },
+  },
 };
 
 export default async function BlogPage() {

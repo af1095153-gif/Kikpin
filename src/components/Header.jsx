@@ -39,11 +39,12 @@ export const Header = memo(function Header({ onPasteAction, actionLabel = 'Paste
     ru: ['Видео', 'Изображения', 'GIF', 'Пины-идеи', 'Инструменты', 'Расширение', 'Блог', 'Сравнение'],
     hi: ['वीडियो', 'इमेज', 'GIF', 'Idea Pins', 'टूल', 'एक्सटेंशन', 'ब्लॉग', 'तुलना'],
     ar: ['فيديو', 'صور', 'GIF', 'شرائح Idea Pin', 'الأدوات', 'الإضافة', 'المدونة', 'مقارنة'],
+    'hi-Latn': ['Video', 'Images', 'GIFs', 'Idea Pins', 'Tools', 'Extension', 'Blog', 'Compare'],
   };
   const navItems = [
     ['/pinterest-video-downloader', 'Video'], ['/pinterest-image-downloader', 'Images'],
     ['/pinterest-gif-downloader', 'GIFs'], ['/pinterest-idea-pin-downloader', 'Idea Pins'],
-    ['/tools', 'Tools'], ['/extension', 'Extension'], ['/blog', 'Blog'], ['/compare', 'Compare'],
+    ['/tools', 'Tools'], ['/extension', 'Extension'], [locale === 'hi-Latn' ? '/hinglish/blog' : '/blog', 'Blog'], ['/compare', 'Compare'],
   ];
   const labels = navLabels[locale] || navLabels.en;
   const languageLabels = {

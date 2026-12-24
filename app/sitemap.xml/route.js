@@ -23,6 +23,15 @@ const paths = [
   ['/de', 'weekly', 0.9, '2026-12-22'],
   ['/ar', 'weekly', 0.9, '2026-12-22'],
   ['/hinglish', 'weekly', 0.9, '2026-12-24'],
+  ['/hinglish/blog', 'weekly', 0.8, '2026-12-24'],
+  ['/hinglish/guides', 'weekly', 0.8, '2026-12-24'],
+  ['/hinglish/blog/kya-pinterest-video-download-karna-safe-legal-hai', 'monthly', 0.7, '2026-12-24'],
+  ['/hinglish/blog/iphone-camera-roll-android-gallery-pinterest-video-save', 'monthly', 0.7, '2026-12-24'],
+  ['/hinglish/blog/pinterest-video-idea-pins-audio-ke-sath-download', 'monthly', 0.7, '2026-12-24'],
+  ['/hinglish/blog/pinterest-video-download-nahi-ho-raha-fix-guide', 'monthly', 0.7, '2026-12-24'],
+  ['/hinglish/blog/pinterest-video-quality-720p-1080p-4k-formats', 'monthly', 0.7, '2026-12-24'],
+  ['/hinglish/blog/bina-account-bina-login-pinterest-content-offline-save', 'monthly', 0.7, '2026-12-24'],
+  ['/hinglish/blog/safe-pinterest-downloader-extension-kaise-chune', 'monthly', 0.7, '2026-12-24'],
   ['/pinterest-video-downloader', 'weekly', 0.9],
   ['/pinterest-image-downloader', 'weekly', 0.8, '2026-12-22'],
   ['/ar/pinterest-video-downloader', 'weekly', 0.9, '2026-12-22'],
@@ -106,6 +115,22 @@ export async function GET() {
   ];
   for (const [englishPath, arabicPath] of corePairs) {
     const group = { en: `${site}${englishPath}`, ar: `${site}${arabicPath}`, 'x-default': `${site}${englishPath}` };
+    const links = Object.entries(group).map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`).join('\n');
+    for (const href of Object.values(group)) alternatesByUrl.set(href, links);
+  }
+  const hinglishHubPairs = [
+    ['/blog', '/hinglish/blog'],
+    ['/how-to-download-pinterest-videos', '/hinglish/guides'],
+    ['/blog/is-it-legal-safe-to-download-pinterest-videos', '/hinglish/blog/kya-pinterest-video-download-karna-safe-legal-hai'],
+    ['/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery', '/hinglish/blog/iphone-camera-roll-android-gallery-pinterest-video-save'],
+    ['/blog/how-to-download-pinterest-videos-idea-pins-with-audio', '/hinglish/blog/pinterest-video-idea-pins-audio-ke-sath-download'],
+    ['/blog/troubleshooting-pinterest-downloads', '/hinglish/blog/pinterest-video-download-nahi-ho-raha-fix-guide'],
+    ['/blog/pinterest-video-quality-720p-1080p-4k', '/hinglish/blog/pinterest-video-quality-720p-1080p-4k-formats'],
+    ['/blog/save-pinterest-content-offline-without-account', '/hinglish/blog/bina-account-bina-login-pinterest-content-offline-save'],
+    ['/blog/privacy-first-pinterest-downloader-extension', '/hinglish/blog/safe-pinterest-downloader-extension-kaise-chune'],
+  ];
+  for (const [englishPath, hinglishPath] of hinglishHubPairs) {
+    const group = { en: `${site}${englishPath}`, 'hi-Latn': `${site}${hinglishPath}`, 'x-default': `${site}${englishPath}` };
     const links = Object.entries(group).map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`).join('\n');
     for (const href of Object.values(group)) alternatesByUrl.set(href, links);
   }
