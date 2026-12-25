@@ -64,6 +64,7 @@ const paths = [
   ['/blog', 'weekly', 0.8],
   ['/compare', 'monthly', 0.7],
   ['/why-kikpin', 'monthly', 0.6],
+  ['/changelog', 'monthly', 0.5, '2026-12-25'],
   ['/glossary', 'monthly', 0.6],
   ['/contact', 'monthly', 0.4],
   ['/how-to-download-pinterest-videos', 'monthly', 0.6],

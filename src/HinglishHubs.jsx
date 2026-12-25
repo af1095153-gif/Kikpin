@@ -1,5 +1,7 @@
 import { ArrowRight, Clock3 } from 'lucide-react';
 import { InfoPageShell } from './components/InfoPageShell';
+import { FreshnessBadge } from './components/FreshnessBadge';
+import { GoogleFavoritesLink } from './components/GoogleFavoritesLink';
 import { hinglishPosts } from './hinglishBlogPosts';
 
 export function HinglishBlogHub() {
@@ -25,6 +27,7 @@ export function HinglishBlogHub() {
         <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-zinc-400">{featured.category} · {featured.readTime}</p>
         <h2 className="mt-3 max-w-3xl text-2xl font-bold leading-tight text-white sm:text-3xl">{featured.title}</h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{featured.excerpt}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500"><time dateTime={featured.datePublished}>{featured.date}</time><FreshnessBadge datePublished={featured.datePublished} dateModified={featured.dateModified} /></div>
         <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">Full guide padhein <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" /></span>
       </a>
 
@@ -37,6 +40,7 @@ export function HinglishBlogHub() {
             </div>
             <h2 className="mt-4 text-lg font-bold leading-snug text-white">{post.title}</h2>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{post.excerpt}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500"><time dateTime={post.datePublished}>{post.date}</time><FreshnessBadge datePublished={post.datePublished} dateModified={post.dateModified} /></div>
             <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-zinc-300">Guide padhein <ArrowRight aria-hidden="true" className="size-3.5" /></span>
           </a>
         ))}
@@ -87,6 +91,7 @@ export function HinglishGuidesHub() {
             </div>
             <h2 className="mt-4 text-lg font-bold leading-snug text-white">{post.title}</h2>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{post.excerpt}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500"><time dateTime={post.datePublished}>{post.date}</time><FreshnessBadge datePublished={post.datePublished} dateModified={post.dateModified} /></div>
             <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-zinc-300">Step-by-step guide padhein <ArrowRight aria-hidden="true" className="size-3.5" /></span>
           </a>
         ))}
@@ -95,6 +100,7 @@ export function HinglishGuidesHub() {
       <p className="text-xs leading-relaxed text-zinc-500">
         Sirf public Pins download karein aur sirf wahi content save karein jiska aapko adhikar hai. Private, secret ya deleted Pins available nahi hote. Sawal ho to support@kikpin.me par likhein.
       </p>
+      <GoogleFavoritesLink className="mt-8" />
     </InfoPageShell>
   );
 }

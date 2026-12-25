@@ -21,6 +21,6 @@ export default async function BlogPage() {
   const entries = await cms.getEntries('blog');
   const cmsGuides = entries
     .filter(({ data }) => data.status === 'published' && data.locale === 'en')
-    .map(({ slug, title, body, data }) => ({ slug, title, category: data.category, readTime: getReadingTime(body, data.locale), excerpt: data.excerpt, date: data.date, coverAlt: data.coverAlt, image: data.image }));
+    .map(({ slug, title, body, data }) => ({ slug, title, category: data.category, readTime: getReadingTime(body, data.locale), excerpt: data.excerpt, date: data.date, datePublished: data.date, dateModified: data.modifiedDate, coverAlt: data.coverAlt, image: data.image }));
   return <InfoPageShell eyebrow="KikPin blog · Guides and answers" title="Pinterest download guides" description="Clear, practical answers for saving public Pinterest media, understanding formats, and troubleshooting downloads."><BlogIndex cmsGuides={cmsGuides} /></InfoPageShell>;
 }

@@ -1,5 +1,7 @@
 import { ArrowRight, Check, Clock3 } from 'lucide-react';
 import { InfoPageShell } from './InfoPageShell';
+import { FreshnessBadge } from './FreshnessBadge';
+import { GoogleFavoritesLink } from './GoogleFavoritesLink';
 
 function renderInline(text) {
   const parts = [];
@@ -86,7 +88,7 @@ export function HinglishBlogArticle({ post }) {
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <span className="rounded-full border border-[#E60023]/30 bg-[#E60023]/10 px-3 py-1 font-semibold text-zinc-300">{post.category}</span>
               <span className="flex items-center gap-1.5 text-zinc-500"><Clock3 aria-hidden="true" className="size-3.5" />{post.readTime}</span>
-              <time dateTime={post.datePublished} className="text-zinc-500">{post.date}</time>
+              <time dateTime={post.datePublished} className="text-zinc-500">{post.date}</time><FreshnessBadge datePublished={post.datePublished} dateModified={post.dateModified} />
             </div>
             <h1 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">{post.title}</h1>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-400">{post.intro}</p>
@@ -185,6 +187,7 @@ export function HinglishBlogArticle({ post }) {
               Aur Hinglish guides padhein <ArrowRight aria-hidden="true" className="size-4" />
             </a>
           </section>
+          <GoogleFavoritesLink className="mt-8" />
         </article>
       </InfoPageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />

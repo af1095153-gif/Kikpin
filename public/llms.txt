@@ -49,6 +49,7 @@
 - [Glossary](https://kikpin.me/glossary): Pinterest media terms explained.
 - [Pricing](https://kikpin.me/pricing): KikPin is free to use.
 - [Why KikPin](https://kikpin.me/why-kikpin): How KikPin works and why it is privacy-first.
+- [KikPin Changelog](https://kikpin.me/changelog): Real KikPin product updates and release dates.
 - [Privacy Policy](https://kikpin.me/privacy): How KikPin handles data.
 - [Terms of Service](https://kikpin.me/terms): Rules for using KikPin.
 - [Supported URLs](https://kikpin.me/supported-urls): Pinterest link types and formats KikPin accepts.

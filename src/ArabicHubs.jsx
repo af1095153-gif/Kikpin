@@ -1,6 +1,8 @@
 import { ArrowRight, Check, Clock3 } from 'lucide-react';
 import { InfoPageShell } from './components/InfoPageShell';
 import { renderArabicInline } from './components/ArabicText';
+import { FreshnessBadge } from './components/FreshnessBadge';
+import { GoogleFavoritesLink } from './components/GoogleFavoritesLink';
 import { arabicPosts } from './arabicBlogPosts';
 
 export function ArabicBlogHub() {
@@ -27,6 +29,7 @@ export function ArabicBlogHub() {
           <p className="text-xs font-semibold text-zinc-400">{featured.category} · {featured.readTime}</p>
           <h2 className="mt-3 max-w-3xl text-2xl font-bold leading-tight text-white sm:text-3xl">{featured.title}</h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-300">{renderArabicInline(featured.excerpt, 'ar-blog-featured')}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500"><time dateTime={featured.datePublished}>{featured.date}</time><FreshnessBadge datePublished={featured.datePublished} dateModified={featured.dateModified} /></div>
           <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">
             اقرأ الدليل الكامل <ArrowRight aria-hidden="true" className="size-4 rotate-180 transition-transform group-hover:-translate-x-1" />
           </span>
@@ -42,6 +45,7 @@ export function ArabicBlogHub() {
             </div>
             <h2 className="mt-4 text-lg font-bold leading-snug text-white">{post.title}</h2>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{renderArabicInline(post.excerpt, `ar-blog-${post.slug}`)}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500"><time dateTime={post.datePublished}>{post.date}</time><FreshnessBadge datePublished={post.datePublished} dateModified={post.dateModified} /></div>
             <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-zinc-300">
               اقرأ الدليل <ArrowRight aria-hidden="true" className="size-3.5 rotate-180" />
             </span>
@@ -94,6 +98,7 @@ export function ArabicGuidesHub() {
             </div>
             <h2 className="mt-4 text-lg font-bold leading-snug text-white">{post.title}</h2>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{renderArabicInline(post.excerpt, `ar-guide-${post.slug}`)}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-500"><time dateTime={post.datePublished}>{post.date}</time><FreshnessBadge datePublished={post.datePublished} dateModified={post.dateModified} /></div>
             <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-zinc-300">
               اقرأ الخطوات <ArrowRight aria-hidden="true" className="size-3.5 rotate-180" />
             </span>
@@ -104,6 +109,7 @@ export function ArabicGuidesHub() {
       <p className="text-xs leading-relaxed text-zinc-500">
         نزّل فقط المحتوى الذي تملكه أو لديك إذن بحفظه، وللمنشورات العامة فقط. للأسئلة راسل support@kikpin.me.
       </p>
+      <GoogleFavoritesLink className="mt-8" />
     </InfoPageShell>
   );
 }
