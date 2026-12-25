@@ -6,7 +6,7 @@ export function ToolPageFrame({ eyebrow, title, description, howTo, faqs, childr
   const isArabic = locale === 'ar';
   return (
     <InfoPageShell eyebrow={eyebrow} title={title} description={description} locale={locale}>
-      {isArabic && <FAQStructuredData faqs={faqs} />}
+      <FAQStructuredData faqs={faqs} />
       <a href={isArabic ? '/ar' : '/tools'} className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
         <ArrowLeft aria-hidden="true" className={`size-4 ${isArabic ? 'rotate-180' : ''}`} /> {isArabic ? 'جميع أدوات المبدعين' : 'All creator tools'}
       </a>

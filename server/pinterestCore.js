@@ -31,21 +31,26 @@ export function extractPinId(input) {
   return match ? match[1] : null;
 }
 
+function extractCandidateUrl(rawInput) {
+  const trimmed = rawInput.trim();
+  const schemed = trimmed.match(/https?:\/\/[^\s"'<>]+/i);
+  if (schemed) return schemed[0].replace(/[\)\]}>.,;!?]+$/g, '');
+  const bare = trimmed.match(/(?:^|[\s(])((?:[a-z0-9-]+\.)*(?:pin\.it|pinterest\.[a-z]{2,}(?:\.[a-z]{2,})?)\/[^\s"'<>]+)/i);
+  if (bare) return bare[1].replace(/[\)\]}>.,;!?]+$/g, '');
+  return trimmed.replace(/[\)\]}>.,;!?]+$/g, '');
+}
+
 /**
- * Extracts and validates a Pinterest or pin.it URL from user input.
+ * Extracts and validates a Pinterest or pin.it URL from user input,
+ * including full mobile share messages containing a link.
  */
 export function normalizeInputPinUrl(rawInput) {
   if (!rawInput || typeof rawInput !== 'string') {
     throw new PinExtractionError('Please enter a Pinterest URL.', 400, 'EMPTY_URL');
   }
 
-  let trimmed = rawInput.trim();
-  const embeddedUrlMatch = trimmed.match(/https?:\/\/[^\s"'<>]+/i);
-  if (embeddedUrlMatch) {
-    trimmed = embeddedUrlMatch[0];
-  } else if (!/^https?:\/\//i.test(trimmed)) {
-    trimmed = `https://${trimmed}`;
-  }
+  const extracted = extractCandidateUrl(rawInput);
+  const trimmed = /^https?:\/\//i.test(extracted) ? extracted : `https://${extracted}`;
 
   let parsed;
   try {
@@ -100,6 +105,63 @@ export function cleanPinterestUrl(rawUrl) {
   parsed.search = '';
   parsed.hash = '';
   return parsed.toString();
+}
+
+/**
+ * Resolves a public Pinterest or pin.it link to a clean canonical Pin URL and numeric ID.
+ * This does not download media, so link expansion still works when media extraction is blocked.
+ */
+export async function resolvePinterestLink(pinUrl, fetchImpl = fetch) {
+  const normalizedUrl = normalizeInputPinUrl(pinUrl);
+  let response;
+  try {
+    response = await fetchImpl(normalizedUrl, {
+      method: 'GET',
+      redirect: 'follow',
+      headers: DESKTOP_HEADERS,
+      signal: AbortSignal.timeout(12000),
+    });
+  } catch (error) {
+    if (error?.name === 'TimeoutError' || error?.name === 'AbortError') {
+      throw new PinExtractionError('Pinterest took too long to respond. Check the link and try again.', 504, 'UPSTREAM_TIMEOUT');
+    }
+    throw new PinExtractionError('Could not connect to Pinterest. Check your connection and try again.', 502, 'UPSTREAM_FETCH_ERROR');
+  }
+
+  const finalUrl = cleanPinterestUrl(response.url || normalizedUrl);
+  const pinId = extractPinId(finalUrl);
+  const responseStatus = Number(response.status) || 0;
+  try { await response.body?.cancel?.(); } catch { /* body already consumed or unavailable */ }
+
+  if (responseStatus === 404 || responseStatus === 410) {
+    throw new PinExtractionError('This Pin could not be found. It may be deleted, private, or the pin.it link may be expired.', 404, 'PIN_NOT_FOUND');
+  }
+  if (responseStatus === 403) {
+    throw new PinExtractionError('Pinterest did not make this Pin publicly available. Check that it is public and still accessible.', 403, 'PRIVATE_OR_RESTRICTED_PIN');
+  }
+  if (responseStatus === 429) {
+    throw new PinExtractionError('Pinterest temporarily limited requests. Wait a moment, then try again.', 429, 'UPSTREAM_RATE_LIMIT');
+  }
+  if (responseStatus && (responseStatus < 200 || responseStatus >= 400)) {
+    throw new PinExtractionError(`Pinterest returned HTTP ${responseStatus}. The Pin may be private, deleted, or rate-limited.`, 502, 'UPSTREAM_HTTP_ERROR');
+  }
+
+  if (pinId) {
+    return {
+      sourceUrl: finalUrl,
+      pinId,
+      canonicalUrl: `https://www.pinterest.com/pin/${pinId}/`,
+    };
+  }
+
+  if (/\/pin\//i.test(finalUrl)) {
+    throw new PinExtractionError('The resolved Pinterest page did not contain a valid numeric Pin ID.', 422, 'MISSING_PIN_ID');
+  }
+  throw new PinExtractionError(
+    'This link points to a Pinterest profile, board, or home page, not a single Pin. Paste a link to one public Pin.',
+    400,
+    'NOT_A_PIN',
+  );
 }
 
 /**

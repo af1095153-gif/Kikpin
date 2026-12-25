@@ -3,16 +3,25 @@ import { ToolPageFrame } from '../../../src/components/creator-tools/ToolPageFra
 
 export const metadata = {
   title: 'Pinterest Font Generator — Free Unicode Text Styles | KikPin',
-  description: 'Create 18 copy-ready Unicode font styles for your Pinterest bio, username, or board name. Free, instant, and processed in your browser.',
+  description: 'Create 18 copy-ready Unicode font styles for your Pinterest display name, bio, or board title. Free, instant, and processed in your browser.',
   alternates: { canonical: 'https://kikpin.me/tools/pinterest-font-generator' },
 };
 
 const faqs = [
-  ['How many styles can I generate?', 'The generator offers 18 Unicode text transformations, including bold, italic, cursive, Fraktur, double-struck, sans serif, monospace, small caps, circled, fullwidth, underlined, and struck-through styles.'],
-  ['Will these fonts work everywhere on Pinterest?', 'These are Unicode characters rather than installed fonts. Most modern apps display them, but a device or font may render some characters differently.'],
-  ['Is my text sent to a server?', 'No. Styling happens in your browser, and text is only copied when you choose a Copy button.'],
+  [
+    'Can I use fancy generated fonts in my Pinterest username, display name, bio, and board titles?',
+    'You can paste generated Unicode styles into your Pinterest Display Name (up to 65 characters), About bio, Board names, Pin titles, descriptions, and comments. Your @username handle only accepts standard letters and numbers.',
+  ],
+  [
+    'Do fancy Unicode fonts hurt Pinterest SEO or screen-reader accessibility?',
+    'Styled Unicode letters are treated differently by search algorithms and screen readers than plain text. For best reach and accessibility, style only a few accent words or decorative headings and keep your core searchable keywords in normal plain text.',
+  ],
+  [
+    'Why do some fancy Pinterest fonts show up as empty boxes on older phones?',
+    "Unicode styles rely on the device's built-in font glyphs, so rare decorative styles like Fraktur or Squared letters can appear as blank boxes on older operating systems. Bold, Italic, Sans Bold, and Monospace display reliably across almost all iOS, Android, and desktop devices.",
+  ],
 ];
 
 export default function PinterestFontGeneratorPage() {
-  return <ToolPageFrame eyebrow="Free Pinterest creator tool" title="Pinterest Font Generator" description="Give a Pinterest bio, username, or board name a different look. Type once to preview 18 copy-and-paste Unicode styles." howTo="Type or paste your text into the box. Browse the live styles, then select Copy beside the version you want to paste into Pinterest." faqs={faqs}><FontGenerator /></ToolPageFrame>;
+  return <ToolPageFrame eyebrow="Free Pinterest creator tool" title="Pinterest Font Generator" description="Give a Pinterest display name, bio, or board title a different look. Type once to preview 18 copy-and-paste Unicode styles." howTo="Type or paste your text into the box. Check the live Pinterest profile preview, browse the styles, then select Copy beside the version you want to paste into Pinterest." faqs={faqs}><FontGenerator /></ToolPageFrame>;
 }

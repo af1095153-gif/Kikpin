@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-import { Copy, Type } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Check, Copy, Type } from 'lucide-react';
 import { copyToClipboard } from './clipboard';
 
 const specialCharacters = {
+  italic: { h: 'ℎ' },
   script: { B: 'ℬ', E: 'ℰ', F: 'ℱ', H: 'ℋ', I: 'ℐ', L: 'ℒ', M: 'ℳ', R: 'ℛ', e: 'ℯ', g: 'ℊ', o: 'ℴ' },
   fraktur: { C: 'ℭ', H: 'ℌ', I: 'ℑ', R: 'ℜ', Z: 'ℨ' },
   double: { C: 'ℂ', H: 'ℍ', N: 'ℕ', P: 'ℙ', Q: 'ℚ', R: 'ℝ', Z: 'ℤ' },
@@ -41,7 +42,7 @@ const circled = (value) => Array.from(value, (character) => {
 
 const styles = [
   ['Bold', alphabet(0x1D400, 0x1D41A, 0x1D7CE)],
-  ['Italic', alphabet(0x1D434, 0x1D44E)],
+  ['Italic', alphabet(0x1D434, 0x1D44E, null, specialCharacters.italic)],
   ['Bold italic', alphabet(0x1D468, 0x1D482)],
   ['Cursive script', alphabet(0x1D49C, 0x1D4B6, null, specialCharacters.script)],
   ['Bold script', alphabet(0x1D4D0, 0x1D4EA)],
@@ -62,16 +63,28 @@ const styles = [
 
 export function FontGenerator() {
   const [text, setText] = useState('');
+  const [showProfilePreview, setShowProfilePreview] = useState(true);
   const [copied, setCopied] = useState('');
   const [error, setError] = useState('');
-  const styledPreview = styles[0][1](text);
+
+  const transformedStyles = useMemo(
+    () => styles.map(([label, transform]) => {
+      try {
+        return { label, result: transform(text) };
+      } catch {
+        return { label, result: text };
+      }
+    }),
+    [text],
+  );
+  const styledPreview = transformedStyles[0]?.result || text;
 
   async function copyStyle(label, value) {
     try {
       await copyToClipboard(value);
       setCopied(label);
       setError('');
-      window.setTimeout(() => setCopied(''), 1800);
+      window.setTimeout(() => setCopied((current) => (current === label ? '' : current)), 1800);
     } catch {
       setError('Clipboard access is unavailable. Select and copy the style manually.');
     }
@@ -82,25 +95,47 @@ export function FontGenerator() {
       <label htmlFor="font-input" className="flex items-center gap-2 text-sm font-semibold text-white"><Type aria-hidden="true" className="size-4 text-[#FF7182]" />Your text</label>
       <textarea id="font-input" value={text} onChange={(event) => setText(event.target.value)} placeholder="Try a name, bio, or board title" rows={3} className="mt-3 w-full resize-y rounded-xl border border-white/10 bg-[#0B0B0E] px-4 py-3 text-base text-white placeholder:text-zinc-600 focus:border-[#E60023] focus:outline-none focus:ring-2 focus:ring-[#E60023]/30" />
       <p className="mt-2 text-xs text-zinc-500">Unicode text styles. Appearance may vary by device and app.</p>
-      <section aria-labelledby="font-profile-mockup" className="mt-5 rounded-xl border border-white/10 bg-[#0B0B0E] p-4">
-        <h2 id="font-profile-mockup" className="text-sm font-semibold text-white">Live Pinterest profile mockup</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <article className="rounded-lg border border-white/10 bg-[#141418] p-3"><p className="text-xs text-zinc-500">Profile Name · {Math.min(Array.from(text).length, 65)}/65</p><p className="mt-2 break-words text-sm font-semibold text-white">{Array.from(styledPreview).slice(0, 65).join('') || 'Your profile name'}</p></article>
-          <article className="rounded-lg border border-white/10 bg-[#141418] p-3"><p className="text-xs text-zinc-500">About Bio · {Math.min(Array.from(text).length, 500)}/500</p><p className="mt-2 break-words text-sm leading-relaxed text-zinc-300">{Array.from(styledPreview).slice(0, 500).join('') || 'A short description of your profile'}</p></article>
-          <article className="rounded-lg border border-white/10 bg-[#141418] p-3"><p className="text-xs text-zinc-500">Board Title</p><p className="mt-2 break-words text-sm font-semibold text-white">{styledPreview || 'Your board title'}</p></article>
-        </div>
-      </section>
+      <p className="mt-2 text-xs leading-relaxed text-zinc-400">Unicode fonts work in Display Name, Bio, and Board Titles — not in @username.</p>
+
+      <label className="mt-4 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-[#141418] px-3 text-xs font-semibold text-zinc-200">
+        <input type="checkbox" checked={showProfilePreview} onChange={(event) => setShowProfilePreview(event.target.checked)} className="size-4 accent-[#E60023]" />
+        Show Pinterest Profile Name (65 chars) &amp; Bio preview
+      </label>
+
+      {showProfilePreview && (
+        <section aria-labelledby="font-profile-mockup" className="mt-4 rounded-xl border border-white/10 bg-[#0B0B0E] p-4">
+          <h2 id="font-profile-mockup" className="text-sm font-semibold text-white">Live Pinterest profile preview</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <article className="rounded-lg border border-white/10 bg-[#141418] p-3">
+              <p className="text-xs text-zinc-500">Display Name · {Math.min(Array.from(text).length, 65)}/65</p>
+              <p className="mt-2 break-words text-sm font-semibold text-white">{Array.from(styledPreview).slice(0, 65).join('') || 'Your display name'}</p>
+            </article>
+            <article className="rounded-lg border border-white/10 bg-[#141418] p-3">
+              <p className="text-xs text-zinc-500">Bio · {Math.min(Array.from(text).length, 500)}/500</p>
+              <p className="mt-2 break-words text-sm leading-relaxed text-zinc-300">{Array.from(styledPreview).slice(0, 500).join('') || 'A short description of your profile'}</p>
+            </article>
+            <article className="rounded-lg border border-white/10 bg-[#141418] p-3">
+              <p className="text-xs text-zinc-500">Board Title</p>
+              <p className="mt-2 break-words text-sm font-semibold text-white">{Array.from(styledPreview).slice(0, 50).join('') || 'Your board title'}</p>
+            </article>
+          </div>
+        </section>
+      )}
+
       {error && <p role="alert" className="mt-3 text-sm text-rose-300">{error}</p>}
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        {styles.map(([label, transform]) => {
-          const result = transform(text);
-          return (
-            <div key={label} className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#141418] p-3">
-              <div className="min-w-0"><p className="text-[11px] font-medium text-zinc-500">{label}</p><p className="mt-1 break-all text-sm text-white">{result || 'Your styled text appears here'}</p></div>
-              <button type="button" onClick={() => result && copyStyle(label, result)} disabled={!result} aria-label={`Copy ${label} style`} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-white/10 px-3 text-xs font-semibold text-zinc-300 hover:border-white/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]"><Copy aria-hidden="true" className="size-3.5" />{copied === label ? 'Copied' : 'Copy'}</button>
+        {transformedStyles.map(({ label, result }) => (
+          <div key={label} className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#141418] p-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-zinc-500">{label}</p>
+              <p className="mt-1 break-all text-sm text-white">{result || 'Your styled text appears here'}</p>
             </div>
-          );
-        })}
+            <button type="button" onClick={() => result && copyStyle(label, result)} disabled={!result} aria-label={`Copy ${label} style`} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-white/10 px-3 text-xs font-semibold text-zinc-300 hover:border-white/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
+              {copied === label ? <Check aria-hidden="true" className="size-3.5" /> : <Copy aria-hidden="true" className="size-3.5" />}
+              {copied === label ? 'Copied!' : 'Copy'}
+            </button>
+          </div>
+        ))}
       </div>
     </section>
   );

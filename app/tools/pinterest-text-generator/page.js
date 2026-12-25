@@ -1,6 +1,5 @@
 import { PinTextGenerator } from '../../../src/components/creator-tools/PinTextGenerator';
 import { ToolPageFrame } from '../../../src/components/creator-tools/ToolPageFrame';
-import FAQStructuredData from '../../../src/components/FAQStructuredData';
 
 const faqs = [
   [
@@ -54,7 +53,6 @@ export default function PinterestTextGeneratorPage() {
       howTo="Enter a primary topic or keyword, add up to 3 secondary keywords, and choose an audience, tone, and optional image notes. Select Generate Pin Copy, then copy any title, description, or alt-text option with its character count."
       faqs={faqs}
     >
-      <FAQStructuredData faqs={faqs} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplicationLd).replace(/</g, '\\u003c') }} />
       <PinTextGenerator />
       <section aria-labelledby="related-creator-tools" className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7">

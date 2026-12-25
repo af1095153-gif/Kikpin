@@ -28,9 +28,8 @@ export function SiteFooter({ locale = 'en' }) {
   const copy = footerCopy[locale] || footerCopy.en;
   const hinglishHrefs = { '/blog': '/hinglish/blog', '/how-to-download-pinterest-videos': '/hinglish/guides' };
   const arabicHrefs = { '/blog': '/ar/blog', '/how-to-download-pinterest-videos': '/ar/guides' };
-  const useDivWrappers = locale === 'hi-Latn' || locale === 'ar';
-  const FooterGroup = useDivWrappers ? 'div' : 'nav';
-  const FooterLanguageGroup = useDivWrappers ? 'div' : 'nav';
+  const FooterGroup = 'div';
+  const FooterLanguageGroup = 'div';
   const groups = footerGroups.map((group, groupIndex) => ({
     title: copy.headings[groupIndex],
     links: group.links.map(([, href], linkIndex) => [copy.groups[groupIndex][linkIndex], locale === 'hi-Latn' ? hinglishHrefs[href] || href : locale === 'ar' ? arabicHrefs[href] || href : href]),
