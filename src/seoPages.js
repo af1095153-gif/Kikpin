@@ -4,10 +4,10 @@ import { pinDownloadFaqs } from './pinDownloadFaqs.js';
 export const seoPages = {
   '/pinterest-video-downloader': {
     pathname: '/pinterest-video-downloader',
-    title: 'Pinterest Video Downloader — Save Available Source-Quality MP4 | KikPin',
+    title: 'Pinterest Video Downloader – HD MP4, No Watermark | KikPin',
     description:
-      'Download public Pinterest videos as MP4 in the original source quality available from Pinterest. Works with pin.it links on Android, iPhone, and desktop—no app or added watermark.',
-    h1: 'Pinterest Video Downloader (Original Source Quality)',
+      'Download Pinterest videos, Reels, and Idea Pins online from a link in original HD MP4 with no watermark or fake 4K upscaling. Free, fast, no login.',
+    h1: 'Pinterest Video Downloader – HD MP4, No Watermark',
     eyebrow: 'MP4 · HD · Public Reels',
     lead:
       'Download public Pinterest videos and reels as MP4 files in the highest source quality Pinterest provides. Paste a standard Pin URL or pin.it shortcut and save it on Android, iPhone, Windows, or Mac.',
@@ -25,7 +25,7 @@ export const seoPages = {
       { title: 'iPhone', description: 'Copy the Pin link, open KikPin in Safari, paste it, and download. Find the file in Safari Downloads or save it to Photos from Files.' },
       { title: 'PC or Mac', description: 'Copy the Pin URL from your browser, paste it into KikPin, and choose Download HD to save the MP4.' },
     ],
-    faqTitle: 'Pinterest video downloader FAQs',
+    faqTitle: 'Frequently Asked Questions',
     faqs: [
       ...pinDownloadFaqs.map(([question, answer]) => ({ question, answer })),
       { question: 'Does KikPin add a watermark to an HD MP4 download?', answer: 'No. KikPin does not add a watermark. The downloaded MP4 keeps the highest resolution Pinterest provides for that Pin, without artificial upscaling.' },
@@ -33,10 +33,10 @@ export const seoPages = {
   },
   '/pinterest-image-downloader': {
     pathname: '/pinterest-image-downloader',
-    title: 'Pinterest Image Downloader — Save Full-Resolution HD Photos | KikPin',
+    title: 'Pinterest Image Downloader – Original Photo Size | KikPin',
     description:
-      'Download the largest public Pinterest image or carousel source KikPin can resolve in its available JPG, PNG, or WebP format, without additional re-encoding by KikPin.',
-    h1: 'Pinterest Image Downloader',
+      'Free Pinterest photo and image downloader. Save Pinterest pictures and carousels in original full-resolution JPG or PNG online—no login or watermarks.',
+    h1: 'Pinterest Image & Photo Downloader',
     eyebrow: 'Original Resolution · Photos · Carousels',
     lead:
       'Save public Pinterest images and carousel slides in the highest resolution Pinterest provides. Paste a Pin link or pin.it shortcut to preview and download JPG or PNG files.',
@@ -65,7 +65,7 @@ export const seoPages = {
       { title: 'Paste into KikPin', description: 'Paste the Pinterest or pin.it URL into the downloader above and select Extract Media.' },
       { title: 'Choose and save', description: 'Preview the available image, select a carousel slide when shown, and download the original file.' },
     ],
-    faqTitle: 'Pinterest image downloader FAQs',
+    faqTitle: 'Frequently Asked Questions',
     faqs: [
       { question: 'Are images saved in their original resolution?', answer: 'KikPin selects the largest source image it can resolve for that public Pin, preferring an available originals source and then larger image renditions. Pinterest may resize or recompress media before KikPin receives it, so check the downloaded pixel dimensions; KikPin does not re-encode the selected source.' },
       { question: 'Can I download images from a Pinterest carousel?', answer: 'Yes. When Pinterest exposes multiple images, KikPin lists the available slides so you can preview and save each one.' },
@@ -76,9 +76,9 @@ export const seoPages = {
   },
   '/pinterest-gif-downloader': {
     pathname: '/pinterest-gif-downloader',
-    title: 'Pinterest GIF Downloader — Save Animated Pinterest GIFs Free | KikPin',
+    title: 'Pinterest GIF Downloader – Save Original GIF or MP4 | KikPin',
     description:
-      'Save animated GIFs from Pinterest in original quality with KikPin. Free, fast, watermark-free, and works in any browser.',
+      'Download animated GIFs from Pinterest online in original quality as .GIF or MP4. Free, instant, no login, and no watermark—works on phone and PC.',
     h1: 'Pinterest GIF Downloader',
     eyebrow: 'Animated GIFs · Original Quality',
     lead:
@@ -97,7 +97,7 @@ export const seoPages = {
       { title: 'Extract the media', description: 'Paste the Pinterest or pin.it URL into KikPin and select Extract Media to preview the result.' },
       { title: 'Download and play', description: 'Choose Download to save the available GIF or video file, then open it in a compatible player or gallery app.' },
     ],
-    faqTitle: 'Pinterest GIF downloader FAQs',
+    faqTitle: 'Frequently Asked Questions',
     faqs: [
       { question: 'Will an animated Pinterest GIF play on Android and iPhone?', answer: 'KikPin downloads the source format Pinterest provides. Most modern browsers can play GIFs; if the file is a video, open it in Photos, Gallery, or a compatible media player.' },
       { question: 'Do pin.it links work for GIF Pins?', answer: 'Yes. Paste the public pin.it short link into KikPin. The link is resolved to the Pinterest Pin before its available media is extracted.' },
@@ -221,13 +221,13 @@ export const seoPages = {
   },
   '/how-to-download-pinterest-videos': {
     pathname: '/how-to-download-pinterest-videos',
-    title: 'How to Download Pinterest Videos – iPhone, Android & PC',
+    title: 'How to Download Pinterest Videos (Phone, PC & App) | KikPin',
     description:
-      'Step-by-step guide to downloading public Pinterest videos on iPhone, Android, and PC. Includes pin.it troubleshooting and private Pin limitations.',
-    h1: 'How to Download Pinterest Videos',
+      'Learn how to download videos from the Pinterest app on Android, iPhone, and PC in HD MP4 with no watermark. Includes quick steps, tool box, and video.',
+    h1: 'How to Download Pinterest Videos on Any Device',
     eyebrow: 'iPhone · Android · PC/Desktop',
     lead:
-      'Follow this guide to copy a public Pinterest Pin or pin.it link and save its video on iPhone (iOS), Android, or a PC/Desktop browser. Troubleshooting covers private and unavailable Pins too.',
+      'Paste a public Pinterest or pin.it link to download the video in the original source quality Pinterest provides. This guide also shows where the saved file goes on Android, iPhone, and PC.',
     sectionTitle: 'Step-by-step by device',
     sectionIntro:
       'Copy the link first, then paste it into the KikPin box above and select Download.',
@@ -242,11 +242,12 @@ export const seoPages = {
       { title: 'Paste into KikPin', description: 'Open KikPin on your device, paste the link, and select Extract Media.' },
       { title: 'Download the file', description: 'Preview the available video and select Download to save it to your device.' },
     ],
-    faqTitle: 'Pinterest video download guide FAQs',
+    faqTitle: 'Frequently Asked Questions',
     faqs: [
-      { question: 'Can I download private Pins?', answer: 'No. KikPin only works with public Pins you can access. Deleted, private, or restricted content cannot be extracted.' },
-      { question: 'Do short pin.it links work?', answer: 'Yes. Paste a public pin.it link directly into the downloader. KikPin follows the short link to the Pin.' },
-      { question: 'Why is a Pin unavailable?', answer: 'The Pin may be private, deleted, region-restricted, or no longer served by Pinterest. Try copying a fresh link to a public Pin.' },
+      { question: 'How do I save a Pinterest video to my phone gallery?', answer: 'Copy the public Pin link, open KikPin in Chrome on Android or Safari on iPhone, paste the link, select Extract Media, and download the video. Android Chrome saves to Downloads and Gallery may index it; on iPhone open Files > Downloads and choose Share > Save Video to add it to Photos.' },
+      { question: 'Can I download Pinterest videos without a watermark or login?', answer: 'Yes. KikPin adds no watermark and needs no account or login. It works only with public Pins that Pinterest lets you access, and you should save only content you own or have permission to use.' },
+      { question: 'What video quality does KikPin download?', answer: 'KikPin downloads the highest original HD source file Pinterest provides for that public Pin, such as 720p or 1080p when available. It does not fake 2K or 4K upscaling or add new detail.' },
+      { question: 'Can I download videos from private boards?', answer: 'No. KikPin cannot access private boards, private Pins, deleted Pins, or restricted content. If a Pin is not public, the downloader cannot extract its video.' },
     ],
   },
 };

@@ -78,6 +78,25 @@ const localizedLabels = {
   ar: { verified: 'موثّق ومتاح على', badges: ['إضافة Microsoft Edge', 'إضافة Firefox', 'KikPin على SaaSHub', 'مراجعات Trustpilot'], compare: 'مقارنة KikPin بأدوات التنزيل', columns: ['الميزة', 'تطبيق KikPin', 'ما ينبغي التحقق منه'], rows: [['النوافذ المنبثقة وتسجيل الدخول', 'بلا نوافذ منبثقة أو حساب', 'تختلف الإعلانات ومتطلبات الحساب'], ['جودة المصدر والصوت', 'ملف المصدر؛ والصوت عند توفره', 'تختلف الجودة والصوت حسب الخدمة'], ['صلاحيات الإضافة', 'Manifest V3 وصلاحية activeTab', 'تحقق من الصلاحيات المطلوبة']], supported: 'الروابط والصيغ المدعومة', edgeButton: 'لـ Microsoft Edge', firefoxButton: 'لـ Firefox' },
 };
 
+const spanishFaqs = [
+  [
+    "¿Cómo descargar videos de Pinterest sin marca de agua?",
+    "Copia el enlace de un Pin público, pégalo en KikPin y pulsa Extraer contenido. Descarga el MP4 en la calidad HD original que ofrezca Pinterest; KikPin no añade marcas de agua ni inventa 4K."
+  ],
+  [
+    "¿Puedo descargar videos de Pinterest en HD desde el celular?",
+    "Sí. En Android, abre KikPin en Chrome y guarda el archivo en Descargas o Galería. En iPhone, descarga en Safari y usa Archivos > Descargas > Compartir > Guardar video para pasarlo a Fotos."
+  ],
+  [
+    "¿Necesito instalar una aplicación o registrarme?",
+    "No. KikPin funciona en el navegador, es gratis y no pide cuenta ni inicio de sesión. Solo se procesan Pins públicos que Pinterest permite descargar."
+  ],
+  [
+    "¿Se pueden descargar Pins privados o de tableros privados?",
+    "No. KikPin solo puede procesar Pins públicos. Los Pins privados, eliminados o restringidos no están disponibles."
+  ]
+];
+
 function withLtrTokens(text) {
   if (typeof text !== 'string') return text;
   return text.split(/((?:https?:\/\/)?(?:www\.)?(?:pin\.it|pinterest\.com|kikpin\.me)(?:\/[^\s،؛)]*)?)/g).map((part, index) => index % 2
@@ -145,7 +164,7 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
 
   return (
     <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-[#0B0B0E] text-[#F4F4F6]">
-      <FAQStructuredData faqs={copy.faqs} />
+      <FAQStructuredData faqs={locale === 'es' ? spanishFaqs : copy.faqs} />
       <Header locale={locale} actionLabel={copy.paste} />
 
       {locale === 'hi' && (
@@ -156,6 +175,35 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
 
       <main className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
         <DownloaderPanel copy={copy} locale={locale} />
+
+        {locale === 'es' && (
+          <>
+            <section aria-labelledby="es-hd-heading" className="mt-14">
+              <h2 id="es-hd-heading" className="text-2xl font-bold text-white">Descargar Videos de Pinterest Sin Marca de Agua (HD Original)</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">KikPin guarda el archivo MP4 en la calidad HD original que Pinterest entrega para cada Pin público, por ejemplo 720p o 1080p. No añadimos marcas de agua ni ampliamos artificialmente la resolución a 2K o 4K.</p>
+            </section>
+            <section aria-labelledby="es-online-heading" className="mt-10">
+              <h2 id="es-online-heading" className="text-2xl font-bold text-white">Descargador de Pinterest Online Gratis (Sin Instalar Nada)</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">Funciona en el navegador de tu celular o computadora, sin instalaciones, cuentas ni anuncios emergentes. Pega un enlace pinterest.com o pin.it, revisa la vista previa y descarga el archivo disponible.</p>
+            </section>
+            <section aria-labelledby="es-app-heading" className="mt-10">
+              <h2 id="es-app-heading" className="text-2xl font-bold text-white">Cómo Descargar Videos Desde la App de Pinterest (Android y iPhone)</h2>
+              <ol className="mt-5 grid gap-3 md:grid-cols-3">
+                {['Abre el Pin público en la app de Pinterest y pulsa Compartir > Copiar enlace.', 'Abre kikpin.me en Chrome (Android) o Safari (iPhone), pega el enlace y pulsa Extraer contenido.', 'Elige el video y descárgalo. En Android revisa Descargas o Galería; en iPhone abre Archivos > Descargas y usa Compartir > Guardar video para llevarlo a Fotos.'].map((text, index) => (
+                  <li key={text} className="rounded-xl border border-white/10 bg-[#141418] p-5"><span className="flex size-8 items-center justify-center rounded-full bg-[#E60023]/15 text-sm font-bold text-[#FF7182]">{index + 1}</span><p className="mt-3 text-sm leading-relaxed text-zinc-400">{text}</p></li>
+                ))}
+              </ol>
+            </section>
+            <section aria-labelledby="es-faq-heading" className="mt-14">
+              <h2 id="es-faq-heading" className="text-2xl font-bold text-white">Preguntas Frecuentes</h2>
+              <div className="mt-5 divide-y divide-white/10 border-y border-white/10">
+                {spanishFaqs.map(([question, answer]) => (
+                  <article key={question} className="py-4"><h3 className="text-sm font-semibold text-white">{question}</h3><p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">{answer}</p></article>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
 
         {locale === 'ar' && copy.howToTitle && (
           <section aria-labelledby="ar-how-to-heading" className="mt-12">
@@ -228,7 +276,7 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
 
         <section className="mt-14"><div className="flex flex-wrap items-end justify-between gap-4"><h2 className="text-2xl font-bold text-white">{copy.blogTitle}</h2><div className="flex flex-wrap items-center gap-4"><a href={isArabic ? '/ar/blog' : '/blog'} className="text-sm font-semibold text-zinc-300 hover:text-white">{copy.blogLink} <ArrowRight aria-hidden="true" className="ms-1 inline size-4 rotate-180" /></a>{isArabic && <a href="/ar/guides" className="text-sm font-semibold text-zinc-300 hover:text-white">الأدلة خطوة بخطوة</a>}</div></div><div className="mt-5 grid gap-3 md:grid-cols-3">{blogCards.map((guide) => <a key={guide.href || guide.routePath || guide.slug} href={guide.href || guide.routePath || `/blog/${guide.slug}`} className="overflow-hidden rounded-xl border border-white/10 bg-[#141418] transition-colors hover:border-[#E60023]/40">{!isArabic && <img src={guide.image || `/images/blog/${guide.slug}.svg`} alt={guide.coverAlt || guide.title} width="1200" height="675" loading="lazy" decoding="async" className="aspect-video w-full border-b border-white/10 object-cover"/>}<div className="p-5"><p className="text-xs font-semibold text-zinc-400">{guide.category} · {guide.readTime}{guide.english && <span className="ml-1 text-zinc-500">(EN)</span>}</p><h3 className="mt-3 text-base font-bold leading-snug text-white">{guide.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">{guide.excerpt}</p><p className="mt-3 text-xs text-zinc-500">{guide.date}</p></div></a>)}</div></section>
 
-        <section id="faq" className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.faqTitle}</h2><div className="mt-5 divide-y divide-white/10 border-y border-white/10">{copy.faqs.map(([question, answer]) => <details key={question} className="group py-4"><summary className="cursor-pointer list-none text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">{withLtrTokens(question)}<span className="float-right text-zinc-400 group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{withLtrTokens(answer)}</p></details>)}</div></section>
+        {locale !== 'es' && <section id="faq" className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.faqTitle}</h2><div className="mt-5 divide-y divide-white/10 border-y border-white/10">{copy.faqs.map(([question, answer]) => <details key={question} className="group py-4"><summary className="cursor-pointer list-none text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">{withLtrTokens(question)}<span className="float-right text-zinc-400 group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{withLtrTokens(answer)}</p></details>)}</div></section>}
       </main>
 
       <SiteFooter locale={locale} />

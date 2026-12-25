@@ -1,24 +1,34 @@
 import type { Metadata } from 'next';
 import App from '../../src/App';
 
+const title = 'Pinterest Video Downloader – HD MP4, No Watermark | KikPin';
+const description =
+  'Download Pinterest videos, Reels, and Idea Pins online from a link in original HD MP4 with no watermark or fake 4K upscaling. Free, fast, no login.';
+
 export const metadata: Metadata = {
-  title: 'Pinterest Video Downloader — Save Available Source-Quality MP4 | KikPin',
-  description:
-    'Download public Pinterest videos as MP4 in the original source quality available from Pinterest. Works with pin.it links on Android, iPhone, and desktop—no app or added watermark.',
-  alternates: { canonical: 'https://kikpin.me/pinterest-video-downloader', languages: { en: 'https://kikpin.me/pinterest-video-downloader', ar: 'https://kikpin.me/ar/pinterest-video-downloader', 'x-default': 'https://kikpin.me/pinterest-video-downloader' } },
+  title,
+  description,
+  alternates: {
+    canonical: 'https://kikpin.me/pinterest-video-downloader',
+    languages: {
+      en: 'https://kikpin.me/pinterest-video-downloader',
+      ar: 'https://kikpin.me/ar/pinterest-video-downloader',
+      'x-default': 'https://kikpin.me/pinterest-video-downloader',
+    },
+  },
   openGraph: {
-    title: 'Pinterest Video Downloader — Save Available Source-Quality MP4 | KikPin',
-    description:
-      'Download public Pinterest videos as MP4 in the original source quality available from Pinterest. Works with pin.it links on Android, iPhone, and desktop—no app or added watermark.',
+    title,
+    description,
     type: 'website',
     url: 'https://kikpin.me/pinterest-video-downloader',
     siteName: 'KikPin',
+    images: [{ url: 'https://kikpin.me/icon.png', width: 96, height: 96, alt: 'KikPin' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pinterest Video Downloader — Save Available Source-Quality MP4 | KikPin',
-    description:
-      'Download public Pinterest videos as MP4 in the original source quality available from Pinterest. Works with pin.it links on Android, iPhone, and desktop—no app or added watermark.',
+    title,
+    description,
+    images: ['https://kikpin.me/icon.png'],
   },
 };
 

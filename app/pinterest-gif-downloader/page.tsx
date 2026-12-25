@@ -1,11 +1,35 @@
 import type { Metadata } from 'next';
 import App from '../../src/App';
 
+const title = 'Pinterest GIF Downloader – Save Original GIF or MP4 | KikPin';
+const description =
+  'Download animated GIFs from Pinterest online in original quality as .GIF or MP4. Free, instant, no login, and no watermark—works on phone and PC.';
+
 export const metadata: Metadata = {
-  title: 'Pinterest GIF Downloader — Save Animated Pinterest GIFs Free | KikPin',
-  description:
-    'Save animated GIFs from Pinterest in original quality with KikPin. Free, fast, watermark-free, and works in any browser.',
-  alternates: { canonical: 'https://kikpin.me/pinterest-gif-downloader', languages: { en: 'https://kikpin.me/pinterest-gif-downloader', ar: 'https://kikpin.me/ar/pinterest-gif-downloader', 'x-default': 'https://kikpin.me/pinterest-gif-downloader' } },
+  title,
+  description,
+  alternates: {
+    canonical: 'https://kikpin.me/pinterest-gif-downloader',
+    languages: {
+      en: 'https://kikpin.me/pinterest-gif-downloader',
+      ar: 'https://kikpin.me/ar/pinterest-gif-downloader',
+      'x-default': 'https://kikpin.me/pinterest-gif-downloader',
+    },
+  },
+  openGraph: {
+    title,
+    description,
+    type: 'website',
+    url: 'https://kikpin.me/pinterest-gif-downloader',
+    siteName: 'KikPin',
+    images: [{ url: 'https://kikpin.me/icon.png', width: 96, height: 96, alt: 'KikPin' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: ['https://kikpin.me/icon.png'],
+  },
 };
 
 export default function PinterestGifDownloaderPage() {

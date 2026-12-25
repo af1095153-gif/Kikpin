@@ -67,7 +67,7 @@ const paths = [
   ['/changelog', 'monthly', 0.5, '2026-12-25'],
   ['/glossary', 'monthly', 0.6],
   ['/contact', 'monthly', 0.4],
-  ['/how-to-download-pinterest-videos', 'monthly', 0.6],
+  ['/how-to-download-pinterest-videos', 'monthly', 0.6, '2026-12-25'],
   ['/blog/how-to-download-pinterest-videos-idea-pins-with-audio', 'monthly', 0.7, '2026-12-20'],
   ['/blog/save-pinterest-content-offline-without-account', 'monthly', 0.7, '2026-12-20'],
   ['/blog/troubleshooting-pinterest-downloads', 'monthly', 0.7, '2026-12-22'],

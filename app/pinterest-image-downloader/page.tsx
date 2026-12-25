@@ -1,11 +1,35 @@
 import type { Metadata } from 'next';
 import App from '../../src/App';
 
+const title = 'Pinterest Image Downloader – Original Photo Size | KikPin';
+const description =
+  'Free Pinterest photo and image downloader. Save Pinterest pictures and carousels in original full-resolution JPG or PNG online—no login or watermarks.';
+
 export const metadata: Metadata = {
-  title: 'Pinterest Image Downloader — Save Full-Resolution HD Photos | KikPin',
-  description:
-    'Download the largest public Pinterest image or carousel source KikPin can resolve in its available JPG, PNG, or WebP format, without additional re-encoding by KikPin.',
-  alternates: { canonical: 'https://kikpin.me/pinterest-image-downloader', languages: { en: 'https://kikpin.me/pinterest-image-downloader', ar: 'https://kikpin.me/ar/pinterest-image-downloader', 'x-default': 'https://kikpin.me/pinterest-image-downloader' } },
+  title,
+  description,
+  alternates: {
+    canonical: 'https://kikpin.me/pinterest-image-downloader',
+    languages: {
+      en: 'https://kikpin.me/pinterest-image-downloader',
+      ar: 'https://kikpin.me/ar/pinterest-image-downloader',
+      'x-default': 'https://kikpin.me/pinterest-image-downloader',
+    },
+  },
+  openGraph: {
+    title,
+    description,
+    type: 'website',
+    url: 'https://kikpin.me/pinterest-image-downloader',
+    siteName: 'KikPin',
+    images: [{ url: 'https://kikpin.me/icon.png', width: 96, height: 96, alt: 'KikPin' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: ['https://kikpin.me/icon.png'],
+  },
 };
 
 export default function PinterestImageDownloaderPage() {
