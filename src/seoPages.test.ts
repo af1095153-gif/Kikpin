@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { getSeoPage, seoPages } from './seoPages';
 import { getLocaleCopy, languages, locales, translations } from '../lib/i18n.js';
 import { GET as getSitemap } from '../app/sitemap.xml/route.js';
+import { pinDownloadFaqs } from './pinDownloadFaqs.js';
 
 const expectedPages = [
   {
@@ -71,9 +72,16 @@ test('all media SEO pages expose the requested metadata and FAQ/how-to content',
   assert.match(guide.lead, /PC\/Desktop/);
 });
 
-test('priority video, image, GIF, and carousel pages provide five specific FAQs', () => {
+test('priority video, image, GIF, and carousel pages provide their required FAQs', () => {
+  const videoPage = getSeoPage('/pinterest-video-downloader');
+  assert.ok(videoPage);
+  assert.equal(videoPage.faqs.length, pinDownloadFaqs.length + 1);
+  for (const [question, answer] of pinDownloadFaqs) {
+    const faq = videoPage.faqs.find((item) => item.question === question);
+    assert.ok(faq, `Missing FAQ: ${question}`);
+    assert.equal(faq.answer, answer);
+  }
   for (const route of [
-    '/pinterest-video-downloader',
     '/pinterest-image-downloader',
     '/pinterest-gif-downloader',
     '/pinterest-carousel-downloader',

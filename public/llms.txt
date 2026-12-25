@@ -17,6 +17,7 @@
 ## Free Client-Side Creator Tools
 
 - [Creator Tools Hub](https://kikpin.me/tools): Free browser-based tools for Pinterest creators; files stay in your browser.
+- [Pinterest Pin Text Generator](https://kikpin.me/tools/pinterest-text-generator): Generate SEO Pin titles, descriptions, and alt text locally in your browser.
 - [Pinterest Font Generator](https://kikpin.me/tools/pinterest-font-generator): Create stylish text for Pinterest bios and Pin titles.
 - [Pinterest Image Resizer](https://kikpin.me/tools/pinterest-image-resizer): Resize images to common Pinterest sizes in your browser.
 - [Pinterest Color Palette Generator](https://kikpin.me/tools/pinterest-color-palette-generator): Extract a color palette from an image locally.

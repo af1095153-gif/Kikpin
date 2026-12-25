@@ -79,6 +79,7 @@ const paths = [
 ];
 const toolPaths = [
   ['/tools', 'weekly', 0.8, '2026-11-27'],
+  ['/tools/pinterest-text-generator', 'weekly', 0.7, '2026-12-24'],
   ['/tools/pinterest-font-generator', 'weekly', 0.7, '2026-11-27'],
   ['/tools/pinterest-image-resizer', 'weekly', 0.7, '2026-11-27'],
   ['/tools/pinterest-color-palette-generator', 'weekly', 0.7, '2026-11-27'],
