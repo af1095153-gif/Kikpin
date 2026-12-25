@@ -8,11 +8,24 @@ export const metadata = {
 };
 
 const faqs = [
-  ['Are images uploaded?', 'No. Your browser decodes each image and converts it locally with HTML5 Canvas.'],
-  ['Can I convert several images at once?', 'Yes. Select multiple WebP files, choose JPG or PNG, and convert them together or one by one.'],
-  ['Can I adjust JPG output quality?', 'Yes. Use the quality control before converting; PNG is exported without lossy quality adjustment.'],
+  [
+    'Why do images saved from Pinterest download as .webp files instead of .jpg?',
+    'Modern websites and CDNs like Pinterest automatically serve smaller WebP files when Chrome, Edge, or Firefox announces WebP support. Your browser saves whichever format the server delivered, so older editors, print kiosks, and upload forms often require converting WebP to JPG or PNG.',
+  ],
+  [
+    'Can I just rename a .webp file extension to .jpg instead of converting it?',
+    "No. Renaming a file from .webp to .jpg leaves the internal WebP bytes unchanged, which causes many apps, photo printers, and upload portals to reject it as corrupted. Re-encoding it locally through KikPin's converter creates a genuine JPG or PNG file.",
+  ],
+  [
+    'What happens to transparent backgrounds or animated WebP files when converting to JPG?',
+    'Because JPG does not support transparency, KikPin fills transparent areas with a clean white background (choose PNG output if you need to keep transparency). For animated WebP files, converting to JPG or PNG saves the first still frame.',
+  ],
+  [
+    'Is batch WebP to JPG conversion on KikPin private and free?',
+    'Yes. All batch conversions run locally in your browser via HTML5 Canvas—zero images are uploaded to any server, and there are no file limits, watermarks, or signups.',
+  ],
 ];
 
 export default function PinterestWebpConverterPage() {
-  return <ToolPageFrame eyebrow="Free Pinterest creator tool" title="Pinterest WebP to JPG & PNG Converter" description="Convert one or more WebP images from Pinterest into compatible JPG or PNG files, right in your browser." howTo="Select WebP images, choose JPG or PNG, set JPG quality if needed, then convert individual files or download the selected batch. No files are sent to KikPin." faqs={faqs}><WebpConverter /></ToolPageFrame>;
+  return <ToolPageFrame eyebrow="Free Pinterest creator tool" title="Pinterest WebP to JPG & PNG Converter" description="Convert one or more WebP images from Pinterest into compatible JPG or PNG files, right in your browser." howTo="Select or drop one or more WebP images, choose JPG or PNG, set JPG quality from 60% to 100%, then download individual files or use Download All. No files are sent to KikPin." faqs={faqs}><WebpConverter /></ToolPageFrame>;
 }

@@ -8,7 +8,7 @@ const tools = [
   { title: 'Pinterest Font Generator', description: 'Turn a name, bio, or board title into copy-ready Unicode text styles.', href: '/tools/pinterest-font-generator', icon: Type, label: '15+ text styles' },
   { title: 'Pinterest Image Resizer', description: 'Resize a photo to eight Pinterest Pin, profile, cover, or custom dimensions.', href: '/tools/pinterest-image-resizer', icon: Image, label: '8 Pin presets' },
   { title: 'Pinterest Color Palette Generator', description: 'Find five prominent colors in a Pin or photo and copy their color codes.', href: '/tools/pinterest-color-palette-generator', icon: Palette, label: 'HEX + RGB' },
-  { title: 'Pinterest Character Counter', description: 'Draft titles, descriptions, bios, and board names within Pinterest limits, with a feed cutoff preview.', href: '/tools/pinterest-character-counter', icon: TextCursorInput, label: '4 content fields' },
+  { title: 'Pinterest Character Counter', description: 'Draft titles, descriptions, alt text, bios, display names, and board names within 2026 Pinterest limits, with a feed cutoff preview.', href: '/tools/pinterest-character-counter', icon: TextCursorInput, label: '6 content fields' },
   { title: 'Pinterest Safe Zone Checker', description: 'Preview tall Pin feed crops and common interface overlays before publishing.', href: '/tools/pinterest-safe-zone-checker', icon: Image, label: 'Local Canvas preview' },
   { title: 'Pinterest WebP to JPG Converter', description: 'Convert Pinterest WebP images to JPG or PNG in batches without uploading files.', href: '/tools/pinterest-webp-to-jpg', icon: Image, label: 'Batch · local conversion' },
 ];

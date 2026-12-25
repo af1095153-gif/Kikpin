@@ -9,6 +9,7 @@ import {
   normalizeInputPinUrl,
   parsePinterestHtml,
   PinExtractionError,
+  resolvePinterestLink,
   unescapePinterestHtml,
 } from './pinterestCore.js';
 
@@ -19,10 +20,37 @@ test('normalizeInputPinUrl handles bare domains, share text, and blocks non-Pint
     'https://www.pinterest.com/pin/123456/sent/?invite_code=xyz',
   );
   assert.equal(normalizeInputPinUrl('https://uk.pinterest.com/pin/987654/'), 'https://uk.pinterest.com/pin/987654/');
+  assert.equal(normalizeInputPinUrl('Check out this Pin pin.it/abc123, save it!'), 'https://pin.it/abc123');
 
   assert.throws(() => normalizeInputPinUrl(''), /Please enter/);
   assert.throws(() => normalizeInputPinUrl('https://evil.com/pinterest.com/pin/123'), /URL must be from Pinterest/);
   assert.throws(() => normalizeInputPinUrl('http://169.254.169.254/latest/meta-data/'), /URL must be from Pinterest/);
+});
+
+test('resolvePinterestLink resolves share text and rejects board links and missing Pins', async () => {
+  const mockResponse = (url: string, status = 200) => ({ url, status, body: null });
+  const resolved = await resolvePinterestLink(
+    'Check out this Pin https://pin.it/abc123!',
+    async () => mockResponse('https://www.pinterest.com/pin/123456/?invite_code=xyz') as Response,
+  );
+  assert.deepEqual(resolved, {
+    sourceUrl: 'https://www.pinterest.com/pin/123456/',
+    pinId: '123456',
+    canonicalUrl: 'https://www.pinterest.com/pin/123456/',
+  });
+
+  await assert.rejects(
+    () => resolvePinterestLink('https://pin.it/board123', async () => mockResponse('https://www.pinterest.com/studio/board/') as Response),
+    (error: unknown) => error instanceof PinExtractionError && error.code === 'NOT_A_PIN',
+  );
+  await assert.rejects(
+    () => resolvePinterestLink('https://pin.it/missing', async () => mockResponse('https://www.pinterest.com/', 404) as Response),
+    (error: unknown) => error instanceof PinExtractionError && error.code === 'PIN_NOT_FOUND',
+  );
+  await assert.rejects(
+    () => resolvePinterestLink('https://www.pinterest.com/pin/999/', async () => mockResponse('https://www.pinterest.com/pin/999/', 404) as Response),
+    (error: unknown) => error instanceof PinExtractionError && error.code === 'PIN_NOT_FOUND',
+  );
 });
 
 test('cleanPinterestUrl strips invite_code query params and validates redirected domain', () => {

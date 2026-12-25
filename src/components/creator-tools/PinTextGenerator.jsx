@@ -235,7 +235,7 @@ export function PinTextGenerator() {
   }
 
   async function handleAiBoost() {
-    const local = outputs || buildLocal();
+    const local = buildLocal();
     if (!local) return;
     setAiLoading(true);
     setAiStatus('');
