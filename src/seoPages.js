@@ -1,4 +1,5 @@
 import { arabicSeoPages } from './arabicSeoPages.js';
+import { pinDownloadFaqs } from './pinDownloadFaqs.js';
 
 export const seoPages = {
   '/pinterest-video-downloader': {
@@ -26,10 +27,7 @@ export const seoPages = {
     ],
     faqTitle: 'Pinterest video downloader FAQs',
     faqs: [
-      { question: 'How do I save a Pinterest video to iPhone Safari or Gallery?', answer: 'Open KikPin in Safari, extract the public Pin, and tap Download. Safari saves the file to Downloads in Files; use Share > Save Video to add a compatible video to Photos.' },
-      { question: 'Do Pinterest pin.it short links work?', answer: 'Yes. Paste a public pin.it link directly. KikPin follows the short link to its Pinterest Pin before extracting available media.' },
-      { question: 'Can I download Pinterest videos in 1080p HD?', answer: 'KikPin downloads the best source quality Pinterest makes available for that Pin. If Pinterest only provides a lower-resolution version, KikPin cannot upscale it to 1080p.' },
-      { question: 'How do I download a Pinterest Idea Pin with audio?', answer: 'Paste the public Idea Pin share link and select each available clip. Audio stays with the video when Pinterest includes it in the source file; missing source audio cannot be restored.' },
+      ...pinDownloadFaqs.map(([question, answer]) => ({ question, answer })),
       { question: 'Does KikPin add a watermark to an HD MP4 download?', answer: 'No. KikPin does not add a watermark. The downloaded MP4 keeps the highest resolution Pinterest provides for that Pin, without artificial upscaling.' },
     ],
   },

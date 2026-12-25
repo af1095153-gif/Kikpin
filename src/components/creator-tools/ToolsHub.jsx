@@ -1,9 +1,10 @@
-import { ArrowRight, ArrowUpRight, Image, Link2, Palette, Type, TextCursorInput } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileText, Image, Link2, Palette, Type, TextCursorInput } from 'lucide-react';
 import { ToolPageFrame } from './ToolPageFrame';
 
 const tools = [
   { title: 'Pinterest Thumbnail Downloader', description: 'Preview and save a public video Pin cover image as a JPG.', href: '/pinterest-thumbnail-downloader', icon: Image, label: 'Cover image' },
   { title: 'pin.it Link Expander', description: 'Resolve a short share link to its clean Pinterest Pin URL and ID.', href: '/pin-it-link-expander', icon: Link2, label: 'URL utility' },
+  { title: 'Pinterest Pin Text Generator', description: 'Write 5 SEO Pin titles, 3 descriptions, and 3 alt-text options from one keyword.', href: '/tools/pinterest-text-generator', icon: FileText, label: 'SEO copy · local' },
   { title: 'Pinterest Font Generator', description: 'Turn a name, bio, or board title into copy-ready Unicode text styles.', href: '/tools/pinterest-font-generator', icon: Type, label: '15+ text styles' },
   { title: 'Pinterest Image Resizer', description: 'Resize a photo to eight Pinterest Pin, profile, cover, or custom dimensions.', href: '/tools/pinterest-image-resizer', icon: Image, label: '8 Pin presets' },
   { title: 'Pinterest Color Palette Generator', description: 'Find five prominent colors in a Pin or photo and copy their color codes.', href: '/tools/pinterest-color-palette-generator', icon: Palette, label: 'HEX + RGB' },
@@ -23,7 +24,7 @@ export function ToolsHub() {
     <ToolPageFrame
       eyebrow="Free creator toolkit"
       title="Free Pinterest Creator Tools"
-      description="A small set of practical tools for Pinterest creators. Format text, resize a Pin image, find a color palette, or check your character count—all free and processed in your browser."
+      description="A small set of practical tools for Pinterest creators. Generate Pin titles, descriptions, and alt text, format text, resize a Pin image, find a color palette, or check your character count—all free and processed in your browser."
       howTo="Choose a tool below, add text or an image if it asks for one, then copy or download the result. Images and text stay in your browser; nothing needs an account or a paid API."
       faqs={faqs}
     >
