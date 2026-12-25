@@ -2,6 +2,7 @@ import FAQStructuredData from './FAQStructuredData';
 import { FormatBenchmarkTable } from './FormatBenchmarkTable';
 import { FreshnessBadge } from './FreshnessBadge';
 import { GoogleFavoritesLink } from './GoogleFavoritesLink';
+import PriorityToolContent from './PriorityToolContent';
 
 const formatNotes = {
   '/pinterest-video-downloader': {
@@ -44,6 +45,9 @@ const formatNotes = {
 
 export default function SeoLandingSection({ page }) {
   const isArabic = page.locale === 'ar';
+  if (!isArabic && ['/pinterest-video-downloader', '/pinterest-image-downloader', '/pinterest-gif-downloader', '/how-to-download-pinterest-videos'].includes(page.pathname)) {
+    return <PriorityToolContent page={page} />;
+  }
   const ui = isArabic
     ? { works: 'ما الذي يعمل', limits: 'القيود', troubleshooting: 'استكشاف الأخطاء',
       defaultHeading: 'حدود المصدر ومشكلات التنزيل', defaultLimits: 'تتوقف الإتاحة والصيغة والدقة على الملفات العامة التي يتيحها Pinterest لهذا Pin. لا يتجاوز KikPin إعدادات الخصوصية ولا يستعيد ملفات مفقودة.',

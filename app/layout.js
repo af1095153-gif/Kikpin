@@ -8,19 +8,16 @@ export const metadata = {
   metadataBase: new URL('https://kikpin.me'),
   title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs',
   description: siteDescription,
-  alternates: { canonical: '/' },
   icons: {
     icon: [{ url: '/icon.png', type: 'image/png', sizes: '96x96' }, { url: '/favicon.ico', type: 'image/x-icon' }],
     shortcut: '/favicon.ico',
   },
   openGraph: {
-    title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs',
-    description: siteDescription,
     type: 'website',
-    url: 'https://kikpin.me/',
     siteName: 'KikPin',
+    images: [{ url: '/icon.png', width: 96, height: 96, alt: 'KikPin' }],
   },
-  twitter: { card: 'summary_large_image', title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs', description: siteDescription },
+  twitter: { card: 'summary_large_image', images: ['/icon.png'] },
 };
 
 export const viewport = { themeColor: '#0B0B0E', colorScheme: 'dark' };
@@ -50,7 +47,7 @@ const structuredData = {
       },
       sameAs,
     },
-    { '@type': 'WebSite', '@id': 'https://kikpin.me/#website', name: 'KikPin', url: 'https://kikpin.me', dateModified: '2026-11-27', publisher: { '@id': 'https://kikpin.me/#organization' } },
+    { '@type': 'WebSite', '@id': 'https://kikpin.me/#website', name: 'KikPin', alternateName: ['Kik Pin'], url: 'https://kikpin.me', dateModified: '2026-11-27', publisher: { '@id': 'https://kikpin.me/#organization' } },
     {
       '@type': 'WebApplication',
       '@id': 'https://kikpin.me/#webapp',
