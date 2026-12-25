@@ -1,5 +1,7 @@
 import { Content, formatDate } from 'v0-cms/react';
 import { getReadingTime } from '../../lib/blog-reading-time.js';
+import { FreshnessBadge } from './FreshnessBadge';
+import { GoogleFavoritesLink } from './GoogleFavoritesLink';
 
 export function CmsBlogArticle({ entry, canonicalUrl }) {
   const { data } = entry;
@@ -30,7 +32,7 @@ export function CmsBlogArticle({ entry, canonicalUrl }) {
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <span className="rounded-full border border-[#E60023]/30 bg-[#E60023]/10 px-3 py-1 font-semibold text-zinc-300">{data.category}</span>
             <span className="text-zinc-500">{getReadingTime(entry.body, data.locale)}</span>
-            {data.date && <time dateTime={data.date} className="text-zinc-500">{formatDate(data.date, data.locale)}</time>}
+            {data.date && <time dateTime={data.date} className="text-zinc-500">{formatDate(data.date, data.locale)}</time>}<FreshnessBadge datePublished={data.date} dateModified={data.modifiedDate} />
           </div>
           <h1 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">{entry.title}</h1>
           {data.description && <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-400">{data.description}</p>}
@@ -39,6 +41,7 @@ export function CmsBlogArticle({ entry, canonicalUrl }) {
         <div className="v0-cms-content mt-9 space-y-6 text-[15px] leading-7 text-zinc-300 [&_a]:font-medium [&_a]:text-zinc-100 [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:text-white [&_h3]:mt-7 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-white [&_li]:ml-6 [&_li]:list-disc [&_ol_li]:list-decimal [&_p]:mt-4 [&_strong]:font-semibold [&_strong]:text-white">
           <Content markdown={entry.body} />
         </div>
+        <GoogleFavoritesLink className="mt-10" />
       </article>
     </>
   );

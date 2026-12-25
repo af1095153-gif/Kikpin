@@ -1,6 +1,8 @@
 import { ArrowRight, Check, Clock3 } from 'lucide-react';
 import { InfoPageShell } from './InfoPageShell';
 import { renderArabicInline } from './ArabicText';
+import { FreshnessBadge } from './FreshnessBadge';
+import { GoogleFavoritesLink } from './GoogleFavoritesLink';
 
 export function ArabicBlogArticle({ post }) {
   const canonical = `https://kikpin.me/ar/blog/${post.slug}`;
@@ -60,6 +62,7 @@ export function ArabicBlogArticle({ post }) {
               <span className="rounded-full border border-[#E60023]/30 bg-[#E60023]/10 px-3 py-1 font-semibold text-zinc-300">{post.category}</span>
               <span className="flex items-center gap-1.5 text-zinc-500"><Clock3 aria-hidden="true" className="size-3.5" />{post.readTime}</span>
               <time dateTime={post.datePublished} className="text-zinc-500">{post.date}</time>
+              <FreshnessBadge datePublished={post.datePublished} dateModified={post.dateModified} />
             </div>
             <h1 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">{post.title}</h1>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-400">{renderArabicInline(post.intro, 'ar-article-intro')}</p>
@@ -162,6 +165,7 @@ export function ArabicBlogArticle({ post }) {
               المزيد من الأدلة العربية <ArrowRight aria-hidden="true" className="size-4 rotate-180" />
             </a>
           </section>
+          <GoogleFavoritesLink className="mt-8" />
         </article>
       </InfoPageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
