@@ -73,7 +73,7 @@ const localizedLabels = {
   pt: { verified: 'Verificado e disponível em', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'KikPin no SaaSHub', 'Avalie no Trustpilot'], compare: 'KikPin e baixadores com anúncios', columns: ['O que importa', 'KikPin', 'Baixadores comuns'], rows: [['Pop-ups e login', 'Sem pop-ups · sem login', 'Anúncios e cadastro variam'], ['Qualidade e áudio', 'Arquivo original; áudio quando disponível', 'Qualidade e áudio variam por serviço'], ['Permissões', 'Manifest V3 · somente activeTab', 'As permissões variam']], supported: 'Links e formatos compatíveis', edgeButton: 'Instalar no Microsoft Edge', firefoxButton: 'Instalar no Firefox' },
   fr: { verified: 'Vérifié et disponible sur', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'KikPin sur SaaSHub', 'Avis Trustpilot'], compare: 'KikPin face aux téléchargeurs avec publicités', columns: ['Critère', 'KikPin', 'Téléchargeurs courants'], rows: [['Pop-ups et compte', 'Sans pop-up · sans compte', 'Publicités et inscription variables'], ['Qualité et audio', 'Source originale ; audio si disponible', 'Qualité et audio selon le service'], ['Permissions', 'Manifest V3 · activeTab uniquement', 'Permissions variables']], supported: 'Liens et formats pris en charge', edgeButton: 'Installer pour Microsoft Edge', firefoxButton: 'Installer pour Firefox' },
   de: { verified: 'Geprüft und verfügbar bei', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'KikPin bei SaaSHub', 'Bewertungen auf Trustpilot'], compare: 'KikPin im Vergleich zu Downloadern mit Werbung', columns: ['Kriterium', 'KikPin', 'Übliche Downloader'], rows: [['Pop-ups und Konto', 'Keine Pop-ups · kein Login', 'Werbung und Anmeldung variieren'], ['Qualität und Ton', 'Originalquelle; Ton, wenn enthalten', 'Qualität und Ton je nach Dienst'], ['Berechtigungen', 'Manifest V3 · nur activeTab', 'Berechtigungen variieren']], supported: 'Unterstützte Links und Formate', edgeButton: 'Für Microsoft Edge holen', firefoxButton: 'Für Firefox holen' },
-  ru: { verified: 'Проверено и доступно в', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'KikPin на SaaSHub', 'Отзывы на Trustpilot'], compare: 'KikPin и загрузчики с рекламой', columns: ['Критерий', 'KikPin', 'Обычные загрузчики'], rows: [['Всплывающая реклама и вход', 'Без всплывающей рекламы и аккаунта', 'Реклама и регистрация зависят от сервиса'], ['Качество и звук', 'Исходный файл; звук при наличии', 'Качество и звук различаются'], ['Разрешения', 'Manifest V3 · только activeTab', 'Разрешения различаются']], supported: 'Поддерживаемые ссылки и форматы', edgeButton: 'Для Microsoft Edge', firefoxButton: 'Для Firefox' },
+  ru: { verified: 'Проверено и опубликовано на официальных площадках', badges: ['Доступно в Microsoft Edge Add-ons', 'Доступно в Firefox Add-ons', 'KikPin на SaaSHub', 'Отзывы о KikPin на Trustpilot'], compare: 'Сравнение KikPin с обычными загрузчиками с рекламой', columns: ['Что важно', 'KikPin (kikpin.me)', 'Обычные сайты-загрузчики'], rows: [['Всплывающая реклама и вход', 'Без pop-up окон, без редиректов и без регистрации', 'Агрессивные баннеры, фейковые кнопки и редиректы'], ['Исходное качество и звук', 'Честное исходное HD MP4 и оригинальный звук (без фейкового 4K)', 'Обещают «4K» на обычных 720p/1080p роликах'], ['Официальные расширения', 'Опубликовано в Microsoft Edge Add-ons и Firefox Add-ons (Manifest V3, минимум прав)', 'Нет расширений или подозрительные скрипты'], ['Инструменты для авторов', '9 бесплатных локальных инструментов в браузере без загрузки файлов на сервер', 'Только базовое скачивание']], supported: 'Полезные инструменты KikPin', edgeButton: 'Установить для Microsoft Edge', firefoxButton: 'Установить для Firefox' },
   hi: { verified: 'सत्यापित और उपलब्ध', badges: ['Microsoft Edge Add-ons', 'Firefox Add-ons', 'SaaSHub पर KikPin', 'Trustpilot पर समीक्षा'], compare: 'KikPin और विज्ञापन वाले डाउनलोडर', columns: ['ज़रूरी बात', 'KikPin', 'आम डाउनलोडर'], rows: [['पॉप-अप और लॉगिन', 'पॉप-अप नहीं · लॉगिन नहीं', 'विज्ञापन और साइन-अप अलग-अलग'], ['क्वालिटी और ऑडियो', 'मूल फ़ाइल; उपलब्ध होने पर ऑडियो', 'क्वालिटी और ऑडियो सेवा पर निर्भर'], ['अनुमतियाँ', 'Manifest V3 · केवल activeTab', 'अनुमतियाँ अलग-अलग']], supported: 'समर्थित लिंक और फ़ॉर्मेट', edgeButton: 'Microsoft Edge के लिए पाएँ', firefoxButton: 'Firefox के लिए पाएँ' },
   ar: { verified: 'موثّق ومتاح على', badges: ['إضافة Microsoft Edge', 'إضافة Firefox', 'KikPin على SaaSHub', 'مراجعات Trustpilot'], compare: 'مقارنة KikPin بأدوات التنزيل', columns: ['الميزة', 'تطبيق KikPin', 'ما ينبغي التحقق منه'], rows: [['النوافذ المنبثقة وتسجيل الدخول', 'بلا نوافذ منبثقة أو حساب', 'تختلف الإعلانات ومتطلبات الحساب'], ['جودة المصدر والصوت', 'ملف المصدر؛ والصوت عند توفره', 'تختلف الجودة والصوت حسب الخدمة'], ['صلاحيات الإضافة', 'Manifest V3 وصلاحية activeTab', 'تحقق من الصلاحيات المطلوبة']], supported: 'الروابط والصيغ المدعومة', edgeButton: 'لـ Microsoft Edge', firefoxButton: 'لـ Firefox' },
 };
@@ -129,6 +129,80 @@ const spanishStructuredData = {
   ],
 };
 
+const russianStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'KikPin', item: 'https://kikpin.me/' },
+        { '@type': 'ListItem', position: 2, name: 'Скачать видео с Pinterest', item: 'https://kikpin.me/ru' },
+      ],
+    },
+    {
+      '@type': 'HowTo',
+      name: 'Как скачать видео с Pinterest бесплатно без водяных знаков',
+      description: 'Пошаговая инструкция по сохранению видео с Пинтерест онлайн по ссылке в исходном HD MP4 на Android, iPhone и ПК с помощью KikPin.',
+      totalTime: 'PT1M',
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Скопируйте ссылку на видео в Pinterest',
+          text: 'Откройте приложение или сайт Pinterest, выберите видеопин, нажмите «Поделиться» и «Копировать ссылку».',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Вставьте ссылку в KikPin',
+          text: 'Откройте kikpin.me/ru в браузере и вставьте скопированный URL pinterest.com или pin.it в поле загрузчика.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Скачайте видео в HD MP4 без водяных знаков',
+          text: 'Нажмите «Скачать MP4», чтобы сохранить видео в исходном качестве на телефон в Галерею, в Фотоплёнку iPhone или в папку «Загрузки» на ПК.',
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Безопасно ли скачивать видео с Пинтерест онлайн через KikPin?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Да. KikPin работает прямо в браузере, не требует логина и пароля от Pinterest, не устанавливает сторонние программы и не показывает всплывающую рекламу.' },
+        },
+        {
+          '@type': 'Question',
+          name: 'Добавляет ли KikPin водяные знаки на скачанные видео?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Нет. Видео, фото, обложки и GIF сохраняются в чистом исходном виде без водяных знаков и логотипов.' },
+        },
+        {
+          '@type': 'Question',
+          name: 'Можно ли скачать видео с Pinterest в качестве HD и 4K?',
+          acceptedAnswer: { '@type': 'Answer', text: 'KikPin всегда отдаёт максимальное исходное качество MP4, загруженное на серверы Pinterest (чаще всего 720p или 1080p HD), без фейкового растягивания до 4K.' },
+        },
+        {
+          '@type': 'Question',
+          name: 'Как скачать обложку (миниатюру) видео с Пинтереста?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Вставьте ссылку на видеопин в KikPin — рядом с кнопкой загрузки MP4 вы сможете сохранить оригинальную обложку видео в формате JPG без значка Play.' },
+        },
+        {
+          '@type': 'Question',
+          name: 'Поддерживаются ли короткие ссылки pin.it из мобильного приложения?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Да, сервис автоматически распознаёт и раскрывает как короткие ссылки «pin.it/...», так и стандартные адреса «pinterest.com/pin/...».' },
+        },
+        {
+          '@type': 'Question',
+          name: 'Куда сохраняются видео на телефоне Android и iPhone?',
+          acceptedAnswer: { '@type': 'Answer', text: 'На Android файл сразу попадает в папку «Загрузки» и отображается в «Галерее». На iPhone видео сохраняется в «Файлы» (раздел «Загрузки» в Safari), откуда в два касания переносится в «Фото» через «Поделиться» → «Сохранить видео».' },
+        },
+      ],
+    },
+  ],
+};
+
 function withLtrTokens(text) {
   if (typeof text !== 'string') return text;
   return text.split(/((?:https?:\/\/)?(?:www\.)?(?:pin\.it|pinterest\.com|kikpin\.me)(?:\/[^\s،؛)]*)?)/g).map((part, index) => index % 2
@@ -140,6 +214,7 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
   const isArabic = locale === 'ar';
   const blogCards = (isArabic ? arabicLatestCards : getBlogCards(locale, localizedGuides)).slice(0, 3);
   const copy = getLocaleCopy(locale) || getLocaleCopy('en');
+  const showBlogCards = locale !== 'ru' || localizedGuides.length > 0;
   const labels = localizedLabels[locale] || localizedLabels.en;
   const quickLinks = localizedQuickLinks[locale] || localizedQuickLinks.en;
   const QuickLinks = isArabic ? 'div' : 'nav';
@@ -188,16 +263,20 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
                 [copy.formats[1], 'Prüfe die verfügbaren Clips eines Idea Pins und speichere den Ton, der in der Quelldatei enthalten ist.'],
                 [copy.formats[4], 'Speichere Bilder in den verfügbaren Originalmaßen – ohne zusätzliches Wasserzeichen oder künstliche Vergrößerung.'],
               ]
-            : [
-                [copy.formats[0], 'Скачайте MP4-файл, который Pinterest предоставляет для этого пина; звук сохранится, если он есть в источнике.'],
-                [copy.formats[1], 'Просмотрите доступные клипы пина-идеи и сохраните исходный звук, если он включён в видео.'],
-                [copy.formats[4], 'Сохраняйте изображения в исходных размерах — без водяных знаков и искусственного увеличения.'],
-              ];
+            : locale === 'ru'
+              ? copy.whyCards
+              : [
+                  [copy.formats[0], 'Скачайте MP4-файл, который Pinterest предоставляет для этого пина; звук сохранится, если он есть в источнике.'],
+                  [copy.formats[1], 'Просмотрите доступные клипы пина-идеи и сохраните исходный звук, если он включён в видео.'],
+                  [copy.formats[4], 'Сохраняйте изображения в исходных размерах — без водяных знаков и искусственного увеличения.'],
+                ];
 
   return (
     <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-[#0B0B0E] text-[#F4F4F6]">
       {locale === 'es' ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(spanishStructuredData).replace(/</g, '\\u003c') }} />
+      ) : locale === 'ru' ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(russianStructuredData).replace(/</g, '\\u003c') }} />
       ) : (
         <FAQStructuredData faqs={copy.faqs} />
       )}
@@ -211,6 +290,12 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
 
       <main className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
         <DownloaderPanel copy={copy} locale={locale} />
+
+        {locale === 'ru' && (
+          <section aria-label="Коротко" className="mt-5 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
+            <p className="text-sm leading-relaxed text-zinc-300"><strong className="text-white">Коротко:</strong> Чтобы скачать видео с Пинтереста на телефон или ПК, откройте пин, нажмите <strong className="text-white">«Поделиться» → «Скопировать ссылку»</strong>, вставьте URL (<code className="font-mono text-zinc-200">pinterest.com/pin/...</code> или короткую ссылку <code className="font-mono text-zinc-200">pin.it/...</code>) в поле KikPin выше и нажмите <strong className="text-white">«Скачать MP4»</strong>. Файл сохраняется напрямую в исходном HD-качестве без водяных знаков и без установки приложений.</p>
+          </section>
+        )}
 
         {locale === 'en' && (
           <section aria-labelledby="home-quick-guide-heading" className="mt-14 border-t border-white/10 pt-10">
@@ -305,7 +390,7 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
           </section>
         )}
 
-        <section aria-label={locale === 'ar' ? 'موثّق ومتاح على' : 'Verified and listed on'} className="mt-10 border-y border-white/10 py-5">
+        <section aria-label={locale === 'ar' ? 'موثّق ومتاح على' : locale === 'ru' ? labels.verified : 'Verified and listed on'} className="mt-10 border-y border-white/10 py-5">
           <h2 className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">{labels.verified}</h2>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             {[
@@ -316,7 +401,7 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
             ].map((listing) => (
               <a key={listing.label} href={listing.href} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-10 items-center rounded-lg border border-white/[0.08] bg-white/[0.025] px-4 py-2 text-xs font-semibold text-zinc-400 transition-colors hover:border-white/20 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
                 <span className={`grayscale transition-[filter,color] ${listing.accent}`}>{listing.label}</span>
-                <span className="sr-only">{locale === 'ar' ? ' (يفتح في علامة تبويب جديدة)' : ' (opens in a new tab)'}</span>
+                <span className="sr-only">{locale === 'ar' ? ' (يفتح في علامة تبويب جديدة)' : locale === 'ru' ? ' (открывается в новой вкладке)' : ' (opens in a new tab)'}</span>
               </a>
             ))}
           </div>
@@ -330,19 +415,97 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
           </div>
         </section>
 
-        <section className="mt-14"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">KikPin</p><h2 className="mt-2 text-2xl font-bold text-white">{copy.whyTitle}</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">{copy.whyText}</p></div><ul className="mt-5 grid gap-3 md:grid-cols-3">{homepageFeatures.map(([feature, description]) => <li key={feature} className="rounded-xl border border-white/[0.08] bg-[#141418] p-5"><Check aria-hidden="true" className="size-5 text-zinc-400" /><h3 className="mt-3 text-sm font-semibold text-white">{feature}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p></li>)}</ul><div className="mt-6 overflow-x-auto rounded-2xl border border-white/10"><h3 className="mb-2 px-4 pt-4 text-lg font-semibold text-white">{labels.compare}</h3><table className="w-full min-w-[560px] text-left text-sm"><caption className="sr-only">{labels.columns.join(' · ')}</caption><thead className="bg-[#141418] text-xs uppercase tracking-wide text-zinc-400"><tr>{labels.columns.map((column, index) => <th key={column} scope="col" className={`px-4 py-3 ${index === 1 ? 'text-white' : ''}`}>{column}</th>)}</tr></thead><tbody className="divide-y divide-white/10">{labels.rows.map(([label, kikpin, typical]) => <tr key={label}><th scope="row" className="px-4 py-3 font-medium text-white">{label}</th><td className="px-4 py-3 text-zinc-300">{kikpin}</td><td className="px-4 py-3 text-zinc-500">{typical}</td></tr>)}</tbody></table></div></section>
+        <section className="mt-14"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">KikPin</p><h2 className="mt-2 text-2xl font-bold text-white">{copy.whyTitle}</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">{copy.whyText}</p></div><ul className={`mt-5 grid gap-3 ${locale === 'ru' ? 'sm:grid-cols-2' : 'md:grid-cols-3'}`}>{homepageFeatures.map(([feature, description]) => <li key={feature} className="rounded-xl border border-white/[0.08] bg-[#141418] p-5"><Check aria-hidden="true" className="size-5 text-zinc-400" /><h3 className="mt-3 text-sm font-semibold text-white">{feature}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p></li>)}</ul><div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">{locale === 'ru' ? <h2 className="mb-2 px-4 pt-4 text-lg font-semibold text-white">{labels.compare}</h2> : <h3 className="mb-2 px-4 pt-4 text-lg font-semibold text-white">{labels.compare}</h3>}<table className="w-full min-w-[560px] text-left text-sm"><caption className="sr-only">{labels.columns.join(' · ')}</caption><thead className="bg-[#141418] text-xs uppercase tracking-wide text-zinc-400"><tr>{labels.columns.map((column, index) => <th key={column} scope="col" className={`px-4 py-3 ${index === 1 ? 'text-white' : ''}`}>{column}</th>)}</tr></thead><tbody className="divide-y divide-white/10">{labels.rows.map(([label, kikpin, typical]) => <tr key={label}><th scope="row" className="px-4 py-3 font-medium text-white">{label}</th><td className="px-4 py-3 text-zinc-300">{kikpin}</td><td className="px-4 py-3 text-zinc-500">{typical}</td></tr>)}</tbody></table></div></section>
 
-        <section className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.devicesTitle}</h2><div className="mt-5 grid gap-3 md:grid-cols-3">{[['android', copy.android, copy.deviceAndroid], ['ios', copy.ios, copy.deviceIos], ['desktop', copy.desktop, copy.deviceDesktop]].map(([id, title, body]) => <article key={id} className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{body}</p></article>)}</div><p className="mt-4 text-xs leading-relaxed text-zinc-500">{copy.nativeDownloadNote}</p></section>
+        {locale !== 'ru' && <section className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.devicesTitle}</h2><div className="mt-5 grid gap-3 md:grid-cols-3">{[['android', copy.android, copy.deviceAndroid], ['ios', copy.ios, copy.deviceIos], ['desktop', copy.desktop, copy.deviceDesktop]].map(([id, title, body]) => <article key={id} className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{body}</p></article>)}</div><p className="mt-4 text-xs leading-relaxed text-zinc-500">{copy.nativeDownloadNote}</p></section>}
+
+        {locale === 'ru' && copy.deviceGuideTitle && (
+          <section aria-labelledby="ru-device-guide-heading" className="mt-14">
+            <h2 id="ru-device-guide-heading" className="text-2xl font-bold text-white">{copy.deviceGuideTitle}</h2>
+            <div className="mt-5 grid gap-3 md:grid-cols-3">
+              {copy.deviceGuides.map((guide) => (
+                <article key={guide.title} className="rounded-xl border border-white/10 bg-[#141418] p-5">
+                  <h3 className="font-semibold text-white">{guide.title}</h3>
+                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-zinc-400">
+                    {guide.steps.map((step) => <li key={step}>{step}</li>)}
+                  </ol>
+                  {guide.hint && <p className="mt-3 text-xs leading-relaxed text-zinc-500"><em>{guide.hint}</em></p>}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         {locale !== 'ar' && copy.howToTitle && <section aria-labelledby="localized-how-to-heading" className="mt-14"><h2 id="localized-how-to-heading" className="text-2xl font-bold text-white">{copy.howToTitle}</h2><ol className="mt-5 grid gap-3 md:grid-cols-3">{copy.howToSteps.map((step) => <li key={step.title} className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="font-semibold text-white">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{step.description}</p></li>)}</ol></section>}
 
-        <section className="mt-14 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7"><h2 className="text-2xl font-bold text-white">{copy.formatsTitle}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{copy.formats.map((format) => <li key={format} className="flex items-center gap-3 rounded-xl border border-white/5 bg-black/20 p-4 text-sm text-zinc-300"><Check aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />{format}</li>)}</ul><a href={locale === 'ar' ? '/ar/pinterest-image-downloader' : '/supported-urls'} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-zinc-400">{labels.supported} <ArrowRight aria-hidden="true" className="size-4" /></a><QuickLinks aria-label={locale === 'ar' ? 'استكشف صفحات KikPin' : 'Explore KikPin pages'} className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm"><a href={quickLinkHrefs[0]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[0]}</a><a href={quickLinkHrefs[1]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[1]}</a><a href={quickLinkHrefs[2]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[2]}</a><a href={quickLinkHrefs[3]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[3]}</a></QuickLinks></section>
+        {locale !== 'ru' && <section className="mt-14 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7"><h2 className="text-2xl font-bold text-white">{copy.formatsTitle}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{copy.formats.map((format) => <li key={format} className="flex items-center gap-3 rounded-xl border border-white/5 bg-black/20 p-4 text-sm text-zinc-300"><Check aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />{format}</li>)}</ul><a href={locale === 'ar' ? '/ar/pinterest-image-downloader' : '/supported-urls'} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-zinc-400">{labels.supported} <ArrowRight aria-hidden="true" className="size-4" /></a><QuickLinks aria-label={locale === 'ar' ? 'استكشف صفحات KikPin' : 'Explore KikPin pages'} className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm"><a href={quickLinkHrefs[0]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[0]}</a><a href={quickLinkHrefs[1]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[1]}</a><a href={quickLinkHrefs[2]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[2]}</a><a href={quickLinkHrefs[3]} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{quickLinks[3]}</a></QuickLinks></section>}
+
+        {locale === 'ru' && (
+          <>
+            <section aria-labelledby="ru-formats-heading" className="mt-14 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7">
+              <h2 id="ru-formats-heading" className="text-2xl font-bold text-white">{copy.formatsTableTitle}</h2>
+              <div className="mt-5 overflow-x-auto rounded-xl border border-white/10">
+                <table className="w-full min-w-[720px] text-left text-sm">
+                  <caption className="sr-only">{copy.formatsTableTitle}</caption>
+                  <thead className="bg-white/[0.04] text-xs uppercase tracking-wide text-zinc-400">
+                    <tr>{copy.formatHeaders.map((header) => <th key={header} scope="col" className="px-4 py-3">{header}</th>)}</tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/10 text-zinc-300">
+                    {copy.formatsTable.map(([type, example, formats, feature]) => (
+                      <tr key={type}>
+                        <th scope="row" className="px-4 py-3 font-medium text-white">{type}</th>
+                        <td className="px-4 py-3 font-mono text-xs">{example}</td>
+                        <td className="px-4 py-3">{formats}</td>
+                        <td className="px-4 py-3 text-zinc-400">{feature}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <section aria-labelledby="ru-tools-links-heading" className="mt-10 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7">
+              <h2 id="ru-tools-links-heading" className="text-2xl font-bold text-white">{copy.toolsLinksTitle}</h2>
+              <nav aria-label={copy.toolsLinksTitle} className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+                {copy.toolsLinks.map(([label, href]) => (
+                  <a key={href} href={href} className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">{label}</a>
+                ))}
+              </nav>
+            </section>
+          </>
+        )}
 
         {locale === 'en' && <FormatBenchmarkTable />}
 
-        <section className="mt-14"><div className="flex flex-wrap items-end justify-between gap-4"><h2 className="text-2xl font-bold text-white">{copy.blogTitle}</h2><div className="flex flex-wrap items-center gap-4"><a href={isArabic ? '/ar/blog' : '/blog'} className="text-sm font-semibold text-zinc-300 hover:text-white">{copy.blogLink} <ArrowRight aria-hidden="true" className="ms-1 inline size-4 rotate-180" /></a>{isArabic && <a href="/ar/guides" className="text-sm font-semibold text-zinc-300 hover:text-white">الأدلة خطوة بخطوة</a>}</div></div><div className="mt-5 grid gap-3 md:grid-cols-3">{blogCards.map((guide) => <a key={guide.href || guide.routePath || guide.slug} href={guide.href || guide.routePath || `/blog/${guide.slug}`} className="overflow-hidden rounded-xl border border-white/10 bg-[#141418] transition-colors hover:border-[#E60023]/40">{!isArabic && <img src={guide.image || `/images/blog/${guide.slug}.svg`} alt={guide.coverAlt || guide.title} width="1200" height="675" loading="lazy" decoding="async" className="aspect-video w-full border-b border-white/10 object-cover"/>}<div className="p-5"><p className="text-xs font-semibold text-zinc-400">{guide.category} · {guide.readTime}{guide.english && <span className="ml-1 text-zinc-500">(EN)</span>}</p><h3 className="mt-3 text-base font-bold leading-snug text-white">{guide.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">{guide.excerpt}</p><p className="mt-3 text-xs text-zinc-500">{guide.date}</p></div></a>)}</div></section>
+        {showBlogCards && <section className="mt-14"><div className="flex flex-wrap items-end justify-between gap-4"><h2 className="text-2xl font-bold text-white">{copy.blogTitle}</h2><div className="flex flex-wrap items-center gap-4"><a href={isArabic ? '/ar/blog' : '/blog'} className="text-sm font-semibold text-zinc-300 hover:text-white">{copy.blogLink} <ArrowRight aria-hidden="true" className="ms-1 inline size-4 rotate-180" /></a>{isArabic && <a href="/ar/guides" className="text-sm font-semibold text-zinc-300 hover:text-white">الأدلة خطوة بخطوة</a>}</div></div><div className="mt-5 grid gap-3 md:grid-cols-3">{blogCards.map((guide) => <a key={guide.href || guide.routePath || guide.slug} href={guide.href || guide.routePath || `/blog/${guide.slug}`} className="overflow-hidden rounded-xl border border-white/10 bg-[#141418] transition-colors hover:border-[#E60023]/40">{!isArabic && <img src={guide.image || `/images/blog/${guide.slug}.svg`} alt={guide.coverAlt || guide.title} width="1200" height="675" loading="lazy" decoding="async" className="aspect-video w-full border-b border-white/10 object-cover"/>}<div className="p-5"><p className="text-xs font-semibold text-zinc-400">{guide.category} · {guide.readTime}{guide.english && <span className="ml-1 text-zinc-500">(EN)</span>}</p><h3 className="mt-3 text-base font-bold leading-snug text-white">{guide.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">{guide.excerpt}</p><p className="mt-3 text-xs text-zinc-500">{guide.date}</p></div></a>)}</div></section>}
 
-        {locale !== 'es' && <section id="faq" className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.faqTitle}</h2><div className="mt-5 divide-y divide-white/10 border-y border-white/10">{copy.faqs.map(([question, answer]) => <details key={question} className="group py-4"><summary className="cursor-pointer list-none text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">{withLtrTokens(question)}<span className="float-right text-zinc-400 group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{withLtrTokens(answer)}</p></details>)}</div></section>}
+        {locale !== 'es' && locale !== 'ru' && <section id="faq" className="mt-14"><h2 className="text-2xl font-bold text-white">{copy.faqTitle}</h2><div className="mt-5 divide-y divide-white/10 border-y border-white/10">{copy.faqs.map(([question, answer]) => <details key={question} className="group py-4"><summary className="cursor-pointer list-none text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">{withLtrTokens(question)}<span className="float-right text-zinc-400 group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{withLtrTokens(answer)}</p></details>)}</div></section>}
+
+        {locale === 'ru' && (
+          <>
+            <section aria-labelledby="ru-troubleshooting-heading" className="mt-14">
+              <h2 id="ru-troubleshooting-heading" className="text-2xl font-bold text-white">{copy.troubleshootingTitle}</h2>
+              <div className="mt-5 grid gap-4 md:grid-cols-2">
+                {copy.troubleshooting.map(([question, answer]) => (
+                  <article key={question} className="rounded-xl border border-white/10 bg-[#141418] p-5">
+                    <h3 className="text-sm font-semibold text-white">{question}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">{answer}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+            <section id="faq" className="mt-14">
+              <h2 className="text-2xl font-bold text-white">{copy.faqTitle}</h2>
+              <div className="mt-5 divide-y divide-white/10 border-y border-white/10">
+                {copy.faqs.map(([question, answer]) => (
+                  <article key={question} className="py-4">
+                    <h3 className="text-sm font-semibold text-white">{question}</h3>
+                    <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">{answer}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
       </main>
 
       <SiteFooter locale={locale} />

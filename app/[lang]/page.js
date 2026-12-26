@@ -19,9 +19,26 @@ export async function generateMetadata({ params }) {
   const copy = getLocaleCopy(lang);
   if (!copy || lang === 'en') return {};
   const isSpanish = lang === 'es';
+  const isRussian = lang === 'ru';
   return {
     title: copy.title,
     description: copy.description,
+    ...(isRussian ? {
+      robots: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+          'max-video-preview': -1,
+        },
+      },
+    } : {}),
     alternates: { canonical: `${siteUrl}/${lang}`, languages: hreflangs },
     openGraph: {
       title: copy.title,
@@ -29,13 +46,14 @@ export async function generateMetadata({ params }) {
       url: `${siteUrl}/${lang}`,
       siteName: 'KikPin',
       type: 'website',
-      ...(isSpanish ? { images: [{ url: `${siteUrl}/icon.png`, width: 96, height: 96, alt: 'KikPin' }] } : {}),
+      ...(isRussian ? { locale: 'ru_RU' } : {}),
+      ...(isSpanish || isRussian ? { images: [{ url: `${siteUrl}/icon.png`, width: 96, height: 96, alt: 'KikPin' }] } : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title: copy.title,
       description: copy.description,
-      ...(isSpanish ? { images: [`${siteUrl}/icon.png`] } : {}),
+      ...(isSpanish || isRussian ? { images: [`${siteUrl}/icon.png`] } : {}),
     },
   };
 }
