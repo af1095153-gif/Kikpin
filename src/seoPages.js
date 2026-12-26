@@ -6,11 +6,11 @@ export const seoPages = {
     pathname: '/pinterest-video-downloader',
     title: 'Pinterest Video Downloader – HD MP4, No Watermark | KikPin',
     description:
-      'Download Pinterest videos, Reels, and Idea Pins online from a link in original HD MP4 with no watermark or fake 4K upscaling. Free, fast, no login.',
+      'Download Pinterest videos, Reels & Idea Pins online from a link in original HD MP4 with no watermark or fake 4K upscaling. Free, ad-free, no login.',
     h1: 'Pinterest Video Downloader – HD MP4, No Watermark',
     eyebrow: 'MP4 · HD · Public Reels',
     lead:
-      'Download public Pinterest videos and reels as MP4 files in the highest source quality Pinterest provides. Paste a standard Pin URL or pin.it shortcut and save it on Android, iPhone, Windows, or Mac.',
+      'Download Pinterest videos, Reels, and Idea Pins from a public link in original HD MP4. KikPin saves the source quality Pinterest provides—such as 720p or 1080p—with no watermark, no login, and no fake 2K or 4K upscaling.',
     sectionTitle: 'Download Pinterest videos in original HD',
     sectionIntro:
       'Use KikPin for public video Pins, short-form reels, and clips shared on Pinterest.',
@@ -39,7 +39,7 @@ export const seoPages = {
     h1: 'Pinterest Image & Photo Downloader',
     eyebrow: 'Original Resolution · Photos · Carousels',
     lead:
-      'Save public Pinterest images and carousel slides in the highest resolution Pinterest provides. Paste a Pin link or pin.it shortcut to preview and download JPG or PNG files.',
+      'KikPin is a free Pinterest photo and image downloader. Paste a public Pin link to save photos and carousel slides in the original full resolution Pinterest provides—JPG, PNG, or WebP—with no login, no watermark, and no re-encoding.',
     sectionTitle: 'Save Pinterest photos at source resolution',
     sectionIntro:
       'KikPin resolves the largest image available for public Pins instead of saving only a small preview.',
@@ -78,11 +78,11 @@ export const seoPages = {
     pathname: '/pinterest-gif-downloader',
     title: 'Pinterest GIF Downloader – Save Original GIF or MP4 | KikPin',
     description:
-      'Download animated GIFs from Pinterest online in original quality as .GIF or MP4. Free, instant, no login, and no watermark—works on phone and PC.',
+      'Download animated GIFs from Pinterest online in original quality as .GIF or MP4. Free, instant, no login, and no watermark—works on phones and PC.',
     h1: 'Pinterest GIF Downloader',
     eyebrow: 'Animated GIFs · Original Quality',
     lead:
-      'Save public animated Pinterest GIFs in the original quality available. Paste a Pinterest or pin.it link and use KikPin in any modern browser—no login or watermark.',
+      'Use KikPin to download animated GIFs from Pinterest in the original source quality. Paste a public Pin link to save the available .GIF or MP4 file with no login and no watermark. It works on phone and PC.',
     sectionTitle: 'Save animated Pinterest GIFs',
     sectionIntro:
       'KikPin finds the media Pinterest makes available for a public Pin and provides a direct download.',
@@ -223,7 +223,7 @@ export const seoPages = {
     pathname: '/how-to-download-pinterest-videos',
     title: 'How to Download Pinterest Videos (Phone, PC & App) | KikPin',
     description:
-      'Learn how to download videos from the Pinterest app on Android, iPhone, and PC in HD MP4 with no watermark. Includes quick steps, tool box, and video.',
+      'Learn how to download videos from the Pinterest app on Android, iPhone, and PC in HD MP4 with no watermark. Free online tool, device steps, and fixes.',
     h1: 'How to Download Pinterest Videos on Any Device',
     eyebrow: 'iPhone · Android · PC/Desktop',
     lead:

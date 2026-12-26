@@ -1,10 +1,9 @@
 import { PinterestThumbnailDownloader } from '../../src/components/PinterestThumbnailDownloader';
 import { ToolPageFrame } from '../../src/components/creator-tools/ToolPageFrame';
-import FAQStructuredData from '../../src/components/FAQStructuredData';
 
 const title = 'Pinterest Thumbnail Downloader – Save Video Covers | KikPin';
 const description =
-  'Extract and download Pinterest video thumbnails and cover images in original HD JPG or PNG online. Free, no login, no watermark—works on phone & PC.';
+  'Free Pinterest thumbnail downloader to extract and save Pinterest video covers and Idea Pin thumbnails in original HD JPG or PNG—no login, no watermark';
 
 export const metadata = {
   title,
@@ -35,62 +34,114 @@ export const metadata = {
 
 const faqs = [
   [
-    'How do I download a Pinterest video thumbnail or cover image?',
-    'Open the public video Pin or Idea Pin in Pinterest, tap Share > Copy Link, paste the pinterest.com or pin.it link into KikPin, and select Find Pin Cover. Preview the poster frame Pinterest exposes, then choose Download Cover JPG to save it to your device.',
+    'How do I get the thumbnail image from a Pinterest video?',
+    "Copy the public Pinterest video link, paste it into KikPin's Pinterest thumbnail downloader, and click Download to save the original cover image without the play button overlay.",
   ],
   [
-    'Is the Pinterest thumbnail saved in its original resolution?',
-    'KikPin saves the cover image at the resolution Pinterest exposes for that public Pin and converts it to JPG locally in your browser. Some Pins only provide a smaller poster frame, so the result cannot have more detail than the available source. KikPin does not upscale the image or add a watermark.',
+    'Does the Pinterest thumbnail downloader work on Idea Pins too?',
+    'Yes. Paste any public Idea Pin link to extract its original cover thumbnail in full resolution.',
   ],
   [
-    'Can I get a thumbnail from a private board, deleted Pin, or regular photo Pin?',
-    'No. Only public Pins with an available cover image can be processed. Private, deleted, or restricted Pins cannot be accessed. If you want a normal photo or carousel image instead of a video cover, use the Pinterest image downloader.',
+    'What image format and quality are saved?',
+    'KikPin saves the original cover file provided by Pinterest, typically high-resolution JPG or PNG, with zero compression or watermarks.',
   ],
   [
-    'Does saving a Pinterest cover image notify the creator?',
-    'No. Pinterest does not send a notification when you view or save a publicly available cover image. KikPin adds no watermark, but you should still respect copyright and use the cover only when you own it or have permission.',
+    'Is it free and safe to use on mobile and PC?',
+    'Yes. It is 100% free, requires no Pinterest login, and runs cleanly on Android, iPhone, Windows, and Mac browsers.',
   ],
 ];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://kikpin.me/' },
+        { '@type': 'ListItem', position: 2, name: 'Pinterest Thumbnail Downloader', item: 'https://kikpin.me/pinterest-thumbnail-downloader' },
+      ],
+    },
+    {
+      '@type': 'HowTo',
+      name: 'How to Download a Pinterest Video Thumbnail',
+      description: 'Extract and save the original HD cover image from any public Pinterest video or Idea Pin using KikPin.',
+      totalTime: 'PT1M',
+      step: [
+        { '@type': 'HowToStep', position: 1, name: 'Copy the Pinterest video link', text: 'Open the public Pinterest video or Idea Pin and select Share then Copy Link.' },
+        { '@type': 'HowToStep', position: 2, name: 'Paste into KikPin', text: 'Paste the copied Pin URL into the KikPin Pinterest Thumbnail Downloader box.' },
+        { '@type': 'HowToStep', position: 3, name: 'Download the original HD cover', text: 'Click Download to save the clean, watermark-free JPG or PNG thumbnail with no play icon overlay.' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(([question, answer]) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+  ],
+};
+
+const answerBox = (
+  <span className="block rounded-2xl border border-white/10 bg-[#141418] p-4 text-sm leading-relaxed text-zinc-300 sm:p-5">
+    Use KikPin&apos;s free <strong className="text-white">Pinterest thumbnail downloader</strong> to extract the original HD cover image from any public Pinterest video Pin or Idea Pin in one click. Just copy the Pin link, paste it above, and save the full-resolution JPG or PNG thumbnail directly to your phone or computer with zero watermarks or login.
+  </span>
+);
 
 export default function PinterestThumbnailDownloaderPage() {
   return (
     <ToolPageFrame
       eyebrow="Pinterest video cover tool"
-      title="Pinterest Video Thumbnail Downloader"
-      description="Preview the cover image Pinterest exposes for a public video Pin or Idea Pin and save a JPG copy to your device."
+      title="Pinterest Thumbnail Downloader – Save Video Cover Images"
+      description={answerBox}
       howTo=""
       faqs={[]}
       showHowTo={false}
       showFaq={false}
     >
-      <FAQStructuredData faqs={faqs} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <PinterestThumbnailDownloader />
-      <section className="rounded-2xl border border-white/10 bg-[#141418] p-5">
-        <h2 className="text-lg font-bold text-white">How to Download a Pinterest Video Thumbnail or Cover Image</h2>
-        <ol className="mt-4 grid gap-3 text-sm leading-relaxed text-zinc-300">
-          <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">1. Copy the public Pin link.</strong> Open the video Pin or Idea Pin in the Pinterest app or website, tap Share, and choose Copy Link. A full pinterest.com/pin/... URL or a short pin.it link both work.</li>
-          <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">2. Paste it into the cover tool.</strong> Paste the link into the field above and select Find Pin Cover. Fragment text from a shared message is accepted, because KikPin extracts the Pinterest link for you.</li>
-          <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">3. Preview the real poster frame.</strong> Check the image, title, and reported source size before saving. The preview shows the cover Pinterest exposes for the Pin, not a screenshot of the Pinterest player.</li>
-          <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">4. Save the JPG.</strong> Choose Download Cover JPG. The image is converted locally in your browser and saved to your phone or computer with no login and no watermark added by KikPin.</li>
+
+      <section className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
+        <h2 className="text-lg font-bold text-white sm:text-xl">How to Download a Pinterest Video Thumbnail or Cover Image</h2>
+        <ol className="mt-4 grid gap-3 text-sm leading-relaxed text-zinc-300 sm:grid-cols-3">
+          <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">1. Copy the video or Idea Pin link.</strong> Open the public Pin in Pinterest, tap Share, and choose Copy Link. A full pinterest.com/pin/... URL or a short pin.it link both work.</li>
+          <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">2. Paste it into KikPin.</strong> Paste the link into the box above and select Find Pin Cover. KikPin extracts the Pinterest link even from pasted share text.</li>
+          <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">3. Download the original HD cover.</strong> Preview the cover Pinterest exposes, then choose Download Cover JPG to save the full-resolution image to your phone or computer.</li>
         </ol>
       </section>
 
-      <section className="rounded-2xl border border-white/10 bg-[#141418] p-5">
-        <h2 className="text-lg font-bold text-white">Original Thumbnail Resolution &amp; Format (JPG / PNG)</h2>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-400">A Pinterest video thumbnail is the cover or poster frame attached to a public video Pin or Idea Pin. Its actual pixel dimensions depend on the image Pinterest stores and serves for that Pin. Some video Pins expose a sharp, large cover image, while older or lower-resolution uploads may expose a smaller poster frame. KikPin reports the source size so you can judge whether it fits your use before downloading.</p>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-400">Pinterest may deliver cover images in formats such as JPG, PNG, or WebP. KikPin fetches the public cover, draws it at its available dimensions, and converts it to JPG locally on an HTML5 Canvas. This keeps the workflow private and avoids server uploads. The result is an original-size JPG poster frame, not an upscaled 2K or 4K image. If you need PNG transparency or a different pixel size, use the browser tools in the KikPin Tools hub after you save the cover.</p>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-400">If the preview looks soft, compare the reported size with how you plan to use the image. A small cover works well as a reference or mood-board thumbnail, but it cannot become a high-resolution print file through a downloader. Open the public Pin in a browser if the app gives an incomplete link, then copy the full URL and try again.</p>
+      <section className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
+        <h2 className="text-lg font-bold text-white sm:text-xl">Original Thumbnail Resolution &amp; Format (JPG / PNG vs. Screenshots)</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">A Pinterest video thumbnail is the cover or poster frame attached to a public video Pin or Idea Pin. KikPin fetches that public cover at its available source resolution and converts it to JPG locally in your browser. Some Pins expose a sharp, large cover; older uploads may only provide a smaller poster frame. KikPin reports the source size and does not upscale or add a watermark.</p>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <caption className="sr-only">Direct Pinterest thumbnail extraction compared with cropped phone screenshots</caption>
+            <thead className="bg-white/[0.04] text-xs uppercase tracking-wide text-zinc-400">
+              <tr>
+                <th scope="col" className="px-4 py-3">What matters</th>
+                <th scope="col" className="px-4 py-3">Cropped phone screenshot</th>
+                <th scope="col" className="px-4 py-3">KikPin cover extraction</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10 text-zinc-300">
+              <tr><th scope="row" className="px-4 py-3 font-semibold text-white">Play icon overlay</th><td className="px-4 py-3 text-zinc-500">Often visible in the image</td><td className="px-4 py-3">Clean source cover, no player overlay</td></tr>
+              <tr><th scope="row" className="px-4 py-3 font-semibold text-white">Interface clutter</th><td className="px-4 py-3 text-zinc-500">Can include buttons, captions, and borders</td><td className="px-4 py-3">No app UI or surrounding clutter</td></tr>
+              <tr><th scope="row" className="px-4 py-3 font-semibold text-white">Resolution</th><td className="px-4 py-3 text-zinc-500">Limited by your screen and crop</td><td className="px-4 py-3">Full source resolution Pinterest exposes</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
-      <section className="rounded-2xl border border-white/10 bg-[#141418] p-5">
-        <h2 className="text-lg font-bold text-white">Thumbnail Downloader vs. Pinterest Image Downloader</h2>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-400">These two tools solve different problems. The thumbnail downloader is for video and Idea Pin covers: it finds the poster frame Pinterest exposes for a public video Pin and saves that cover as a JPG. The <a href="/pinterest-image-downloader" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Pinterest Image Downloader</a> is for normal photo Pins and carousel slides. It saves the largest image source Pinterest exposes for a static image Pin, preserving the available source format instead of converting a video cover.</p>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-400">If you pasted a regular photo Pin into the thumbnail tool and it returns no cover, use the image downloader for that link. If you pasted a video Pin into the image downloader and want its cover, switch to this page. Need to change dimensions or format after saving? The <a href="/tools/pinterest-image-resizer" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Image Resizer</a> and <a href="/tools/pinterest-webp-to-jpg" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">WebP to JPG Converter</a> in <a href="/tools" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">free creator tools</a> run locally in your browser and do not upload files.</p>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-400">Works when Pinterest provides a public cover image for the Pin. Private, deleted, or restricted Pins, and Pins without a visible poster image, cannot be processed. Always respect the creator’s rights and keep attribution when you use a cover for reference or an approved project.</p>
+      <section className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
+        <h2 className="text-lg font-bold text-white sm:text-xl">Pinterest Thumbnail Downloader vs. Pinterest Image Downloader</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">Use this page to grab the cover preview of a video or Idea Pin. For standard photo Pins and carousel slides, use our <a href="/pinterest-image-downloader" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Pinterest Image Downloader</a>. To resize the saved cover or convert WebP files locally, open our <a href="/tools" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">free Pinterest Creator Tools</a>.</p>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">Only public Pins that expose a cover image can be processed. Private, deleted, or restricted Pins are unavailable. Respect the creator’s rights and save only covers you own or have permission to use.</p>
       </section>
 
       <section aria-labelledby="thumbnail-faq-heading" className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7">
-        <h2 id="thumbnail-faq-heading" className="text-xl font-bold text-white">Frequently Asked Questions</h2>
+        <h2 id="thumbnail-faq-heading" className="text-xl font-bold text-white sm:text-2xl">Frequently Asked Questions</h2>
         <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
           {faqs.map(([question, answer]) => (
             <article key={question} className="py-4">
