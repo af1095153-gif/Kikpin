@@ -18,12 +18,25 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   const copy = getLocaleCopy(lang);
   if (!copy || lang === 'en') return {};
+  const isSpanish = lang === 'es';
   return {
     title: copy.title,
     description: copy.description,
     alternates: { canonical: `${siteUrl}/${lang}`, languages: hreflangs },
-    openGraph: { title: copy.title, description: copy.description, url: `${siteUrl}/${lang}`, siteName: 'KikPin', type: 'website' },
-    twitter: { card: 'summary_large_image', title: copy.title, description: copy.description },
+    openGraph: {
+      title: copy.title,
+      description: copy.description,
+      url: `${siteUrl}/${lang}`,
+      siteName: 'KikPin',
+      type: 'website',
+      ...(isSpanish ? { images: [{ url: `${siteUrl}/icon.png`, width: 96, height: 96, alt: 'KikPin' }] } : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.title,
+      description: copy.description,
+      ...(isSpanish ? { images: [`${siteUrl}/icon.png`] } : {}),
+    },
   };
 }
 

@@ -272,6 +272,13 @@ export default function App({ pathname = '/', locale = 'en' }: { pathname?: stri
             )}
           </p>
 
+          {pathname === '/how-to-download-pinterest-videos' && locale === 'en' && (
+            <div className="mt-5 max-w-3xl rounded-2xl border border-white/10 bg-[#141418] p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#FF7182]">Key takeaways</p>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300">To download videos from Pinterest on Android, iPhone, or PC: open the Pin, tap <strong className="text-white">Share → Copy Link</strong>, paste the URL into <strong className="text-white">KikPin</strong> below, and tap <strong className="text-white">Download HD MP4</strong>. Files save in original HD source quality (no fake 4K) with zero watermarks, zero login, and intact audio whenever the original Pin has sound.</p>
+            </div>
+          )}
+
           <div className="mt-7">
             <UrlExtractorBar
               urlInput={urlInput}

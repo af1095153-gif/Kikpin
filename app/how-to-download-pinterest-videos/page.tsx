@@ -3,7 +3,7 @@ import App from '../../src/App';
 
 const title = 'How to Download Pinterest Videos (Phone, PC & App) | KikPin';
 const description =
-  'Learn how to download videos from the Pinterest app on Android, iPhone, and PC in HD MP4 with no watermark. Includes quick steps, tool box, and video.';
+  'Learn how to download videos from the Pinterest app on Android, iPhone, and PC in HD MP4 with no watermark. Free online tool, device steps, and fixes.';
 
 export const metadata: Metadata = {
   title,

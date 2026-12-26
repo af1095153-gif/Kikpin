@@ -80,22 +80,54 @@ const localizedLabels = {
 
 const spanishFaqs = [
   [
-    "¿Cómo descargar videos de Pinterest sin marca de agua?",
-    "Copia el enlace de un Pin público, pégalo en KikPin y pulsa Extraer contenido. Descarga el MP4 en la calidad HD original que ofrezca Pinterest; KikPin no añade marcas de agua ni inventa 4K."
+    '¿Cómo descargar videos de Pinterest sin marca de agua gratis?',
+    'Copia el enlace del Pin público, pégalo en KikPin y descarga el MP4 en calidad HD original sin marca de agua, sin registro y sin anuncios invasivos.'
   ],
   [
-    "¿Puedo descargar videos de Pinterest en HD desde el celular?",
-    "Sí. En Android, abre KikPin en Chrome y guarda el archivo en Descargas o Galería. En iPhone, descarga en Safari y usa Archivos > Descargas > Compartir > Guardar video para pasarlo a Fotos."
+    '¿Sirve para descargar videos desde la app de Pinterest en celular?',
+    'Sí. Usa Compartir y Copiar enlace dentro de la app de Pinterest en Android o iPhone y pégalo en kikpin.me/es desde tu navegador.'
   ],
   [
-    "¿Necesito instalar una aplicación o registrarme?",
-    "No. KikPin funciona en el navegador, es gratis y no pide cuenta ni inicio de sesión. Solo se procesan Pins públicos que Pinterest permite descargar."
+    '¿Qué formatos soportan las descargas de Pinterest en KikPin?',
+    'Puedes guardar videos y Reels en MP4 HD, fotos en JPG o PNG en tamaño original y GIFs animados sin marca de agua.'
   ],
   [
-    "¿Se pueden descargar Pins privados o de tableros privados?",
-    "No. KikPin solo puede procesar Pins públicos. Los Pins privados, eliminados o restringidos no están disponibles."
+    '¿Es seguro descargar en Pinterest online con KikPin?',
+    'Sí, no necesitas iniciar sesión con tu cuenta de Pinterest ni instalar aplicaciones externas.'
   ]
 ];
+
+const spanishStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'KikPin', item: 'https://kikpin.me/' },
+        { '@type': 'ListItem', position: 2, name: 'Descargar Videos de Pinterest', item: 'https://kikpin.me/es' },
+      ],
+    },
+    {
+      '@type': 'HowTo',
+      name: 'Cómo descargar videos de Pinterest sin marca de agua',
+      description: 'Guía rápida en 3 pasos para descargar videos desde la app de Pinterest online en HD MP4 gratis con KikPin.',
+      totalTime: 'PT1M',
+      step: [
+        { '@type': 'HowToStep', position: 1, name: 'Copia el enlace en la app de Pinterest', text: 'Abre la app o web de Pinterest, selecciona el video y toca Compartir y Copiar enlace.' },
+        { '@type': 'HowToStep', position: 2, name: 'Pega el enlace en KikPin', text: 'Pega la URL copiada en el descargador de Pinterest online de kikpin.me/es.' },
+        { '@type': 'HowToStep', position: 3, name: 'Descarga el video en HD MP4', text: 'Pulsa Descargar para guardar el video sin marca de agua directamente en tu galería o carpeta de descargas.' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: spanishFaqs.map(([name, text]) => ({
+        '@type': 'Question',
+        name,
+        acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    },
+  ],
+};
 
 function withLtrTokens(text) {
   if (typeof text !== 'string') return text;
@@ -164,7 +196,11 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
 
   return (
     <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-[#0B0B0E] text-[#F4F4F6]">
-      <FAQStructuredData faqs={locale === 'es' ? spanishFaqs : copy.faqs} />
+      {locale === 'es' ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(spanishStructuredData).replace(/</g, '\\u003c') }} />
+      ) : (
+        <FAQStructuredData faqs={copy.faqs} />
+      )}
       <Header locale={locale} actionLabel={copy.paste} />
 
       {locale === 'hi' && (
@@ -176,26 +212,56 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
       <main className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
         <DownloaderPanel copy={copy} locale={locale} />
 
+        {locale === 'en' && (
+          <section aria-labelledby="home-quick-guide-heading" className="mt-14 border-t border-white/10 pt-10">
+            <h2 id="home-quick-guide-heading" className="text-2xl font-bold text-white">How to Download From Pinterest in 3 Steps</h2>
+            <ol className="mt-5 grid gap-3 md:grid-cols-3">
+              <li className="rounded-xl border border-white/10 bg-[#141418] p-5"><span className="flex size-8 items-center justify-center rounded-full bg-[#E60023]/15 text-sm font-bold text-[#FF7182]">1</span><p className="mt-3 text-sm leading-relaxed text-zinc-300"><strong className="text-white">Copy the Pinterest Pin link.</strong> Open the public Pin in the app or on the web and tap Share → Copy Link.</p></li>
+              <li className="rounded-xl border border-white/10 bg-[#141418] p-5"><span className="flex size-8 items-center justify-center rounded-full bg-[#E60023]/15 text-sm font-bold text-[#FF7182]">2</span><p className="mt-3 text-sm leading-relaxed text-zinc-300"><strong className="text-white">Paste into KikPin&apos;s Pinterest downloader.</strong> Paste the pinterest.com or pin.it link into the box above and select Extract Media.</p></li>
+              <li className="rounded-xl border border-white/10 bg-[#141418] p-5"><span className="flex size-8 items-center justify-center rounded-full bg-[#E60023]/15 text-sm font-bold text-[#FF7182]">3</span><p className="mt-3 text-sm leading-relaxed text-zinc-300"><strong className="text-white">Download original HD MP4, photo, or GIF with no watermark.</strong> Save the source quality Pinterest provides, with no login and no added watermark.</p></li>
+            </ol>
+            <nav aria-label="Pinterest downloaders and guides" className="mt-7 rounded-2xl border border-white/10 bg-[#141418] p-5">
+              <p className="text-sm font-semibold text-white">Explore KikPin downloaders and guides</p>
+              <ul className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                <li><a href="/pinterest-video-downloader" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Pinterest Video Downloader</a></li>
+                <li><a href="/pinterest-image-downloader" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Pinterest Image &amp; Photo Downloader</a></li>
+                <li><a href="/pinterest-gif-downloader" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Pinterest GIF Downloader</a></li>
+                <li><a href="/pinterest-thumbnail-downloader" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Pinterest thumbnail downloader</a></li>
+                <li><a href="/how-to-download-pinterest-videos" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">How to Download Pinterest Videos (All Devices)</a></li>
+                <li><a href="/tools" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">9 Free Pinterest Creator Tools</a></li>
+              </ul>
+            </nav>
+          </section>
+        )}
+
         {locale === 'es' && (
           <>
-            <section aria-labelledby="es-hd-heading" className="mt-14">
-              <h2 id="es-hd-heading" className="text-2xl font-bold text-white">Descargar Videos de Pinterest Sin Marca de Agua (HD Original)</h2>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">KikPin guarda el archivo MP4 en la calidad HD original que Pinterest entrega para cada Pin público, por ejemplo 720p o 1080p. No añadimos marcas de agua ni ampliamos artificialmente la resolución a 2K o 4K.</p>
-            </section>
-            <section aria-labelledby="es-online-heading" className="mt-10">
-              <h2 id="es-online-heading" className="text-2xl font-bold text-white">Descargador de Pinterest Online Gratis (Sin Instalar Nada)</h2>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">Funciona en el navegador de tu celular o computadora, sin instalaciones, cuentas ni anuncios emergentes. Pega un enlace pinterest.com o pin.it, revisa la vista previa y descarga el archivo disponible.</p>
-            </section>
-            <section aria-labelledby="es-app-heading" className="mt-10">
-              <h2 id="es-app-heading" className="text-2xl font-bold text-white">Cómo Descargar Videos Desde la App de Pinterest (Android y iPhone)</h2>
+            <section aria-labelledby="es-app-heading" className="mt-14">
+              <h2 id="es-app-heading" className="text-2xl font-bold text-white">Cómo Descargar Videos desde la App de Pinterest (Android y iPhone)</h2>
               <ol className="mt-5 grid gap-3 md:grid-cols-3">
-                {['Abre el Pin público en la app de Pinterest y pulsa Compartir > Copiar enlace.', 'Abre kikpin.me en Chrome (Android) o Safari (iPhone), pega el enlace y pulsa Extraer contenido.', 'Elige el video y descárgalo. En Android revisa Descargas o Galería; en iPhone abre Archivos > Descargas y usa Compartir > Guardar video para llevarlo a Fotos.'].map((text, index) => (
+                {['Abre la app de Pinterest, busca los videos de Pinterest para descargar y toca Compartir → Copiar enlace.', 'Pega el enlace (pinterest.com o pin.it) en el cuadro de KikPin arriba.', 'Toca Descargar MP4 HD para guardar el archivo en tu galería (Android: carpeta Descargas/Galería; iPhone: Safari Descargas → Guardar video).'].map((text, index) => (
                   <li key={text} className="rounded-xl border border-white/10 bg-[#141418] p-5"><span className="flex size-8 items-center justify-center rounded-full bg-[#E60023]/15 text-sm font-bold text-[#FF7182]">{index + 1}</span><p className="mt-3 text-sm leading-relaxed text-zinc-400">{text}</p></li>
                 ))}
               </ol>
             </section>
+            <section aria-labelledby="es-hd-heading" className="mt-10">
+              <h2 id="es-hd-heading" className="text-2xl font-bold text-white">Descargar Videos de Pinterest Sin Marca de Agua (Calidad HD Original)</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">KikPin extrae el archivo MP4 en la calidad HD original más alta que Pinterest ofrece para cada Pin público, por ejemplo 720p o 1080p. No añadimos marcas de agua ni ampliamos artificialmente la resolución a 2K o 4K.</p>
+            </section>
+            <section aria-labelledby="es-online-heading" className="mt-10">
+              <h2 id="es-online-heading" className="text-2xl font-bold text-white">Descargas de Pinterest Online Gratis: Videos, Fotos, Reels y GIFs</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">Encuentra videos para descargar de Pinterest y guarda también imágenes en tamaño original, carruseles, Reels y GIFs online en cualquier navegador sin instalar nada.</p>
+            </section>
+            <section aria-labelledby="es-issues-heading" className="mt-10">
+              <h2 id="es-issues-heading" className="text-2xl font-bold text-white">Problemas Comunes al Descargar en Pinterest y Cómo Solucionarlos</h2>
+              <div className="mt-5 grid gap-4 md:grid-cols-3">
+                <article className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="text-sm font-semibold text-white">El video es de un tablero privado o secreto</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">Solo se descargan Pines públicos por privacidad. Los tableros privados o secretos y los Pines restringidos no se pueden procesar.</p></article>
+                <article className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="text-sm font-semibold text-white">El video descargado no tiene audio</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">KikPin conserva el audio original siempre que el video de Pinterest lo incluya; si el creador lo subió sin sonido, el MP4 también será silencioso.</p></article>
+                <article className="rounded-xl border border-white/10 bg-[#141418] p-5"><h3 className="text-sm font-semibold text-white">No aparece en la galería de iPhone</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">Abre Safari → ícono de descargas → Compartir → Guardar video para mover el archivo a Fotos.</p></article>
+              </div>
+            </section>
             <section aria-labelledby="es-faq-heading" className="mt-14">
-              <h2 id="es-faq-heading" className="text-2xl font-bold text-white">Preguntas Frecuentes</h2>
+              <h2 id="es-faq-heading" className="text-2xl font-bold text-white">Preguntas Frecuentes sobre Descargar en Pinterest</h2>
               <div className="mt-5 divide-y divide-white/10 border-y border-white/10">
                 {spanishFaqs.map(([question, answer]) => (
                   <article key={question} className="py-4"><h3 className="text-sm font-semibold text-white">{question}</h3><p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">{answer}</p></article>

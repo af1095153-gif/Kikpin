@@ -3,7 +3,7 @@ import App from '../../src/App';
 
 const title = 'Pinterest Video Downloader – HD MP4, No Watermark | KikPin';
 const description =
-  'Download Pinterest videos, Reels, and Idea Pins online from a link in original HD MP4 with no watermark or fake 4K upscaling. Free, fast, no login.';
+  'Download Pinterest videos, Reels & Idea Pins online from a link in original HD MP4 with no watermark or fake 4K upscaling. Free, ad-free, no login.';
 
 export const metadata: Metadata = {
   title,

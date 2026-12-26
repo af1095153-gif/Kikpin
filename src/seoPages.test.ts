@@ -11,7 +11,7 @@ const expectedPages = [
     route: '/pinterest-video-downloader',
     title: 'Pinterest Video Downloader – HD MP4, No Watermark | KikPin',
     description:
-      'Download Pinterest videos, Reels, and Idea Pins online from a link in original HD MP4 with no watermark or fake 4K upscaling. Free, fast, no login.',
+      'Download Pinterest videos, Reels & Idea Pins online from a link in original HD MP4 with no watermark or fake 4K upscaling. Free, ad-free, no login.',
     h1: 'Pinterest Video Downloader – HD MP4, No Watermark',
   },
   {
@@ -25,7 +25,7 @@ const expectedPages = [
     route: '/pinterest-gif-downloader',
     title: 'Pinterest GIF Downloader – Save Original GIF or MP4 | KikPin',
     description:
-      'Download animated GIFs from Pinterest online in original quality as .GIF or MP4. Free, instant, no login, and no watermark—works on phone and PC.',
+      'Download animated GIFs from Pinterest online in original quality as .GIF or MP4. Free, instant, no login, and no watermark—works on phones and PC.',
     h1: 'Pinterest GIF Downloader',
   },
   {
@@ -323,6 +323,7 @@ test('six scoped SEO fixes keep unique metadata, schema, and Spanish sections', 
   const pages = readFileSync(new URL('./seoPages.js', import.meta.url), 'utf8');
   const thumbnail = readFileSync(new URL('../app/pinterest-thumbnail-downloader/page.js', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../app/sitemap.xml/route.js', import.meta.url), 'utf8');
+  const i18n = readFileSync(new URL('../lib/i18n.js', import.meta.url), 'utf8');
   assert.ok(!layout.includes("alternates: { canonical: '/' }"));
   assert.ok(!layout.includes("url: 'https://kikpin.me/'"));
   assert.ok(!/openGraph:\s*\{[^}]*title:/.test(layout));
@@ -330,12 +331,21 @@ test('six scoped SEO fixes keep unique metadata, schema, and Spanish sections', 
   assert.ok(homepage.includes("'x-default':"));
   assert.ok(homepage.includes('en:'));
   assert.ok(homepage.includes('openGraph:'));
-  for (const heading of ['Descargar Videos de Pinterest Sin Marca de Agua (HD Original)', 'Descargador de Pinterest Online Gratis (Sin Instalar Nada)', 'Cómo Descargar Videos Desde la App de Pinterest (Android y iPhone)', 'Preguntas Frecuentes']) assert.ok(localized.includes(heading));
+  for (const heading of ['Cómo Descargar Videos desde la App de Pinterest (Android y iPhone)', 'Descargar Videos de Pinterest Sin Marca de Agua (Calidad HD Original)', 'Descargas de Pinterest Online Gratis: Videos, Fotos, Reels y GIFs', 'Problemas Comunes al Descargar en Pinterest y Cómo Solucionarlos', 'Preguntas Frecuentes sobre Descargar en Pinterest']) assert.ok(localized.includes(heading));
   for (const heading of ['How to Download Pinterest Videos on Any Device', 'How to Download Videos From the Pinterest App (Android — Save to Gallery)', 'How to Download Pinterest Videos on iPhone &amp; iPad (iOS)', 'How to Download Pinterest Videos on PC &amp; Mac', 'Watch: 30-Second Video Walkthrough', 'How to Download Pinterest Idea Pins With Audio', 'Frequently Asked Questions']) assert.ok(pages.includes(heading) || priority.includes(heading));
+  for (const heading of ['Where Downloaded Pinterest Videos Go on Android', 'Faster One-Click Saving With Official Firefox &amp; Edge Extensions', 'Common Issues &amp; Fixes When Downloading Pinterest Videos', 'Pin Link Says Private or Unavailable', 'Downloaded MP4 Plays Without Sound']) assert.ok(priority.includes(heading));
+  for (const heading of ['Original Full-Resolution JPG &amp; PNG vs. Blurry Screenshots', 'Looking for a Video Cover Image Instead?', 'Original HD Quality (No Fake 2K/4K Upscaling)', 'Common Issues &amp; Quick Fixes', 'Common Issues &amp; Fixes']) assert.ok(priority.includes(heading));
   assert.ok(priority.includes("const YOUTUBE_WALKTHROUGH_ID = '';"));
   assert.ok(priority.includes("'@type': 'HowTo'"));
+  assert.ok(priority.includes("'@type': 'BreadcrumbList'"));
+  assert.ok(priority.includes("'@type': 'FAQPage'"));
   assert.ok(priority.includes('Pinterest thumbnail downloader'));
-  for (const heading of ['Pinterest Video Thumbnail Downloader', 'How to Download a Pinterest Video Thumbnail or Cover Image', 'Original Thumbnail Resolution &amp; Format (JPG / PNG)', 'Thumbnail Downloader vs. Pinterest Image Downloader', 'Frequently Asked Questions']) assert.ok(thumbnail.includes(heading));
-  assert.ok(thumbnail.includes('FAQStructuredData'));
-  assert.ok(sitemap.includes("['/how-to-download-pinterest-videos', 'monthly', 0.6, '2026-12-25']"));
+  assert.ok(i18n.includes('KikPin (kikpin.me)'));
+  for (const heading of ['Pinterest Thumbnail Downloader – Save Video Cover Images', 'How to Download a Pinterest Video Thumbnail or Cover Image', 'Original Thumbnail Resolution &amp; Format (JPG / PNG vs. Screenshots)', 'Pinterest Thumbnail Downloader vs. Pinterest Image Downloader', 'Frequently Asked Questions']) assert.ok(thumbnail.includes(heading));
+  assert.ok(thumbnail.includes("'@type': 'BreadcrumbList'"));
+  assert.ok(thumbnail.includes("'@type': 'HowTo'"));
+  assert.ok(thumbnail.includes("'@type': 'FAQPage'"));
+  assert.ok(thumbnail.includes('Free Pinterest thumbnail downloader'));
+  assert.ok(!thumbnail.includes('FAQStructuredData'));
+  assert.ok(sitemap.includes("['/how-to-download-pinterest-videos', 'monthly', 0.6, '2026-12-26']"));
 });

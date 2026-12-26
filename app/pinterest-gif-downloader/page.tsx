@@ -3,7 +3,7 @@ import App from '../../src/App';
 
 const title = 'Pinterest GIF Downloader – Save Original GIF or MP4 | KikPin';
 const description =
-  'Download animated GIFs from Pinterest online in original quality as .GIF or MP4. Free, instant, no login, and no watermark—works on phone and PC.';
+  'Download animated GIFs from Pinterest online in original quality as .GIF or MP4. Free, instant, no login, and no watermark—works on phones and PC.';
 
 export const metadata: Metadata = {
   title,

@@ -7,12 +7,12 @@ const languages = { en: `${site}/`, ru: `${site}/ru`, hi: `${site}/hi`, es: `${s
 
 export const metadata = {
   title: 'KikPin: Pinterest Downloader for Videos, Images & GIFs',
-  description: 'Download Pinterest videos, Reels, photos, and GIFs in original HD MP4 with no watermark or login—plus 9 free zero-upload Pinterest creator tools.',
+  description: 'Free, ad-free Pinterest downloader by KikPin. Save Pinterest videos, Reels, photos, thumbnails & GIFs in original HD MP4—no watermark, no login, fast.',
   keywords: ['Pinterest video downloader', 'Pinterest image downloader', 'Pinterest GIF downloader', 'KikPin', 'pin.it downloader', 'Pinterest reels downloader', 'Pinterest story downloader'],
   alternates: { canonical: `${site}/`, languages },
   openGraph: {
     title: 'KikPin: Pinterest Downloader for Videos, Images & GIFs',
-    description: 'Download Pinterest videos, Reels, photos, and GIFs in original HD MP4 with no watermark or login—plus 9 free zero-upload Pinterest creator tools.',
+    description: 'Free, ad-free Pinterest downloader by KikPin. Save Pinterest videos, Reels, photos, thumbnails & GIFs in original HD MP4—no watermark, no login, fast.',
     type: 'website',
     url: `${site}/`,
     siteName: 'KikPin',
@@ -21,7 +21,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'KikPin: Pinterest Downloader for Videos, Images & GIFs',
-    description: 'Download Pinterest videos, Reels, photos, and GIFs in original HD MP4 with no watermark or login—plus 9 free zero-upload Pinterest creator tools.',
+    description: 'Free, ad-free Pinterest downloader by KikPin. Save Pinterest videos, Reels, photos, thumbnails & GIFs in original HD MP4—no watermark, no login, fast.',
     images: [`${site}/icon.png`],
   },
 };

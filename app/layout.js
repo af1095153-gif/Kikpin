@@ -8,6 +8,17 @@ export const metadata = {
   metadataBase: new URL('https://kikpin.me'),
   title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs',
   description: siteDescription,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   icons: {
     icon: [{ url: '/icon.png', type: 'image/png', sizes: '96x96' }, { url: '/favicon.ico', type: 'image/x-icon' }],
     shortcut: '/favicon.ico',
