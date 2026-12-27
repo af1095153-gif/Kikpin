@@ -13,6 +13,8 @@ export function extractPinterestUrlCandidate(rawInput: string): string {
   const trimmed = (rawInput || '').trim();
   const schemed = trimmed.match(/https?:\/\/[^\s"'<>]+/i);
   if (schemed) return schemed[0].replace(/[)\]}>.,;!?]+$/g, '');
+  const protocolRelative = trimmed.match(/(?:^|[\s(])(\/\/(?:[a-z0-9-]+\.)*(?:pin\.it|pinterest\.[a-z]{2,}(?:\.[a-z]{2,})?)\/[^\s"'<>]+)/i);
+  if (protocolRelative) return `https:${protocolRelative[1].replace(/[)\]}>.,;!?]+$/g, '')}`;
   const bare = trimmed.match(/(?:^|[\s(])((?:[a-z0-9-]+\.)*(?:pin\.it|pinterest\.[a-z]{2,}(?:\.[a-z]{2,})?)\/[^\s"'<>]+)/i);
   if (bare) return bare[1].replace(/[)\]}>.,;!?]+$/g, '');
   return trimmed.replace(/[)\]}>.,;!?]+$/g, '');
@@ -20,7 +22,8 @@ export function extractPinterestUrlCandidate(rawInput: string): string {
 
 /**
  * Validates and normalizes a user-pasted Pinterest or pin.it URL on the client
- * before hitting /api/extract or /api/expand. Full mobile share text is supported.
+ * before hitting /api/extract or /api/expand. Full mobile share text and regional
+ * country subdomains (ru., in., br., es., de., fr., etc.) are supported.
  */
 export function validatePinUrlInput(rawInput: string): UrlValidationResult {
   const trimmed = (rawInput || '').trim();
@@ -29,13 +32,17 @@ export function validatePinUrlInput(rawInput: string): UrlValidationResult {
   }
 
   const extracted = extractPinterestUrlCandidate(trimmed);
-  const candidate = /^https?:\/\//i.test(extracted) ? extracted : `https://${extracted}`;
+  const candidate = /^https?:\/\//i.test(extracted) ? extracted : `https://${extracted.replace(/^\/\//, '')}`;
 
   let parsed: URL;
   try {
     parsed = new URL(candidate);
   } catch {
     return { valid: false, error: 'Please enter a valid Pinterest URL (e.g. https://pin.it/... or pinterest.com/pin/...).' };
+  }
+
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    return { valid: false, error: 'Only HTTP and HTTPS Pinterest links are supported.' };
   }
 
   const host = parsed.hostname.toLowerCase();
@@ -51,6 +58,8 @@ export function validatePinUrlInput(rawInput: string): UrlValidationResult {
     };
   }
 
+  parsed.protocol = 'https:';
+  parsed.hostname = host;
   return { valid: true, normalized: parsed.toString() };
 }
 

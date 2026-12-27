@@ -24,6 +24,7 @@
 - [Pinterest Character Counter](https://kikpin.me/tools/pinterest-character-counter): Count characters and check limits for Pinterest text.
 - [Pinterest Safe Zone Checker](https://kikpin.me/tools/pinterest-safe-zone-checker): Preview safe zones for Pinterest Pin and Idea Pin layouts.
 - [Pinterest WebP to JPG Converter](https://kikpin.me/tools/pinterest-webp-to-jpg): Convert WebP images to JPG in the browser.
+- [2027 Pinterest Size Guide & Calculator](https://kikpin.me/tools/pinterest-size-guide): Interactive Pinterest dimensions, aspect ratio calculator, video safe zones, and free embeddable iframe widget.
 
 ## Guides & Documentation
 

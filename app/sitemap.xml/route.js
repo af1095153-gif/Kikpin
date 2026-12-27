@@ -70,6 +70,7 @@ const paths = [
   ['/terms', 'yearly', 0.3],
   ['/pricing', 'monthly', 0.5],
   ['/blog', 'weekly', 0.8],
+  ['/guides', 'weekly', 0.7, '2026-12-27'],
   ['/compare', 'monthly', 0.7],
   ['/why-kikpin', 'monthly', 0.6],
   ['/changelog', 'monthly', 0.5, '2026-12-25'],
@@ -88,6 +89,7 @@ const paths = [
 ];
 const toolPaths = [
   ['/tools', 'weekly', 0.8, '2026-11-27'],
+  ['/tools/pinterest-size-guide', 'weekly', 0.8, '2026-12-27'],
   ['/tools/pinterest-text-generator', 'weekly', 0.7, '2026-12-24'],
   ['/tools/pinterest-font-generator', 'weekly', 0.7, '2026-11-27'],
   ['/tools/pinterest-image-resizer', 'weekly', 0.7, '2026-11-27'],

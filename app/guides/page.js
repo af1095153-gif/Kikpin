@@ -5,6 +5,7 @@ export const metadata = {
   title: 'Pinterest Download Guides — Publish Dates & Verified Updates | KikPin',
   description: 'Browse KikPin guides for saving public Pinterest videos, images, GIFs, and Idea Pins. See original publish dates and verified update badges.',
   alternates: { canonical: 'https://kikpin.me/guides' },
+  openGraph: { url: 'https://kikpin.me/guides', type: 'website', siteName: 'KikPin' },
 };
 
 export default function GuidesPage() {

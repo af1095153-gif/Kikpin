@@ -5,6 +5,7 @@ export const metadata = {
   title: 'Pinterest Color Palette Generator — Extract Colors Free | KikPin',
   description: 'Extract five prominent colors from any Pin or photo in your browser. Copy HEX and RGB codes instantly—no upload, login, or API required.',
   alternates: { canonical: 'https://kikpin.me/tools/pinterest-color-palette-generator' },
+  openGraph: { url: 'https://kikpin.me/tools/pinterest-color-palette-generator', type: 'website', siteName: 'KikPin' },
 };
 
 const faqs = [

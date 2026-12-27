@@ -5,6 +5,7 @@ export const metadata = {
   title: 'Pinterest Image Resizer — Free Pin Size Presets | KikPin',
   description: 'Resize and center-crop an image to Pinterest Standard, Square, Long Pin, or Story/Idea Pin dimensions. Export JPG, WebP, or PNG locally for free.',
   alternates: { canonical: 'https://kikpin.me/tools/pinterest-image-resizer' },
+  openGraph: { url: 'https://kikpin.me/tools/pinterest-image-resizer', type: 'website', siteName: 'KikPin' },
 };
 
 const faqs = [

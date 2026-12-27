@@ -5,6 +5,7 @@ export const metadata = {
   title: 'Pinterest WebP to JPG & PNG Converter — Local Canvas Tool | KikPin',
   description: 'Convert Pinterest WebP images to JPG or PNG in batches using your browser. Adjust JPG quality; files stay on your device.',
   alternates: { canonical: 'https://kikpin.me/tools/pinterest-webp-to-jpg' },
+  openGraph: { url: 'https://kikpin.me/tools/pinterest-webp-to-jpg', type: 'website', siteName: 'KikPin' },
 };
 
 const faqs = [

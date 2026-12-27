@@ -7,6 +7,7 @@ const EVENTS = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
 
 export default function DeferredStartupBar() {
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.pathname.startsWith('/embed')) return;
     if (document.querySelector('script[data-startup-id]')) return;
     const load = () => {
       if (document.querySelector('script[data-startup-id]')) return;

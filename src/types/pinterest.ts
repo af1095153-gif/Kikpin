@@ -1,3 +1,5 @@
+export type MediaFormatLabel = 'MP4' | 'JPG' | 'PNG' | 'GIF' | 'WEBP';
+
 export interface PinSlide {
   type: 'video' | 'image';
   mediaUrl: string;
@@ -5,6 +7,12 @@ export interface PinSlide {
   resolution: string;
   width?: number | null;
   height?: number | null;
+  fileSizeBytes?: number | null;
+  fileSizeFormatted?: string | null;
+  isEstimatedSize?: boolean;
+  format?: MediaFormatLabel;
+  durationSeconds?: number | null;
+  hasAudio?: boolean | 'unknown';
 }
 
 export interface SourceVariant {
@@ -24,6 +32,12 @@ export interface PinMediaResult {
   resolution: string;
   sourceUrl: string;
   layer: string;
+  fileSizeBytes?: number | null;
+  fileSizeFormatted?: string | null;
+  isEstimatedSize?: boolean;
+  format?: MediaFormatLabel;
+  durationSeconds?: number | null;
+  hasAudio?: boolean | 'unknown';
   variants?: SourceVariant[];
   slides: PinSlide[];
 }

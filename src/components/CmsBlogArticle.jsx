@@ -24,7 +24,7 @@ export function CmsBlogArticle({ entry, canonicalUrl }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
         <nav aria-label="Breadcrumb" className="text-xs text-zinc-500">
-          <a href={data.locale === 'en' ? '/blog' : `/${data.locale}/blog`} className="hover:text-white">Blog</a>
+          <a href={['ar', 'hi-Latn'].includes(data.locale) ? `/${data.locale}/blog` : '/blog'} className="hover:text-white">{{ en: 'Blog', es: 'Blog', pt: 'Blog', fr: 'Blog', de: 'Blog', ru: 'Блог', hi: 'ब्लॉग', ar: 'المدونة', 'hi-Latn': 'Blog' }[data.locale] || 'Blog'}</a>
           <span className="mx-2">/</span>
           <span>{data.category}</span>
         </nav>

@@ -35,6 +35,8 @@ function extractCandidateUrl(rawInput) {
   const trimmed = rawInput.trim();
   const schemed = trimmed.match(/https?:\/\/[^\s"'<>]+/i);
   if (schemed) return schemed[0].replace(/[\)\]}>.,;!?]+$/g, '');
+  const protocolRelative = trimmed.match(/(?:^|[\s(])(\/\/(?:[a-z0-9-]+\.)*(?:pin\.it|pinterest\.[a-z]{2,}(?:\.[a-z]{2,})?)\/[^\s"'<>]+)/i);
+  if (protocolRelative) return `https:${protocolRelative[1].replace(/[\)\]}>.,;!?]+$/g, '')}`;
   const bare = trimmed.match(/(?:^|[\s(])((?:[a-z0-9-]+\.)*(?:pin\.it|pinterest\.[a-z]{2,}(?:\.[a-z]{2,})?)\/[^\s"'<>]+)/i);
   if (bare) return bare[1].replace(/[\)\]}>.,;!?]+$/g, '');
   return trimmed.replace(/[\)\]}>.,;!?]+$/g, '');
@@ -42,7 +44,7 @@ function extractCandidateUrl(rawInput) {
 
 /**
  * Extracts and validates a Pinterest or pin.it URL from user input,
- * including full mobile share messages containing a link.
+ * including full mobile share messages containing a link and regional subdomains.
  */
 export function normalizeInputPinUrl(rawInput) {
   if (!rawInput || typeof rawInput !== 'string') {
@@ -50,7 +52,7 @@ export function normalizeInputPinUrl(rawInput) {
   }
 
   const extracted = extractCandidateUrl(rawInput);
-  const trimmed = /^https?:\/\//i.test(extracted) ? extracted : `https://${extracted}`;
+  const trimmed = /^https?:\/\//i.test(extracted) ? extracted : `https://${extracted.replace(/^\/\//, '')}`;
 
   let parsed;
   try {
@@ -71,6 +73,8 @@ export function normalizeInputPinUrl(rawInput) {
     );
   }
 
+  parsed.protocol = 'https:';
+  parsed.hostname = parsed.hostname.toLowerCase();
   return parsed.toString();
 }
 

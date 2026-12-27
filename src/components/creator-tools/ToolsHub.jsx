@@ -11,6 +11,7 @@ const tools = [
   { title: 'Pinterest Character Counter', description: 'Draft titles, descriptions, alt text, bios, display names, and board names within 2026 Pinterest limits, with a feed cutoff preview.', href: '/tools/pinterest-character-counter', icon: TextCursorInput, label: '6 content fields' },
   { title: 'Pinterest Safe Zone Checker', description: 'Preview tall Pin feed crops and common interface overlays before publishing.', href: '/tools/pinterest-safe-zone-checker', icon: Image, label: 'Local Canvas preview' },
   { title: 'Pinterest WebP to JPG Converter', description: 'Convert Pinterest WebP images to JPG or PNG in batches without uploading files.', href: '/tools/pinterest-webp-to-jpg', icon: Image, label: 'Batch · local conversion' },
+  { title: '2027 Pinterest Size Guide & Calculator', description: 'Interactive pixel-to-ratio calculator, video safe zones, and free blog embed widget.', href: '/tools/pinterest-size-guide', icon: Image, label: 'Interactive · embeddable' },
 ];
 
 const faqs = [

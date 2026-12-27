@@ -5,6 +5,7 @@ export const metadata = {
   title: 'Pinterest Character Counter — Pin, Bio & Board Limits | KikPin',
   description: 'Count characters and words as you draft a Pinterest Pin title, description, alt text, profile bio, display name, or board name. See limit progress and copy text free.',
   alternates: { canonical: 'https://kikpin.me/tools/pinterest-character-counter' },
+  openGraph: { url: 'https://kikpin.me/tools/pinterest-character-counter', type: 'website', siteName: 'KikPin' },
 };
 
 const faqs = [

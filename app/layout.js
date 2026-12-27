@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import DeferredStartupBar from '../src/components/DeferredStartupBar';
 import PwaRegister from '../components/PwaRegister';
+import PwaInstallButton from '../components/PwaInstallButton';
 import '../src/index.css';
 
 const siteDescription = 'Download public Pinterest videos, Idea Pins with audio, carousels, GIFs, and original images in the best source quality available. Free, no login, and no pop-up ads.';
@@ -113,6 +114,7 @@ export default async function RootLayout({ children }) {
       <body className="bg-[#0B0B0E] text-[#F4F4F6] antialiased selection:bg-[#E60023]/30 selection:text-white">
         {children}
         <PwaRegister />
+        <PwaInstallButton locale={locale} />
         <DeferredStartupBar />
       </body>
     </html>
