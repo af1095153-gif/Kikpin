@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "me.kikpin.aa",
+        "sha256_cert_fingerprints": ["6C:79:84:FB:A4:DA:C2:A3:D5:1A:1A:5E:12:18:A2:EA:0D:3A:1B:27:7E:04:2C:CD:B3:C3:31:93:27:4D:7C:D6"]
+      }
+    }]
