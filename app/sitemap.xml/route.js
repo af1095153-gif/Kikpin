@@ -57,7 +57,15 @@ const paths = [
   ['/pin-it-link-expander', 'weekly', 0.7, '2026-12-20'],
   ['/supported-urls', 'monthly', 0.7],
   ['/extension', 'weekly', 0.8],
-  ['/about', 'monthly', 0.4],
+  ['/about', 'monthly', 0.4, '2026-12-27'],
+  ['/es/about', 'monthly', 0.4, '2026-12-27'],
+  ['/pt/about', 'monthly', 0.4, '2026-12-27'],
+  ['/ru/about', 'monthly', 0.4, '2026-12-27'],
+  ['/fr/about', 'monthly', 0.4, '2026-12-27'],
+  ['/de/about', 'monthly', 0.4, '2026-12-27'],
+  ['/hi/about', 'monthly', 0.4, '2026-12-27'],
+  ['/ar/about', 'monthly', 0.4, '2026-12-27'],
+  ['/hinglish/about', 'monthly', 0.4, '2026-12-27'],
   ['/privacy', 'monthly', 0.4],
   ['/terms', 'yearly', 0.3],
   ['/pricing', 'monthly', 0.5],
@@ -157,6 +165,22 @@ export async function GET() {
     const links = Object.entries(group).map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`).join('\n');
     for (const href of Object.values(group)) alternatesByUrl.set(href, links);
   }
+  const aboutUrls = {
+    en: `${site}/about`,
+    es: `${site}/es/about`,
+    pt: `${site}/pt/about`,
+    ru: `${site}/ru/about`,
+    fr: `${site}/fr/about`,
+    de: `${site}/de/about`,
+    hi: `${site}/hi/about`,
+    ar: `${site}/ar/about`,
+    'hi-Latn': `${site}/hinglish/about`,
+  };
+  const aboutGroup = { ...aboutUrls, 'x-default': `${site}/about` };
+  const aboutAlternateLinks = Object.entries(aboutGroup)
+    .map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`)
+    .join('\n');
+  for (const href of Object.values(aboutGroup)) alternatesByUrl.set(href, aboutAlternateLinks);
   const entries = [...paths, ...toolPaths, ...cmsPaths].map(([path, changeFrequency, priority, pageLastModified = lastModified]) => {
     const url = `${site}${path}`;
     const alternateLinks = path === '' || Object.values(languages).includes(url)

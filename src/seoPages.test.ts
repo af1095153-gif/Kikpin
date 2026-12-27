@@ -176,9 +176,15 @@ test('Next route metadata includes exact titles, descriptions, and canonical URL
 
 test('About and Terms pages explain product limits, permissions, and independent status', () => {
   const about = readFileSync(new URL('../app/about/page.tsx', import.meta.url), 'utf8');
+  const aboutContent = readFileSync(new URL('./aboutContent.js', import.meta.url), 'utf8');
+  const aboutPage = readFileSync(new URL('./components/AboutPage.jsx', import.meta.url), 'utf8');
   const trustPages = readFileSync(new URL('./components/TrustPages.tsx', import.meta.url), 'utf8');
-  for (const topic of ['What KikPin does—and what it cannot do', 'Built &amp; maintained independently', 'Product principles']) {
-    assert.ok(about.includes(topic));
+  assert.ok(about.includes('<AboutPage'));
+  for (const topic of ['Who Runs KikPin', 'Why We Built KikPin', 'Zero-Upload Privacy Architecture', 'Official Browser Extensions & Verified Profiles', 'Copyright & Responsible Use', 'Contact & Support']) {
+    assert.ok(aboutContent.includes(topic), `Missing About section: ${topic}`);
+  }
+  for (const schemaType of ["'AboutPage'", "'BreadcrumbList'", "'Organization'", "'Person'"]) {
+    assert.ok(aboutPage.includes(schemaType), `Missing schema type: ${schemaType}`);
   }
   for (const topic of ['Use public links responsibly', 'You are responsible for permissions', 'Third-party platforms and availability', 'Independent service', 'Questions and notices']) {
     assert.ok(trustPages.includes(topic));
