@@ -8,6 +8,8 @@ export function proxy(request) {
   };
   const pathname = request.nextUrl.pathname;
   const isStaticAsset = /\.(?:avif|gif|ico|jpe?g|png|svg|webp|css|mjs|js|woff2?|json|txt|xml|map|webmanifest)$/i.test(pathname);
+  const isServiceWorker = pathname === '/sw.js';
+  const isWellKnown = pathname.startsWith('/.well-known/');
   const localeSwitch = request.cookies.get('kikpin_locale_switch')?.value === '1';
   const referer = request.headers.get('referer');
   let refererPath = '';
@@ -21,7 +23,7 @@ export function proxy(request) {
   const hasArabicPreference = request.cookies.get('kikpin_locale')?.value === 'ar';
   const isArabicPath = pathname === '/ar' || pathname.startsWith('/ar/');
   const isHinglishPath = pathname === '/hinglish' || pathname.startsWith('/hinglish/');
-  const localizedPath = (isArabicReferer || hasArabicPreference) && !isArabicPath && !isHinglishPath && !localeSwitch && !isStaticAsset && pathname !== '/sitemap.xml' && pathname !== '/robots.txt'
+  const localizedPath = (isArabicReferer || hasArabicPreference) && !isArabicPath && !isHinglishPath && !localeSwitch && !isStaticAsset && !isWellKnown && pathname !== '/sitemap.xml' && pathname !== '/robots.txt'
     ? `/ar${pathname === '/' ? '' : pathname}`
     : pathname;
   const localizedAlias = localizedPath.startsWith('/ar/') ? localizedPath.slice(3) : localizedPath;
@@ -44,7 +46,7 @@ export function proxy(request) {
     response.cookies.set('kikpin_locale', '', { path: '/', maxAge: 0 });
     response.cookies.set('kikpin_locale_switch', '', { path: '/', maxAge: 0 });
   }
-  else if (locale === 'ar' && !isStaticAsset && pathname !== '/sitemap.xml' && pathname !== '/robots.txt') {
+  else if (locale === 'ar' && !isStaticAsset && !isWellKnown && pathname !== '/sitemap.xml' && pathname !== '/robots.txt') {
     response.cookies.set('kikpin_locale', 'ar', { path: '/', maxAge: 31536000, sameSite: 'lax', secure: request.nextUrl.protocol === 'https:' });
   }
   const isHtmlPage = request.headers.get('accept')?.includes('text/html')
@@ -53,6 +55,11 @@ export function proxy(request) {
 
   if (pathname === '/llms.txt') {
     response.headers.set('Content-Type', 'text/plain; charset=utf-8');
+    response.headers.set('Cache-Control', 'public, max-age=3600');
+  } else if (isServiceWorker) {
+    response.headers.set('Content-Type', 'application/javascript; charset=utf-8');
+    response.headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+  } else if (isWellKnown) {
     response.headers.set('Cache-Control', 'public, max-age=3600');
   } else if (isStaticAsset) {
     response.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
