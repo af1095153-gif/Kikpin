@@ -5,6 +5,9 @@ import {
   FIREFOX_URL,
   YOUTUBE_URL,
   GITHUB_URL,
+  SOURCEFORGE_URL,
+  INDIEHACKERS_URL,
+  TINYLAUNCH_URL,
   LISTINGS,
   ABOUT_PATHS,
   aboutCopy,
@@ -16,6 +19,9 @@ const ORG_SAME_AS = [
   'https://www.crunchbase.com/organization/kikpin',
   'https://www.saashub.com/kikpin',
   'https://www.trustpilot.com/review/kikpin.me',
+  SOURCEFORGE_URL,
+  INDIEHACKERS_URL,
+  TINYLAUNCH_URL,
 ];
 
 export function buildAboutSchema(copy, url) {

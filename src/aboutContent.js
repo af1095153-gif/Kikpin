@@ -9,6 +9,9 @@ export const FIREFOX_URL = 'https://addons.mozilla.org/addon/kikpin-pinterest-do
 export const YOUTUBE_URL = 'https://www.youtube.com/@xthetic_lavender6608';
 export const GITHUB_URL = 'https://github.com/af1095153-gif';
 export const TRUSTPILOT_URL = 'https://www.trustpilot.com/review/kikpin.me';
+export const SOURCEFORGE_URL = 'https://sourceforge.net/projects/kikpin-me/';
+export const INDIEHACKERS_URL = 'https://www.indiehackers.com/kikpin';
+export const TINYLAUNCH_URL = 'https://www.tinylaunch.com/launch/43638-kikpin';
 
 export const ABOUT_LOCALES = ['es', 'pt', 'ru', 'fr', 'de', 'hi', 'hi-Latn', 'ar'];
 export const ABOUT_PATHS = {
@@ -32,6 +35,9 @@ export const LISTINGS = [
   ['BuiltByIndies', 'https://builtbyindies.com/products/kikpin'],
   ['SaaSHub', 'https://www.saashub.com/kikpin'],
   ['Crunchbase', 'https://www.crunchbase.com/organization/kikpin'],
+  ['SourceForge', SOURCEFORGE_URL],
+  ['Indie Hackers', INDIEHACKERS_URL],
+  ['Tiny Launch', TINYLAUNCH_URL],
 ];
 
 export const aboutCopyEn = {
