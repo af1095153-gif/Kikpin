@@ -1,9 +1,9 @@
 import { PinterestThumbnailDownloader } from '../../src/components/PinterestThumbnailDownloader';
 import { ToolPageFrame } from '../../src/components/creator-tools/ToolPageFrame';
 
-const title = 'Pinterest Thumbnail Downloader – Save Video Covers | KikPin';
+const title = 'Pinterest Video Thumbnail Downloader – Full HD Cover Free';
 const description =
-  'Free Pinterest thumbnail downloader to extract and save Pinterest video covers and Idea Pin thumbnails in original HD JPG or PNG—no login, no watermark';
+  'Save the full-resolution cover image from any public Pinterest video or Idea Pin in seconds. Free browser tool, no login, works with pin.it short links.';
 
 export const metadata = {
   title,
@@ -12,6 +12,7 @@ export const metadata = {
     canonical: 'https://kikpin.me/pinterest-thumbnail-downloader',
     languages: {
       en: 'https://kikpin.me/pinterest-thumbnail-downloader',
+      hi: 'https://kikpin.me/hi/pinterest-thumbnail-downloader',
       ar: 'https://kikpin.me/ar/pinterest-thumbnail-downloader',
       'x-default': 'https://kikpin.me/pinterest-thumbnail-downloader',
     },
@@ -22,6 +23,7 @@ export const metadata = {
     type: 'website',
     url: 'https://kikpin.me/pinterest-thumbnail-downloader',
     siteName: 'KikPin',
+    locale: 'en_US',
     images: [{ url: 'https://kikpin.me/icon.png', width: 96, height: 96, alt: 'KikPin' }],
   },
   twitter: {

@@ -1,4 +1,5 @@
 import { cms } from '../../lib/cms';
+import { AUDIO_HREFLANGS, BATCH1_ALL_SITEMAP_ENTRIES, EXPANDER_HREFLANGS } from '../../src/lib/batch1Meta';
 
 const site = 'https://kikpin.me';
 const lastModified = '2026-11-27';
@@ -48,13 +49,13 @@ const paths = [
   ['/ar/pinterest-story-downloader', 'weekly', 0.8, '2026-12-22'],
   ['/ar/pinterest-carousel-downloader', 'weekly', 0.8, '2026-12-22'],
   ['/ar/pinterest-thumbnail-downloader', 'weekly', 0.7, '2026-12-22'],
-  ['/ar/pin-it-link-expander', 'weekly', 0.7, '2026-12-22'],
+  ['/ar/pin-it-link-expander', 'weekly', 0.7, '2026-12-28'],
   ['/pinterest-gif-downloader', 'weekly', 0.8],
   ['/pinterest-idea-pin-downloader', 'weekly', 0.8],
   ['/pinterest-story-downloader', 'weekly', 0.8],
   ['/pinterest-carousel-downloader', 'weekly', 0.8],
-  ['/pinterest-thumbnail-downloader', 'weekly', 0.7, '2026-12-22'],
-  ['/pin-it-link-expander', 'weekly', 0.7, '2026-12-20'],
+  ['/pinterest-thumbnail-downloader', 'weekly', 0.7, '2026-12-28'],
+  ['/pin-it-link-expander', 'weekly', 0.7, '2026-12-28'],
   ['/supported-urls', 'monthly', 0.7],
   ['/extension', 'weekly', 0.8],
   ['/about', 'monthly', 0.4, '2026-12-27'],
@@ -89,14 +90,14 @@ const paths = [
 ];
 const toolPaths = [
   ['/tools', 'weekly', 0.8, '2026-11-27'],
-  ['/tools/pinterest-size-guide', 'weekly', 0.8, '2026-12-27'],
+  ['/tools/pinterest-size-guide', 'weekly', 0.8, '2026-12-28'],
   ['/tools/pinterest-text-generator', 'weekly', 0.7, '2026-12-24'],
   ['/tools/pinterest-font-generator', 'weekly', 0.7, '2026-11-27'],
   ['/tools/pinterest-image-resizer', 'weekly', 0.7, '2026-11-27'],
   ['/tools/pinterest-color-palette-generator', 'weekly', 0.7, '2026-11-27'],
-  ['/tools/pinterest-character-counter', 'weekly', 0.7, '2026-11-27'],
+  ['/tools/pinterest-character-counter', 'weekly', 0.7, '2026-12-28'],
   ['/tools/pinterest-safe-zone-checker', 'weekly', 0.7, '2026-12-20'],
-  ['/tools/pinterest-webp-to-jpg', 'weekly', 0.7, '2026-12-20'],
+  ['/tools/pinterest-webp-to-jpg', 'weekly', 0.7, '2026-12-28'],
 ];
 
 function xmlEscape(value) {
@@ -105,7 +106,7 @@ function xmlEscape(value) {
 
 export async function GET() {
   const cmsEntries = (await cms.getEntries('blog')).filter(({ data }) => data.status === 'published');
-  const existingPaths = new Set([...paths, ...toolPaths].map(([path]) => path));
+  const existingPaths = new Set([...paths, ...toolPaths, ...BATCH1_ALL_SITEMAP_ENTRIES].map(([path]) => path));
   const cmsPaths = cmsEntries
     .map(({ slug, data }) => [data.routePath || `/blog/${slug}`, 'monthly', 0.7, data.modifiedDate || data.date || lastModified])
     .filter(([path]) => !existingPaths.has(path));
@@ -117,26 +118,62 @@ export async function GET() {
     groups.set(data.translationOf, group);
   }
   const alternatesByUrl = new Map();
+  function registerAlternateGroup(group) {
+    const links = Object.entries(group)
+      .map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`)
+      .join('\n');
+    for (const href of Object.values(group)) alternatesByUrl.set(href, links);
+  }
   for (const group of groups.values()) {
     group['x-default'] = group.en;
-    const links = Object.entries(group).map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`).join('\n');
-    for (const href of Object.values(group)) alternatesByUrl.set(href, links);
+    registerAlternateGroup(group);
   }
   const corePairs = [
     ['/pinterest-video-downloader', '/ar/pinterest-video-downloader'],
-    ['/pinterest-image-downloader', '/ar/pinterest-image-downloader'],
-    ['/pinterest-gif-downloader', '/ar/pinterest-gif-downloader'],
     ['/pinterest-idea-pin-downloader', '/ar/pinterest-idea-pin-downloader'],
     ['/pinterest-story-downloader', '/ar/pinterest-story-downloader'],
     ['/pinterest-carousel-downloader', '/ar/pinterest-carousel-downloader'],
-    ['/pinterest-thumbnail-downloader', '/ar/pinterest-thumbnail-downloader'],
-    ['/pin-it-link-expander', '/ar/pin-it-link-expander'],
   ];
   for (const [englishPath, arabicPath] of corePairs) {
-    const group = { en: `${site}${englishPath}`, ar: `${site}${arabicPath}`, 'x-default': `${site}${englishPath}` };
-    const links = Object.entries(group).map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`).join('\n');
-    for (const href of Object.values(group)) alternatesByUrl.set(href, links);
+    registerAlternateGroup({ en: `${site}${englishPath}`, ar: `${site}${arabicPath}`, 'x-default': `${site}${englishPath}` });
   }
+  registerAlternateGroup(AUDIO_HREFLANGS);
+  registerAlternateGroup(EXPANDER_HREFLANGS);
+  registerAlternateGroup({
+    en: `${site}/pinterest-thumbnail-downloader`,
+    hi: `${site}/hi/pinterest-thumbnail-downloader`,
+    ar: `${site}/ar/pinterest-thumbnail-downloader`,
+    'x-default': `${site}/pinterest-thumbnail-downloader`,
+  });
+  registerAlternateGroup({
+    en: `${site}/pinterest-gif-downloader`,
+    hi: `${site}/hi/pinterest-gif-downloader`,
+    'hi-Latn': `${site}/hinglish/pinterest-gif-downloader`,
+    ar: `${site}/ar/pinterest-gif-downloader`,
+    'x-default': `${site}/pinterest-gif-downloader`,
+  });
+  registerAlternateGroup({
+    en: `${site}/pinterest-image-downloader`,
+    'hi-Latn': `${site}/hinglish/pinterest-image-downloader`,
+    ar: `${site}/ar/pinterest-image-downloader`,
+    'x-default': `${site}/pinterest-image-downloader`,
+  });
+  registerAlternateGroup({
+    en: `${site}/tools/pinterest-font-generator`,
+    ru: `${site}/ru/tools/pinterest-font-generator`,
+    ar: `${site}/ar/tools/pinterest-font-generator`,
+    'x-default': `${site}/tools/pinterest-font-generator`,
+  });
+  registerAlternateGroup({
+    en: `${site}/tools/pinterest-size-guide`,
+    pt: `${site}/pt/tools/pinterest-size-guide`,
+    'x-default': `${site}/tools/pinterest-size-guide`,
+  });
+  registerAlternateGroup({
+    en: `${site}/tools/pinterest-color-palette-generator`,
+    fr: `${site}/fr/tools/pinterest-color-palette-generator`,
+    'x-default': `${site}/tools/pinterest-color-palette-generator`,
+  });
   const hinglishHubPairs = [
     ['/blog', '/hinglish/blog'],
     ['/how-to-download-pinterest-videos', '/hinglish/guides'],
@@ -149,9 +186,7 @@ export async function GET() {
     ['/blog/privacy-first-pinterest-downloader-extension', '/hinglish/blog/safe-pinterest-downloader-extension-kaise-chune'],
   ];
   for (const [englishPath, hinglishPath] of hinglishHubPairs) {
-    const group = { en: `${site}${englishPath}`, 'hi-Latn': `${site}${hinglishPath}`, 'x-default': `${site}${englishPath}` };
-    const links = Object.entries(group).map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`).join('\n');
-    for (const href of Object.values(group)) alternatesByUrl.set(href, links);
+    registerAlternateGroup({ en: `${site}${englishPath}`, 'hi-Latn': `${site}${hinglishPath}`, 'x-default': `${site}${englishPath}` });
   }
   const arabicPairs = [
     ['/blog', '/hinglish/blog', '/ar/blog'],
@@ -163,9 +198,7 @@ export async function GET() {
     ['/blog/pinterest-video-quality-720p-1080p-4k', '/hinglish/blog/pinterest-video-quality-720p-1080p-4k-formats', '/ar/blog/pinterest-video-quality-720p-1080p-4k'],
   ];
   for (const [englishPath, hinglishPath, arabicPath] of arabicPairs) {
-    const group = { en: `${site}${englishPath}`, ar: `${site}${arabicPath}`, 'hi-Latn': `${site}${hinglishPath}`, 'x-default': `${site}${englishPath}` };
-    const links = Object.entries(group).map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`).join('\n');
-    for (const href of Object.values(group)) alternatesByUrl.set(href, links);
+    registerAlternateGroup({ en: `${site}${englishPath}`, ar: `${site}${arabicPath}`, 'hi-Latn': `${site}${hinglishPath}`, 'x-default': `${site}${englishPath}` });
   }
   const aboutUrls = {
     en: `${site}/about`,
@@ -178,12 +211,8 @@ export async function GET() {
     ar: `${site}/ar/about`,
     'hi-Latn': `${site}/hinglish/about`,
   };
-  const aboutGroup = { ...aboutUrls, 'x-default': `${site}/about` };
-  const aboutAlternateLinks = Object.entries(aboutGroup)
-    .map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`)
-    .join('\n');
-  for (const href of Object.values(aboutGroup)) alternatesByUrl.set(href, aboutAlternateLinks);
-  const entries = [...paths, ...toolPaths, ...cmsPaths].map(([path, changeFrequency, priority, pageLastModified = lastModified]) => {
+  registerAlternateGroup({ ...aboutUrls, 'x-default': `${site}/about` });
+  const entries = [...paths, ...toolPaths, ...BATCH1_ALL_SITEMAP_ENTRIES, ...cmsPaths].map(([path, changeFrequency, priority, pageLastModified = lastModified]) => {
     const url = `${site}${path}`;
     const alternateLinks = path === '' || Object.values(languages).includes(url)
       ? Object.entries({ ...languages, 'x-default': `${site}/` })

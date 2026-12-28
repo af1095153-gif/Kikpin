@@ -311,6 +311,7 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
                 <li><a href="/pinterest-video-downloader" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Pinterest Video Downloader</a></li>
                 <li><a href="/pinterest-image-downloader" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Pinterest Image &amp; Photo Downloader</a></li>
                 <li><a href="/pinterest-gif-downloader" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Pinterest GIF Downloader</a></li>
+                <li><a href="/pinterest-audio-downloader" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Pinterest Audio &amp; MP3 Downloader</a></li>
                 <li><a href="/pinterest-thumbnail-downloader" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">Pinterest thumbnail downloader</a></li>
                 <li><a href="/how-to-download-pinterest-videos" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">How to Download Pinterest Videos (All Devices)</a></li>
                 <li><a href="/tools" className="font-semibold text-zinc-200 underline underline-offset-4 hover:text-white">9 Free Pinterest Creator Tools</a></li>

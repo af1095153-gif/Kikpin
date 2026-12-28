@@ -21,10 +21,12 @@ export function proxy(request) {
   }
   const isArabicReferer = refererPath.startsWith('/ar/') || refererPath === '/ar';
   const hasArabicPreference = request.cookies.get('kikpin_locale')?.value === 'ar';
+  const firstSegment = pathname.split('/').filter(Boolean)[0];
   const isArabicPath = pathname === '/ar' || pathname.startsWith('/ar/');
   const isHinglishPath = pathname === '/hinglish' || pathname.startsWith('/hinglish/');
+  const isExplicitLocalePath = locales.includes(firstSegment);
   const isEmbedPath = pathname === '/embed' || pathname.startsWith('/embed/');
-  const localizedPath = (isArabicReferer || hasArabicPreference) && !isArabicPath && !isHinglishPath && !isEmbedPath && !localeSwitch && !isStaticAsset && !isWellKnown && pathname !== '/sitemap.xml' && pathname !== '/robots.txt'
+  const localizedPath = (isArabicReferer || hasArabicPreference) && !isArabicPath && !isExplicitLocalePath && !isHinglishPath && !isEmbedPath && !localeSwitch && !isStaticAsset && !isWellKnown && pathname !== '/sitemap.xml' && pathname !== '/robots.txt'
     ? `/ar${pathname === '/' ? '' : pathname}`
     : pathname;
   const localizedAlias = localizedPath.startsWith('/ar/') ? localizedPath.slice(3) : localizedPath;
@@ -38,7 +40,6 @@ export function proxy(request) {
     return NextResponse.redirect(destination, 307);
   }
 
-  const firstSegment = pathname.split('/').filter(Boolean)[0];
   const locale = isHinglishPath ? 'hi-Latn' : locales.includes(firstSegment) ? firstSegment : 'en';
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-kikpin-locale', locale);

@@ -351,7 +351,7 @@ test('six scoped SEO fixes keep unique metadata, schema, and Spanish sections', 
   assert.ok(thumbnail.includes("'@type': 'BreadcrumbList'"));
   assert.ok(thumbnail.includes("'@type': 'HowTo'"));
   assert.ok(thumbnail.includes("'@type': 'FAQPage'"));
-  assert.ok(thumbnail.includes('Free Pinterest thumbnail downloader'));
+  assert.ok(thumbnail.includes('Pinterest Video Thumbnail Downloader – Full HD Cover Free'));
   assert.ok(!thumbnail.includes('FAQStructuredData'));
   assert.ok(sitemap.includes("['/how-to-download-pinterest-videos', 'monthly', 0.6, '2026-12-26']"));
 });

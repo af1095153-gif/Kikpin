@@ -50,21 +50,21 @@ const devices = [
 ];
 
 const creatorTools = [
+  ['Pinterest Audio (MP3) Downloader', '/hinglish/pinterest-audio-downloader', 'Pinterest video se sirf sound ya music MP3/M4A me browser ke andar download karein.'],
+  ['Photo Gallery Me Save Karein', '/hinglish/pinterest-image-downloader', 'Original HD Pinterest photos bina screenshot aur bina blur direct gallery me save karein.'],
+  ['Pinterest GIF Downloader', '/hinglish/pinterest-gif-downloader', 'Animated Pinterest GIFs bina watermark original GIF ya MP4 me download karein.'],
   ['Pinterest Thumbnail Downloader', '/pinterest-thumbnail-downloader', 'Pinterest video ka thumbnail ya cover image JPG me kaise download kare.'],
   ['pin.it Link Expander', '/pin-it-link-expander', 'pin.it short link ko full Pinterest Pin URL aur ID me expand karein.'],
   ['WebP to JPG Converter', '/tools/pinterest-webp-to-jpg', 'Pinterest WebP image ko JPG ya PNG me online free convert karein (batch me, bina upload kiye).'],
   ['Pinterest Image Resizer', '/tools/pinterest-image-resizer', 'Photo ko Pinterest Pin size (1000x1500 aur 8 presets) me resize karein.'],
   ['Pinterest Font Generator', '/tools/pinterest-font-generator', 'Pinterest bio, profile name aur board title ke liye 15+ stylish Unicode fonts copy-paste karein.'],
-  ['Color Palette Generator', '/tools/pinterest-color-palette-generator', 'Kisi bhi photo ya Pin image se 5 main HEX aur RGB color codes turant nikalein.'],
-  ['Pinterest Character Counter', '/tools/pinterest-character-counter', 'Pin title, description, bio aur board name ki character limit aur feed cutoff check karein.'],
-  ['Pinterest Safe Zone Checker', '/tools/pinterest-safe-zone-checker', 'Tall Pin publish karne se pehle feed crop aur UI overlay safe zone preview dekhein.'],
 ];
 
 export const hinglishFaqs = [
   ['Pinterest se video download kaise kare bina app aur bina watermark ke?', 'Public Pin ka link copy karein, kikpin.me/hinglish kholein, link paste karke Media Nikalein dabayein aur available MP4 download karein. Koi app ya login nahi chahiye, aur KikPin koi watermark nahi lagata. Quality wahi rehti hai jo Pinterest source me deta hai, jaise 720p ya 1080p.'],
   ['Android aur iPhone gallery (Camera Roll) me Pinterest video kaise save kare?', 'Android par Chrome me link paste karke download karein; file Downloads folder me aati hai aur Gallery me bhi dikhne lagti hai. iPhone par Safari se download karein, phir Files → Downloads me file kholein aur Share → Save Video se Photos (Camera Roll) me save karein.'],
   ['Kya pin.it short link se video aur photo download ho jata hai?', 'Haan. pin.it/... short link ya pinterest.com/pin/... full link dono paste kar sakte hain. KikPin short link ko resolve karke public Pin ka available video ya photo nikal deta hai.'],
-  ['Kya Pinterest Idea Pin audio ke sath download hota hai?', 'Idea Pin ka audio tabhi video ke sath aata hai jab Pinterest ke source clip me audio maujood ho. Multi-slide Idea Pin ke har available clip ko alag download kar sakte hain. KikPin alag se MP3 audio file nahi nikalta.'],
+  ['Kya Pinterest Idea Pin audio ke sath download hota hai?', 'Idea Pin ka audio tabhi video ke sath aata hai jab Pinterest ke source clip me audio maujood ho. Multi-slide Idea Pin ke har available clip ko alag download kar sakte hain, aur source me sound hone par browser me hi sirf MP3 ya M4A audio bhi save kar sakte hain.'],
   ['Pinterest se HD photo, GIF aur carousel slides kaise download kare?', 'Public Pin ka link paste karein aur Media Nikalein dabayein. Photo original high resolution me, animated GIF uske source format me, aur carousel ke har slide ko alag-alag preview karke download karein.'],
   ['Pinterest video ka thumbnail (cover image) kaise download kare?', 'Pin link extract karke video ke sath available thumbnail use karein, ya KikPin ke free Pinterest Thumbnail Downloader tool me Pin link daal kar cover image JPG me save karein.'],
   ['Pinterest WebP photo ko JPG me kaise convert kare bina kisi software ke?', 'KikPin ke free WebP to JPG Converter kholen, WebP image select karein aur JPG ya PNG me convert karein. Conversion browser me HTML5 Canvas se hota hai, photo server par upload nahi hoti.'],
