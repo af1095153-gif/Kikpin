@@ -19,6 +19,7 @@ export const metadata = {
   title: 'Supported Pinterest URLs and media formats | KikPin',
   description: 'Reference for Pinterest URLs and public media formats supported by KikPin, including pin.it, regional links, videos, carousels, and images.',
   alternates: { canonical: 'https://kikpin.me/supported-urls' },
+  openGraph: { url: 'https://kikpin.me/supported-urls', type: 'website', siteName: 'KikPin' },
 };
 
 export default function SupportedUrlsPage() {

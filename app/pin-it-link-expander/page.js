@@ -5,6 +5,7 @@ export const metadata = {
   title: 'pin.it Link Expander — Pinterest URL Unshortener | KikPin',
   description: 'Expand a public pin.it short link into its canonical Pinterest Pin URL, identify the Pin ID, copy the cleaned link, and open it in the downloader.',
   alternates: { canonical: 'https://kikpin.me/pin-it-link-expander', languages: { en: 'https://kikpin.me/pin-it-link-expander', ar: 'https://kikpin.me/ar/pin-it-link-expander', 'x-default': 'https://kikpin.me/pin-it-link-expander' } },
+  openGraph: { url: 'https://kikpin.me/pin-it-link-expander', type: 'website', siteName: 'KikPin' },
 };
 
 const faqs = [

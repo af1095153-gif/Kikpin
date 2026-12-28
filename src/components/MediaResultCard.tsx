@@ -8,10 +8,12 @@ import {
   Image as ImageIcon,
   Layers,
   Loader2,
+  Music,
   RefreshCw,
 } from 'lucide-react';
 import type { ExtractionStatus, PinMediaResult } from '../types/pinterest';
 import { buildDownloadProxyUrl, formatShortHost } from '../utils/pinterestClient';
+import { formatDurationSeconds, getAudioLabels } from '../../lib/audioLabels.js';
 
 interface MediaResultCardProps {
   status: ExtractionStatus;
@@ -36,12 +38,18 @@ export function MediaResultCard({
   locale = 'en',
 }: MediaResultCardProps) {
   const copy = locale === 'ar' ? labels.ar : labels.en;
+  const audioCopy = getAudioLabels(locale);
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(0);
   const [selectedVariantUrl, setSelectedVariantUrl] = useState<string | null>(null);
   const [downloading, setDownloading] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
   const [imageLoadFailed, setImageLoadFailed] = useState(false);
+  const [audioBusy, setAudioBusy] = useState(false);
+  const [audioStageText, setAudioStageText] = useState<string>('');
+  const [audioNotice, setAudioNotice] = useState<string | null>(null);
+  const [audioDisabled, setAudioDisabled] = useState(false);
+  const [audioSavedSize, setAudioSavedSize] = useState<string | null>(null);
 
   if (status === 'idle') {
     return null;
@@ -129,8 +137,55 @@ export function MediaResultCard({
   const activeMediaUrl = activeSlide ? activeSlide.mediaUrl : selectedVariant?.url || result.mediaUrl;
   const activeThumbUrl = activeSlide ? activeSlide.thumbnailUrl : result.thumbnailUrl;
   const activeResolution = activeSlide ? activeSlide.resolution : selectedVariant?.resolution || result.resolution;
+  const activeFormat = activeSlide?.format || result.format || (activeType === 'video' ? 'MP4' : null);
+  const activeSizeBytes = activeSlide ? activeSlide.fileSizeBytes : result.fileSizeBytes;
+  const activeSizeFormatted = activeSlide ? activeSlide.fileSizeFormatted : result.fileSizeFormatted;
+  const activeDuration = formatDurationSeconds(activeSlide ? activeSlide.durationSeconds : result.durationSeconds);
+  const activeHasAudio = activeSlide ? activeSlide.hasAudio : result.hasAudio;
+  const knownNoAudio = activeHasAudio === false;
+  const previewPills = [activeFormat, activeResolution, activeSizeFormatted, activeDuration].filter(Boolean) as string[];
 
   const proxyUrl = buildDownloadProxyUrl(activeMediaUrl, activeType);
+
+  const handleExtractAudio = async (format: 'mp3' | 'm4a' = 'mp3') => {
+    setAudioBusy(true);
+    setAudioNotice(null);
+    setAudioSavedSize(null);
+    setAudioStageText(audioCopy.loading);
+    try {
+      const { extractAudioFromVideo } = await import('../../lib/client/extractAudio');
+      const outcome = await extractAudioFromVideo({
+        mediaUrl: activeMediaUrl,
+        sourceUrl: result.sourceUrl,
+        format,
+        knownSizeBytes: activeSizeBytes ?? null,
+        onStage: (stage) => {
+          setAudioStageText(
+            stage === 'loading' ? audioCopy.loading : stage === 'extracting' ? audioCopy.extracting : audioCopy.done,
+          );
+        },
+      });
+      if (outcome.ok) {
+        setAudioSavedSize(outcome.sizeFormatted);
+        setAudioStageText(`${audioCopy.done} (${outcome.sizeFormatted})`);
+      } else if (outcome.ok === false && outcome.reason === 'no_audio') {
+        setAudioDisabled(true);
+        setAudioNotice(audioCopy.noAudio);
+        setAudioStageText('');
+      } else if (outcome.ok === false && outcome.reason === 'too_large') {
+        setAudioNotice(audioCopy.tooLarge);
+        setAudioStageText('');
+      } else {
+        setAudioNotice(audioCopy.failed);
+        setAudioStageText('');
+      }
+    } catch {
+      setAudioNotice(audioCopy.failed);
+      setAudioStageText('');
+    } finally {
+      setAudioBusy(false);
+    }
+  };
 
   const handleDownloadToDevice = async () => {
     setDownloading(true);
@@ -270,6 +325,10 @@ export function MediaResultCard({
                       onClick={() => {
                         setSelectedSlideIndex(idx);
                         setImageLoadFailed(false);
+                        setAudioDisabled(false);
+                        setAudioNotice(null);
+                        setAudioStageText('');
+                        setAudioSavedSize(null);
                       }}
                       className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] ${
                         isActive
@@ -352,6 +411,20 @@ export function MediaResultCard({
           </div>
 
           <div className="space-y-3">
+            {previewPills.length > 0 && (
+              <div
+                data-testid="media-preview-pills"
+                className="flex flex-wrap items-center gap-1.5 text-xs font-mono tabular-nums text-zinc-200"
+              >
+                {previewPills.map((pill, pillIdx) => (
+                  <span key={`${pill}-${pillIdx}`} className="inline-flex items-center gap-1.5">
+                    {pillIdx > 0 && <span aria-hidden="true" className="text-zinc-600">•</span>}
+                    <span className="rounded-md border border-white/10 bg-white/[0.05] px-2 py-0.5">{pill}</span>
+                  </span>
+                ))}
+              </div>
+            )}
+
             <div className="flex flex-col gap-3 sm:flex-row">
               <button
                 type="button"
@@ -382,7 +455,7 @@ export function MediaResultCard({
                   type="button"
                   onClick={handleDownloadCoverJpg}
                   disabled={downloading}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-zinc-100 whitespace-nowrap transition-colors hover:bg-white/10 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-zinc-100 whitespace-nowrap transition-colors hover:bg-white/10 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] cursor-pointer"
                 >
                   <ImageIcon className="size-4" aria-hidden="true" />
                   <span>{copy.downloadCover}</span>
@@ -399,6 +472,49 @@ export function MediaResultCard({
                 <span>{copy.openRaw}</span>
               </a>
             </div>
+
+            {activeType === 'video' && (
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  data-testid="extract-mp3-button"
+                  disabled={audioBusy || audioDisabled || knownNoAudio}
+                  onClick={() => void handleExtractAudio('mp3')}
+                  className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-zinc-100 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] cursor-pointer"
+                >
+                  {audioBusy ? (
+                    <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                  ) : audioSavedSize ? (
+                    <Check className="size-3.5 text-emerald-400" aria-hidden="true" />
+                  ) : (
+                    <Music className="size-3.5 text-[#FF7182]" aria-hidden="true" />
+                  )}
+                  <span>{audioBusy ? audioStageText : audioCopy.extractMp3}</span>
+                </button>
+                {!audioDisabled && !knownNoAudio && (
+                  <button
+                    type="button"
+                    data-testid="extract-m4a-button"
+                    disabled={audioBusy}
+                    onClick={() => void handleExtractAudio('m4a')}
+                    className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/10 px-3.5 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-white/25 hover:text-white disabled:opacity-50 cursor-pointer"
+                  >
+                    {audioCopy.extractM4a}
+                  </button>
+                )}
+              </div>
+            )}
+
+            {audioStageText && !audioBusy && (
+              <p role="status" className="text-xs text-emerald-300">
+                {audioStageText}
+              </p>
+            )}
+            {(audioNotice || knownNoAudio) && (
+              <p role="status" className="text-xs text-amber-300">
+                {audioNotice || audioCopy.noAudio}
+              </p>
+            )}
 
             {downloadError && (
               <p role="alert" className="text-xs text-amber-300">

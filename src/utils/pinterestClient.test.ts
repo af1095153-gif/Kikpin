@@ -19,6 +19,21 @@ test('validatePinUrlInput validates pinterest.com, regional domains, pin.it, and
   assert.equal(shareText.normalized, 'https://www.pinterest.com/pin/123456/sent/?invite_code=xyz');
 
   assert.equal(validatePinUrlInput('https://fr.pinterest.com/pin/555/').valid, true);
+  for (const regional of [
+    'https://ru.pinterest.com/pin/123456/',
+    'http://in.pinterest.com/pin/234567/',
+    'https://br.pinterest.com/pin/345678/',
+    'https://es.pinterest.com/pin/456789/',
+    'https://de.pinterest.com/pin/567890/',
+    'https://fr.pinterest.com/pin/678901/',
+    '//RU.pinterest.com/pin/789012/',
+    'ru.pinterest.com/pin/890123/',
+  ]) {
+    const res = validatePinUrlInput(regional);
+    assert.equal(res.valid, true, `Expected valid: ${regional}`);
+    assert.ok(res.normalized?.startsWith('https://'), `Expected https normalization: ${res.normalized}`);
+  }
+  assert.equal(validatePinUrlInput('https://RU.PINTEREST.COM/pin/111/').normalized, 'https://ru.pinterest.com/pin/111/');
   const bareShareText = validatePinUrlInput('Check out this Pin pin.it/abc123, save it!');
   assert.equal(bareShareText.valid, true);
   assert.equal(bareShareText.normalized, 'https://pin.it/abc123');

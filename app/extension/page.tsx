@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     'Install the free, privacy-first KikPin Manifest V3 browser extension for Microsoft Edge and Firefox to download Pinterest videos in 1 click.',
   alternates: { canonical: 'https://kikpin.me/extension' },
+  openGraph: { url: 'https://kikpin.me/extension', type: 'website', siteName: 'KikPin' },
 };
 
 export default function ExtensionPage() {

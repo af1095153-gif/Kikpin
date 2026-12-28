@@ -9,10 +9,13 @@
     "build:vercel": "next build",
     "start": "next start --hostname 0.0.0.0",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/*.test.ts server/*.test.ts"
+    "test": "tsx --test src/*.test.ts server/*.test.ts",
+    "indexnow": "node scripts/ping-indexnow.mjs"
   },
   "dependencies": {
+    "@mediabunny/mp3-encoder": "^1.66.8",
     "lucide-react": "^0.546.0",
+    "mediabunny": "^1.66.8",
     "next": "^16.0.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",

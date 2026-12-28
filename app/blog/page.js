@@ -15,6 +15,7 @@ export const metadata = {
       'x-default': 'https://kikpin.me/blog',
     },
   },
+  openGraph: { url: 'https://kikpin.me/blog', type: 'website', siteName: 'KikPin' },
 };
 
 export default async function BlogPage() {

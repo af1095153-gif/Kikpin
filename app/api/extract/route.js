@@ -1,4 +1,5 @@
 import { extractPinMedia, PinExtractionError } from '../../../server/pinterestCore.js';
+import { attachMediaMetadata } from '../../../server/mediaProbe.js';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -20,7 +21,8 @@ export async function GET(request) {
 
   try {
     const media = await extractPinMedia(rawUrl);
-    return Response.json(media, { status: 200, headers: corsHeaders });
+    const enriched = await attachMediaMetadata(media);
+    return Response.json(enriched, { status: 200, headers: corsHeaders });
   } catch (error) {
     const isPinError = error instanceof PinExtractionError;
     const payload = {

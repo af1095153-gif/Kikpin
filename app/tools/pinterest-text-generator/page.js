@@ -42,6 +42,7 @@ export const metadata = {
   description:
     'Generate 5 SEO Pinterest Pin titles under 100 characters, 3 descriptions (200–500 characters), and 3 alt-text options under 500 characters. Free, 100% private in your browser, no login.',
   alternates: { canonical: 'https://kikpin.me/tools/pinterest-text-generator' },
+  openGraph: { url: 'https://kikpin.me/tools/pinterest-text-generator', type: 'website', siteName: 'KikPin' },
 };
 
 export default function PinterestTextGeneratorPage() {

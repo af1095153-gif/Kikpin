@@ -5,6 +5,7 @@ export const metadata = {
   title: 'Pinterest Pin Safe Zone Checker & Feed Crop Preview | KikPin',
   description: 'Preview 2:3 feed cropping and interface overlays on tall Pinterest Pins. Check safe zones for text and faces locally in your browser.',
   alternates: { canonical: 'https://kikpin.me/tools/pinterest-safe-zone-checker' },
+  openGraph: { url: 'https://kikpin.me/tools/pinterest-safe-zone-checker', type: 'website', siteName: 'KikPin' },
 };
 
 const faqs = [

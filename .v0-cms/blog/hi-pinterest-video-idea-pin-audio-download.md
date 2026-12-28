@@ -19,7 +19,7 @@ Pinterest वीडियो डाउनलोड करने के लिए
 ## वीडियो सेव करने के steps
 
 1. Public Pin खोलें, **Share** पर tap करें और **Copy link** चुनें।
-2. पूरा URL [KikPin](/hi) में paste करके **Extract Media** दबाएँ।
+2. पूरा URL [KikPin](/hi) में paste करके **मीडिया खोजें** दबाएँ।
 3. Pin के लिए मिले video या clips देखें और सही file चुनें।
 4. Download के बाद किसी भरोसेमंद media player में खोलकर sound check करें।
 
@@ -39,7 +39,7 @@ KikPin source में मौजूद audio को preserve करता ह�
 
 ## Android Chrome पर डाउनलोड
 
-Pinterest में public Pin खोलें, **Share** दबाकर **Copy link** चुनें। Android के Chrome में KikPin खोलें, URL paste करें और **Extract Media** चलाएँ। नतीजों में video की duration और preview देखकर सही clip चुनें। Download शुरू होने पर Chrome की download list में progress पूरा होने दें; फिर **Downloads** folder से file खोलें। कुछ फोन notification में ही file दिखाते हैं, जबकि कुछ में पहले file manager खोलना पड़ता है। Gallery में video तुरंत न दिखे तो कुछ समय दें और Downloads से सीधे play करके देखें। फोन में जगह कम हो तो पहले storage खाली करें, फिर एक नई download करें।
+Pinterest में public Pin खोलें, **Share** दबाकर **Copy link** चुनें। Android के Chrome में KikPin खोलें, URL paste करें और **मीडिया खोजें** चलाएँ। नतीजों में video की duration और preview देखकर सही clip चुनें। Download शुरू होने पर Chrome की download list में progress पूरा होने दें; फिर **Downloads** folder से file खोलें। कुछ फोन notification में ही file दिखाते हैं, जबकि कुछ में पहले file manager खोलना पड़ता है। Gallery में video तुरंत न दिखे तो कुछ समय दें और Downloads से सीधे play करके देखें। फोन में जगह कम हो तो पहले storage खाली करें, फिर एक नई download करें।
 
 ## iPhone Safari में Photos तक
 

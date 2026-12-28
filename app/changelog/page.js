@@ -25,6 +25,7 @@ export const metadata = {
   title: 'KikPin Changelog — Real Product Updates & Release Dates',
   description: 'Read real KikPin updates from December 2026 and November 2026, including the Pin text generator, Hinglish and Arabic support, creator tools, and Manifest V3 extensions.',
   alternates: { canonical: 'https://kikpin.me/changelog' },
+  openGraph: { url: 'https://kikpin.me/changelog', type: 'website', siteName: 'KikPin' },
 };
 
 export default function ChangelogPage() {

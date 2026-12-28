@@ -20,7 +20,7 @@ Public Pinterest Pin को फोन पर सेव करने के ल�
 ## iPhone: Safari, Files और Photos
 
 1. Pinterest में public Pin खोलें, **Share** tap करें और **Copy link** चुनें।
-2. Safari में KikPin खोलकर link paste करें और **Extract Media** दबाएँ।
+2. Safari में KikPin खोलकर link paste करें और **मीडिया खोजें** दबाएँ।
 3. Video download करें; **Files > Downloads** में MP4 ढूँढें।
 4. **Share** tap करके **Save Video** चुनें, ताकि file Photos में जुड़ जाए।
 
