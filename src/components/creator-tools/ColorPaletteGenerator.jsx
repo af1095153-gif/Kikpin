@@ -167,7 +167,55 @@ function extractDominantColors(image) {
   return palette.slice(0, 5);
 }
 
-export function ColorPaletteGenerator() {
+const paletteLabels = {
+  en: {
+    section: 'Pinterest image color palette generator',
+    dropLabel: 'Drop an image here or choose a file',
+    formatsLabel: 'PNG, JPG, WebP, and other browser-readable image formats',
+    sampled: 'Five distinct dominant colors, sampled in your browser.',
+    copyHex: 'Copy HEX',
+    copyRgb: 'Copy RGB',
+    copied: 'Copied!',
+    copyAll: 'Copy All Palette',
+    copyCss: 'Copy CSS Variables',
+    copyTailwind: 'Copy Tailwind Colors',
+    downloadPng: 'Download Palette Card (PNG)',
+    canvasTitle: 'Pinterest color palette',
+    privacyNote: 'Your image is sampled locally and is never uploaded.',
+    colorAlt: 'Image used to extract a color palette',
+    colorLabel: 'Color',
+    readErr: 'Could not read image colors.',
+    openErr: 'This image could not be opened in your browser.',
+    clipErr: 'Clipboard access is unavailable. Select the color code and copy it manually.',
+    canvasErr: 'Canvas is not available in this browser.',
+    cardErr: 'Could not create the palette card.',
+  },
+  fr: {
+    section: 'Nuancier couleur Pinterest',
+    dropLabel: 'Déposez une image ici ou choisissez un fichier',
+    formatsLabel: 'PNG, JPG, WebP et autres formats lisibles dans le navigateur',
+    sampled: 'Cinq couleurs dominantes distinctes, extraites localement dans votre navigateur.',
+    copyHex: 'Copier HEX',
+    copyRgb: 'Copier RGB',
+    copied: 'Copié !',
+    copyAll: 'Copier la palette',
+    copyCss: 'Copier les variables CSS',
+    copyTailwind: 'Copier config Tailwind',
+    downloadPng: 'Télécharger le nuancier (PNG)',
+    canvasTitle: 'Nuancier couleur Pinterest',
+    privacyNote: 'Votre image est analysée localement et n’est jamais envoyée vers un serveur.',
+    colorAlt: 'Image utilisée pour extraire le nuancier de couleurs',
+    colorLabel: 'Couleur',
+    readErr: 'Impossible de lire les couleurs de l’image.',
+    openErr: 'Cette image n’a pas pu être ouverte dans votre navigateur.',
+    clipErr: 'Presse-papiers indisponible. Sélectionnez et copiez le code manuellement.',
+    canvasErr: 'Canvas n’est pas disponible dans ce navigateur.',
+    cardErr: 'Impossible de créer la carte du nuancier.',
+  },
+};
+
+export function ColorPaletteGenerator({ locale = 'en' }) {
+  const copy = paletteLabels[locale] || paletteLabels.en;
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState('');
   const [colors, setColors] = useState([]);
@@ -188,10 +236,10 @@ export function ColorPaletteGenerator() {
         setColors(extractDominantColors(image));
         setError('');
       } catch (caught) {
-        setError(caught instanceof Error ? caught.message : 'Could not read image colors.');
+        setError(caught instanceof Error ? caught.message : copy.readErr);
       }
     };
-    image.onerror = () => setError('This image could not be opened in your browser.');
+    image.onerror = () => setError(copy.openErr);
     image.src = url;
     setPreviewUrl(url);
     return () => {
@@ -199,7 +247,7 @@ export function ColorPaletteGenerator() {
       image.onerror = null;
       URL.revokeObjectURL(url);
     };
-  }, [file]);
+  }, [file, copy.readErr, copy.openErr]);
 
   useEffect(() => () => {
     if (timerRef.current) window.clearTimeout(timerRef.current);
@@ -218,7 +266,7 @@ export function ColorPaletteGenerator() {
       setError('');
       showCopied(`${color.hex}-${format}`);
     } catch {
-      setError('Clipboard access is unavailable. Select the color code and copy it manually.');
+      setError(copy.clipErr);
     }
   }
 
@@ -234,7 +282,7 @@ export function ColorPaletteGenerator() {
       setError('');
       showCopied(format);
     } catch {
-      setError('Clipboard access is unavailable. Copy the generated values manually.');
+      setError(copy.clipErr);
     }
   }
 
@@ -245,14 +293,14 @@ export function ColorPaletteGenerator() {
     canvas.height = 630;
     const context = canvas.getContext('2d');
     if (!context) {
-      setError('Canvas is not available in this browser.');
+      setError(copy.canvasErr);
       return;
     }
     context.fillStyle = '#111114';
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.fillStyle = '#FFFFFF';
     context.font = 'bold 42px sans-serif';
-    context.fillText('Pinterest color palette', 56, 82);
+    context.fillText(copy.canvasTitle, 56, 82);
     const gap = 18;
     const swatchWidth = (canvas.width - 112 - gap * (colors.length - 1)) / colors.length;
     colors.forEach((color, index) => {
@@ -265,7 +313,7 @@ export function ColorPaletteGenerator() {
     });
     canvas.toBlob((blob) => {
       if (!blob) {
-        setError('Could not create the palette card.');
+        setError(copy.cardErr);
         return;
       }
       const url = URL.createObjectURL(blob);
@@ -281,24 +329,30 @@ export function ColorPaletteGenerator() {
   }
 
   return (
-    <section aria-label="Pinterest image color palette generator" className="rounded-2xl border border-white/10 bg-[#111114] p-5 sm:p-7">
-      <ImageUploader file={file} onFile={(nextFile) => { setFile(nextFile); setError(''); setCopied(''); }} id="palette-image" />
-      {previewUrl && file && <div className="mt-5 flex items-center gap-4 rounded-xl border border-white/[0.08] bg-[#0B0B0E] p-3"><img src={previewUrl} alt="Image used to extract a color palette" className="size-16 rounded-lg object-cover" /><div><p className="text-sm font-medium text-white">{file.name}</p><p className="mt-1 text-xs text-zinc-500">Five distinct dominant colors, sampled in your browser.</p></div></div>}
+    <section aria-label={copy.section} className="rounded-2xl border border-white/10 bg-[#111114] p-5 sm:p-7">
+      <ImageUploader
+        file={file}
+        onFile={(nextFile) => { setFile(nextFile); setError(''); setCopied(''); }}
+        id="palette-image"
+        dropLabel={copy.dropLabel}
+        formatsLabel={copy.formatsLabel}
+      />
+      {previewUrl && file && <div className="mt-5 flex items-center gap-4 rounded-xl border border-white/[0.08] bg-[#0B0B0E] p-3"><img src={previewUrl} alt={copy.colorAlt} className="size-16 rounded-lg object-cover" /><div><p className="text-sm font-medium text-white">{file.name}</p><p className="mt-1 text-xs text-zinc-500">{copy.sampled}</p></div></div>}
       {colors.length > 0 && (
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {colors.map((color, index) => (
             <article key={`${color.hex}-${index}`} className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#141418]">
-              <div className="h-24" style={{ backgroundColor: color.hex }} role="img" aria-label={`Color ${index + 1}: ${color.hex}`} />
+              <div className="h-24" style={{ backgroundColor: color.hex }} role="img" aria-label={`${copy.colorLabel} ${index + 1}: ${color.hex}`} />
               <div className="space-y-2 p-3">
                 <p className="flex items-center gap-2 text-sm font-bold text-white"><Palette aria-hidden="true" className="size-3.5 text-[#FF7182]" />{color.hex}</p>
                 <p className="font-mono text-[11px] text-zinc-400">{color.rgb}</p>
                 <button type="button" onClick={() => copyColor(color, 'hex')} className="flex min-h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-white/10 px-2 text-xs font-semibold text-zinc-300 hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
                   {copied === `${color.hex}-hex` ? <Check aria-hidden="true" className="size-3.5" /> : <Copy aria-hidden="true" className="size-3.5" />}
-                  {copied === `${color.hex}-hex` ? 'Copied!' : 'Copy HEX'}
+                  {copied === `${color.hex}-hex` ? copy.copied : copy.copyHex}
                 </button>
                 <button type="button" onClick={() => copyColor(color, 'rgb')} className="flex min-h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-white/10 px-2 text-xs font-semibold text-zinc-300 hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
                   {copied === `${color.hex}-rgb` ? <Check aria-hidden="true" className="size-3.5" /> : <Copy aria-hidden="true" className="size-3.5" />}
-                  {copied === `${color.hex}-rgb` ? 'Copied!' : 'Copy RGB'}
+                  {copied === `${color.hex}-rgb` ? copy.copied : copy.copyRgb}
                 </button>
               </div>
             </article>
@@ -308,21 +362,21 @@ export function ColorPaletteGenerator() {
       {colors.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="button" onClick={() => copyPalette('all')} className="min-h-10 rounded-lg bg-[#E60023] px-3 text-xs font-semibold text-white hover:bg-[#CC001F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-            {copied === 'all' ? 'Copied!' : 'Copy All Palette'}
+            {copied === 'all' ? copy.copied : copy.copyAll}
           </button>
           <button type="button" onClick={() => copyPalette('css')} className="min-h-10 rounded-lg border border-white/10 px-3 text-xs font-semibold text-zinc-200 hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
-            {copied === 'css' ? 'Copied!' : 'Copy CSS Variables'}
+            {copied === 'css' ? copy.copied : copy.copyCss}
           </button>
           <button type="button" onClick={() => copyPalette('tailwind')} className="min-h-10 rounded-lg border border-white/10 px-3 text-xs font-semibold text-zinc-200 hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
-            {copied === 'tailwind' ? 'Copied!' : 'Copy Tailwind Colors'}
+            {copied === 'tailwind' ? copy.copied : copy.copyTailwind}
           </button>
           <button type="button" onClick={downloadPaletteCard} className="min-h-10 rounded-lg border border-white/10 px-3 text-xs font-semibold text-zinc-200 hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
-            Download Palette Card (PNG)
+            {copy.downloadPng}
           </button>
         </div>
       )}
       {error && <p role="alert" className="mt-4 text-sm text-rose-300">{error}</p>}
-      {!file && <p className="mt-4 text-xs text-zinc-500">Your image is sampled locally and is never uploaded.</p>}
+      {!file && <p className="mt-4 text-xs text-zinc-500">{copy.privacyNote}</p>}
     </section>
   );
 }

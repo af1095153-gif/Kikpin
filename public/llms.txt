@@ -11,20 +11,21 @@
 - [Pinterest Story Downloader](https://kikpin.me/pinterest-story-downloader): Save public Pinterest Story clips.
 - [Pinterest Carousel Downloader](https://kikpin.me/pinterest-carousel-downloader): Download all slides of a public Pinterest carousel.
 - [Pinterest Idea Pin Downloader](https://kikpin.me/pinterest-idea-pin-downloader): Download Idea Pins with source audio when Pinterest provides it.
-- [Pinterest Thumbnail Downloader](https://kikpin.me/pinterest-thumbnail-downloader): Save the thumbnail image of a public Pinterest Pin.
-- [pin.it Link Expander](https://kikpin.me/pin-it-link-expander): Resolve a short pin.it link to its full Pinterest Pin URL.
+- [Pinterest Audio & MP3 Downloader](https://kikpin.me/pinterest-audio-downloader): Extract MP3 or lossless original M4A audio from public Pinterest videos inside your browser (also localized in `/ru`, `/es`, `/pt`, `/fr`, `/de`, `/hi`, `/hinglish`, and `/ar`).
+- [Pinterest Thumbnail Downloader](https://kikpin.me/pinterest-thumbnail-downloader): Save the thumbnail image of a public Pinterest Pin (also localized in `/hi` and `/ar`).
+- [pin.it Link Expander](https://kikpin.me/pin-it-link-expander): Resolve a short pin.it link to its full Pinterest Pin URL (also localized in `/es`, `/ru`, `/pt`, `/fr`, `/de`, and `/ar`).
 
 ## Free Client-Side Creator Tools
 
 - [Creator Tools Hub](https://kikpin.me/tools): Free browser-based tools for Pinterest creators; files stay in your browser.
 - [Pinterest Pin Text Generator](https://kikpin.me/tools/pinterest-text-generator): Generate SEO Pin titles, descriptions, and alt text locally in your browser.
-- [Pinterest Font Generator](https://kikpin.me/tools/pinterest-font-generator): Create stylish text for Pinterest bios and Pin titles.
+- [Pinterest Font Generator](https://kikpin.me/tools/pinterest-font-generator): Create stylish text for Pinterest bios and Pin titles (also localized in `/ar` with Arabic Zakhrafa presets and `/ru`).
 - [Pinterest Image Resizer](https://kikpin.me/tools/pinterest-image-resizer): Resize images to common Pinterest sizes in your browser.
-- [Pinterest Color Palette Generator](https://kikpin.me/tools/pinterest-color-palette-generator): Extract a color palette from an image locally.
-- [Pinterest Character Counter](https://kikpin.me/tools/pinterest-character-counter): Count characters and check limits for Pinterest text.
+- [Pinterest Color Palette Generator](https://kikpin.me/tools/pinterest-color-palette-generator): Extract a color palette from an image locally (also localized in `/fr`).
+- [Pinterest Character Counter](https://kikpin.me/tools/pinterest-character-counter): Count characters and check accurate 2027 UI (500) vs API (800) limits for Pinterest text.
 - [Pinterest Safe Zone Checker](https://kikpin.me/tools/pinterest-safe-zone-checker): Preview safe zones for Pinterest Pin and Idea Pin layouts.
-- [Pinterest WebP to JPG Converter](https://kikpin.me/tools/pinterest-webp-to-jpg): Convert WebP images to JPG in the browser.
-- [2027 Pinterest Size Guide & Calculator](https://kikpin.me/tools/pinterest-size-guide): Interactive Pinterest dimensions, aspect ratio calculator, video safe zones, and free embeddable iframe widget.
+- [Pinterest WebP to JPG Converter](https://kikpin.me/tools/pinterest-webp-to-jpg): Fix Pinterest saving images as WebP by converting locally to JPG or PNG in the browser.
+- [2027 Pinterest Size Guide & Calculator](https://kikpin.me/tools/pinterest-size-guide): Interactive Pinterest dimensions, aspect ratio calculator, video safe zones, and free embeddable iframe widget (also localized in `/pt`).
 
 ## Guides & Documentation
 

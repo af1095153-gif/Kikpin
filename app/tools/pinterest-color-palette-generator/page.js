@@ -4,8 +4,15 @@ import { ToolPageFrame } from '../../../src/components/creator-tools/ToolPageFra
 export const metadata = {
   title: 'Pinterest Color Palette Generator — Extract Colors Free | KikPin',
   description: 'Extract five prominent colors from any Pin or photo in your browser. Copy HEX and RGB codes instantly—no upload, login, or API required.',
-  alternates: { canonical: 'https://kikpin.me/tools/pinterest-color-palette-generator' },
-  openGraph: { url: 'https://kikpin.me/tools/pinterest-color-palette-generator', type: 'website', siteName: 'KikPin' },
+  alternates: {
+    canonical: 'https://kikpin.me/tools/pinterest-color-palette-generator',
+    languages: {
+      en: 'https://kikpin.me/tools/pinterest-color-palette-generator',
+      fr: 'https://kikpin.me/fr/tools/pinterest-color-palette-generator',
+      'x-default': 'https://kikpin.me/tools/pinterest-color-palette-generator',
+    },
+  },
+  openGraph: { url: 'https://kikpin.me/tools/pinterest-color-palette-generator', type: 'website', siteName: 'KikPin', locale: 'en_US' },
 };
 
 const faqs = [

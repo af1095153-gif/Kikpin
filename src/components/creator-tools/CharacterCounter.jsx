@@ -5,12 +5,12 @@ import { Check, Copy, RotateCcw, TextCursorInput } from 'lucide-react';
 import { copyToClipboard } from './clipboard';
 
 const fields = [
-  { id: 'title', label: 'Pin Title', limit: 100, rows: 2, note: 'Pinterest allows up to 100 characters. Mobile feeds often cut off after about 35–40 characters.' },
-  { id: 'description', label: 'Pin Description', limit: 800, rows: 5, note: 'Pinterest allows up to 800 characters in 2026 (older guides still list 500). Front-load the most useful details.' },
-  { id: 'alt', label: 'Alt Text', limit: 500, rows: 3, note: 'Describe what appears in the image for screen readers and accessibility.' },
-  { id: 'bio', label: 'Profile Bio (About)', limit: 500, rows: 3, note: 'Use natural keywords and a clear description of your profile.' },
-  { id: 'displayName', label: 'Profile Display Name', limit: 65, rows: 2, note: 'Keep your profile name short and easy to recognize.' },
-  { id: 'board', label: 'Board Name', limit: 50, rows: 2, note: 'Keep your board title specific and easy to understand.' },
+  { id: 'title', label: 'Pin Title', limit: 100, rows: 2, note: '2027 limit: 100 characters. Mobile feeds often cut off after ~35–40 characters—front-load your keyword.' },
+  { id: 'description', label: 'Pin Description', limit: 800, rows: 5, note: '2027 UI vs. API note: 500 characters in the Pinterest web/mobile UI editor; up to 800 characters via the Pinterest API & approved schedulers.' },
+  { id: 'alt', label: 'Alt Text', limit: 500, rows: 3, note: '2027 limit: 500 characters. Describe clearly what appears in the image for accessibility and search.' },
+  { id: 'bio', label: 'Profile Bio (About)', limit: 500, rows: 3, note: '2027 limit: 500 characters (many outdated guides still list the old 160-character bio cap).' },
+  { id: 'displayName', label: 'Profile Display Name', limit: 65, rows: 2, note: '2027 limit: 65 characters. Keep your brand or creator name clear and easy to scan.' },
+  { id: 'board', label: 'Board Name', limit: 50, rows: 2, note: '2027 limit: 50 characters. Use specific, searchable topic phrases.' },
 ];
 
 const initialValues = Object.fromEntries(fields.map((field) => [field.id, '']));

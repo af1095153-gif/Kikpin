@@ -177,13 +177,129 @@ function describeRatio(width, height) {
 const EMBED_URL = 'https://kikpin.me/embed/pinterest-size-calculator';
 const EMBED_SNIPPET = `<iframe src="${EMBED_URL}" title="2027 Pinterest Size & Aspect Ratio Calculator" width="100%" height="580" style="border:0;border-radius:16px;overflow:hidden;max-width:760px;" loading="lazy"></iframe>\n<p style="font-size:12px;margin-top:6px;">Powered by <a href="https://kikpin.me/tools/pinterest-size-guide" target="_blank" rel="noopener">KikPin Pinterest Tools</a></p>`;
 
-export function PinterestSizeCalculator({ embedded = false }) {
+const sizeCalcCopy = {
+  en: {
+    aria: 'Interactive Pinterest size and aspect ratio calculator',
+    eyebrowEmbed: '2027 Pinterest Size Calculator',
+    eyebrow: 'Choose a 2027 preset or enter custom pixels',
+    hideSafe: 'Hide safe zones',
+    showSafe: 'Show safe zones',
+    width: 'Width (px)',
+    height: 'Height (px)',
+    ratio: 'Aspect Ratio',
+    resolution: 'Resolution',
+    ideal2x3: 'Ideal 2:3 Height',
+    formatLabel: 'Format:',
+    limitLabel: 'Limit:',
+    areaLabel: 'Area:',
+    copySpecs: 'Copy specs',
+    copied: 'Copied!',
+    safeLegend: 'Red = UI overlap · Green dashed = safe area',
+    safeHidden: 'Safe-zone overlay hidden',
+    feedCut: '2:3 feed cut',
+    embedFoot: '2027 Pinterest Dimensions Calculator',
+    poweredBy: 'Powered by KikPin Pinterest Tools',
+    tableTitle: '2027 Pinterest Image, Video & Idea Pin Specs',
+    tableSub: 'Quick reference for every Pinterest placement so your Pins stay sharp and uncropped on mobile and desktop.',
+    tableCaption: '2027 Pinterest dimensions, aspect ratios, file formats, and limits',
+    cols: ['Format', 'Dimensions (px)', 'Ratio', 'File Type', 'Size / Duration'],
+    embedTag: 'Free Blog Widget',
+    embedTitle: 'Embed This Calculator on Your Blog (Free)',
+    embedSub: 'Copy and paste this responsive iframe onto WordPress, Webflow, Notion, Ghost, or any HTML page. Zero tracking, instant load, and automatically kept up to date for 2027 specs.',
+    embedBtn: 'Copy Embed Code',
+    embedCopied: 'Copied Embed Code!',
+    embedPreview: 'Preview the standalone embed:',
+    presets: {},
+  },
+  pt: {
+    aria: 'Calculadora interativa de tamanhos e proporções do Pinterest',
+    eyebrowEmbed: 'Calculadora de Tamanhos Pinterest 2027',
+    eyebrow: 'Escolha um formato de 2027 ou digite os pixels',
+    hideSafe: 'Ocultar áreas seguras',
+    showSafe: 'Mostrar áreas seguras',
+    width: 'Largura (px)',
+    height: 'Altura (px)',
+    ratio: 'Proporção',
+    resolution: 'Resolução',
+    ideal2x3: 'Altura ideal 2:3',
+    formatLabel: 'Formato:',
+    limitLabel: 'Limite:',
+    areaLabel: 'Área:',
+    copySpecs: 'Copiar medidas',
+    copied: 'Copiado!',
+    safeLegend: 'Vermelho = interface do app · Verde = área segura',
+    safeHidden: 'Sobreposição de área segura oculta',
+    feedCut: 'Corte do feed 2:3',
+    embedFoot: 'Calculadora de Medidas Pinterest 2027',
+    poweredBy: 'Por KikPin Pinterest Tools',
+    tableTitle: 'Medidas de Imagem, Vídeo e Capa de Pasta do Pinterest (2027)',
+    tableSub: 'Referência rápida de todos os formatos do Pinterest para manter Pins e capas de pasta nítidos no celular e no computador.',
+    tableCaption: 'Tamanhos, proporções, formatos e limites do Pinterest em 2027',
+    cols: ['Formato', 'Dimensões (px)', 'Proporção', 'Tipo', 'Limite / Duração'],
+    embedTag: 'Widget Grátis para Blog',
+    embedTitle: 'Incorpore Esta Calculadora no Seu Blog (Grátis)',
+    embedSub: 'Copie e cole este iframe responsivo no WordPress, Webflow, Notion ou HTML. Sem rastreamento, carregamento rápido e sempre atualizado para 2027.',
+    embedBtn: 'Copiar Código Embed',
+    embedCopied: 'Código Copiado!',
+    embedPreview: 'Visualizar widget isolado:',
+    presets: {
+      standard: { label: 'Pin Padrão', notes: 'Formato vertical recomendado para o feed. Exibe sem cortes agressivos.' },
+      square: { label: 'Pin Quadrado', notes: 'Ideal para fotos de produto e carrosséis limpos.' },
+      long: { label: 'Pin Longo (Infográfico)', notes: 'Altura vertical máxima recomendada. Acima de 1:2.1 o feed corta o rodapé.' },
+      'video-vertical': { label: 'Pin de Vídeo (9:16)', notes: 'Vídeo vertical em tela cheia. Mantenha textos fora da barra superior e botões laterais.' },
+      'idea-pin': { label: 'Idea Pin / Story', notes: 'Idea Pins orgânicos exibem título e descrição até 790 px da borda inferior.' },
+      'video-standard': { label: 'Vídeo Padrão (2:3)', notes: 'Vídeo compacto nativo do feed que evita sobreposição excessiva da interface.' },
+      'profile-photo': { label: 'Foto de Perfil', notes: 'Centralize logos ou rostos no recorte circular. Mínimo 165×165 px; 400×400+ fica nítido.' },
+      'board-cover': { label: 'Capa de Pasta', notes: 'Imagem quadrada limpa para organizar capas de pastas temáticas no Pinterest (600×600 px).' },
+      'profile-cover': { label: 'Capa de Perfil (Banner)', notes: 'Banner horizontal exibido no topo da página de perfil do Pinterest.' },
+    },
+  },
+};
+
+function localizeFeedMessage(metrics, isPt) {
+  if (!isPt) return { label: metrics.feedLabel, rec: metrics.recommendation };
+  if (metrics.decimalHeight > 2.105) {
+    return {
+      label: `Aviso de corte vertical (${metrics.decimalHeight.toFixed(2)}:1 excede 1:2.1)`,
+      rec: 'O Pinterest corta Pins mais altos que 1:2.1 no feed. Coloque seu título nos 2:3 superiores.',
+    };
+  }
+  if (metrics.decimalHeight > 1.51) {
+    return {
+      label: `Vertical estendido (${metrics.exact}) — mais alto que 2:3`,
+      rec: 'Ótimo para infográficos e vídeos 9:16; mantenha o texto principal acima da linha 2:3.',
+    };
+  }
+  if (metrics.safeW < 600) {
+    return {
+      label: 'Largura baixa (< 600 px)',
+      rec: 'Exporte com pelo menos 1000 px de largura (ou 1080 px para vídeo 9:16) para evitar desfoque.',
+    };
+  }
+  if (metrics.decimalHeight < 0.5) {
+    return {
+      label: 'Proporção horizontal muito larga',
+      rec: 'Funciona bem como capa de perfil (16:9), mas Pins verticais 2:3 ganham mais espaço no feed.',
+    };
+  }
+  return {
+    label: 'Exibição limpa no feed inicial',
+    rec: 'Proporção nítida e recomendada para exibição padrão no Pinterest.',
+  };
+}
+
+export function PinterestSizeCalculator({ embedded = false, locale = 'en' }) {
+  const isPt = locale === 'pt';
+  const ui = sizeCalcCopy[locale] || sizeCalcCopy.en;
   const [presetId, setPresetId] = useState('standard');
   const [widthInput, setWidthInput] = useState('1000');
   const [heightInput, setHeightInput] = useState('1500');
   const [showSafeZone, setShowSafeZone] = useState(true);
   const [embedCopied, setEmbedCopied] = useState(false);
   const [specsCopied, setSpecsCopied] = useState(false);
+
+  const presetLabel = (preset) => ui.presets[preset.id]?.label || preset.label;
+  const presetNotes = (preset) => ui.presets[preset.id]?.notes || preset.notes;
 
   const activePreset = useMemo(
     () => PIN_SIZE_PRESETS.find((item) => item.id === presetId) || null,
@@ -194,6 +310,7 @@ export function PinterestSizeCalculator({ embedded = false }) {
     () => describeRatio(widthInput, heightInput),
     [widthInput, heightInput],
   );
+  const feedMsg = localizeFeedMessage(metrics, isPt);
 
   const selectPreset = (preset) => {
     setPresetId(preset.id);
@@ -222,8 +339,8 @@ export function PinterestSizeCalculator({ embedded = false }) {
   };
 
   const handleCopySpecs = async () => {
-    const label = activePreset ? activePreset.label : 'Custom Pinterest Size';
-    const summary = `${label}: ${metrics.safeW}×${metrics.safeH} px (${metrics.exact}) — ${metrics.feedLabel}`;
+    const label = activePreset ? presetLabel(activePreset) : isPt ? 'Tamanho Personalizado Pinterest' : 'Custom Pinterest Size';
+    const summary = `${label}: ${metrics.safeW}×${metrics.safeH} px (${metrics.exact}) — ${feedMsg.label}`;
     try {
       await copyToClipboard(summary);
       setSpecsCopied(true);
@@ -266,13 +383,13 @@ export function PinterestSizeCalculator({ embedded = false }) {
   return (
     <div className={embedded ? 'space-y-4' : 'space-y-8'}>
       <section
-        aria-label="Interactive Pinterest size and aspect ratio calculator"
+        aria-label={ui.aria}
         className={`rounded-2xl border border-white/10 bg-[#111114] ${embedded ? 'p-4 sm:p-5' : 'p-5 sm:p-7'}`}
       >
         {/* Preset Selector */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF7182]">
-            {embedded ? '2027 Pinterest Size Calculator' : 'Choose a 2027 preset or enter custom pixels'}
+            {embedded ? ui.eyebrowEmbed : ui.eyebrow}
           </p>
           <button
             type="button"
@@ -280,7 +397,7 @@ export function PinterestSizeCalculator({ embedded = false }) {
             className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] px-3 text-xs font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white cursor-pointer"
           >
             {showSafeZone ? <EyeOff className="size-3.5" aria-hidden="true" /> : <Eye className="size-3.5" aria-hidden="true" />}
-            <span>{showSafeZone ? 'Hide safe zones' : 'Show safe zones'}</span>
+            <span>{showSafeZone ? ui.hideSafe : ui.showSafe}</span>
           </button>
         </div>
 
@@ -299,7 +416,7 @@ export function PinterestSizeCalculator({ embedded = false }) {
                     : 'border-white/10 bg-[#18181D] text-zinc-300 hover:border-white/25 hover:text-white'
                 }`}
               >
-                {preset.label} <span className="ml-1 font-mono text-[11px] text-zinc-400">{preset.ratio}</span>
+                {presetLabel(preset)} <span className="ml-1 font-mono text-[11px] text-zinc-400">{preset.ratio}</span>
               </button>
             );
           })}
@@ -310,7 +427,7 @@ export function PinterestSizeCalculator({ embedded = false }) {
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <label className="grid gap-1.5 text-xs font-semibold text-zinc-300">
-                Width (px)
+                {ui.width}
                 <input
                   type="number"
                   inputMode="numeric"
@@ -322,7 +439,7 @@ export function PinterestSizeCalculator({ embedded = false }) {
                 />
               </label>
               <label className="grid gap-1.5 text-xs font-semibold text-zinc-300">
-                Height (px)
+                {ui.height}
                 <input
                   type="number"
                   inputMode="numeric"
@@ -338,15 +455,15 @@ export function PinterestSizeCalculator({ embedded = false }) {
             {/* Live Computed Metrics */}
             <dl className="grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-[#0B0B0E] p-4 sm:grid-cols-3">
               <div>
-                <dt className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">Aspect Ratio</dt>
+                <dt className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">{ui.ratio}</dt>
                 <dd data-testid="calc-aspect-ratio" className="mt-1 font-mono text-lg font-bold tabular-nums text-white">{metrics.exact}</dd>
               </div>
               <div>
-                <dt className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">Resolution</dt>
+                <dt className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">{ui.resolution}</dt>
                 <dd className="mt-1 font-mono text-sm font-semibold tabular-nums text-zinc-100">{metrics.safeW}×{metrics.safeH} px</dd>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <dt className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">Ideal 2:3 Height</dt>
+                <dt className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">{ui.ideal2x3}</dt>
                 <dd className="mt-1 font-mono text-sm font-semibold tabular-nums text-zinc-100">{metrics.recommended2x3Height} px</dd>
               </div>
             </dl>
@@ -361,16 +478,16 @@ export function PinterestSizeCalculator({ embedded = false }) {
                     : 'border-emerald-400/35 bg-emerald-400/10 text-emerald-100'
               }`}
             >
-              <p className="font-semibold">{metrics.feedLabel}</p>
-              <p className="mt-1 text-xs opacity-90">{activePreset ? activePreset.notes : metrics.recommendation}</p>
+              <p className="font-semibold">{feedMsg.label}</p>
+              <p className="mt-1 text-xs opacity-90">{activePreset ? presetNotes(activePreset) : feedMsg.rec}</p>
             </div>
 
             {/* Active Specs Detail */}
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#141418] px-4 py-3 text-xs text-zinc-300">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span><strong className="text-white">Format:</strong> {activePreset?.formats || 'JPG, PNG, or MP4'}</span>
-                <span><strong className="text-white">Limit:</strong> {activePreset?.maxSize || '20 MB image / 2 GB video'}</span>
-                <span><strong className="text-white">Area:</strong> {metrics.megapixelCount} MP</span>
+                <span><strong className="text-white">{ui.formatLabel}</strong> {activePreset?.formats || (isPt ? 'JPG, PNG ou MP4' : 'JPG, PNG, or MP4')}</span>
+                <span><strong className="text-white">{ui.limitLabel}</strong> {activePreset?.maxSize || (isPt ? '20 MB imagem / 2 GB vídeo' : '20 MB image / 2 GB video')}</span>
+                <span><strong className="text-white">{ui.areaLabel}</strong> {metrics.megapixelCount} MP</span>
               </div>
               <button
                 type="button"
@@ -378,7 +495,7 @@ export function PinterestSizeCalculator({ embedded = false }) {
                 className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-white/12 px-2.5 font-semibold text-zinc-100 transition-colors hover:bg-white/10 cursor-pointer"
               >
                 {specsCopied ? <Check className="size-3.5 text-emerald-400" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
-                <span>{specsCopied ? 'Copied!' : 'Copy specs'}</span>
+                <span>{specsCopied ? ui.copied : ui.copySpecs}</span>
               </button>
             </div>
           </div>
@@ -392,7 +509,7 @@ export function PinterestSizeCalculator({ embedded = false }) {
                 maxHeight: '290px',
                 borderRadius: activePreset?.isCircle ? '9999px' : '12px',
               }}
-              aria-label={`Visual preview of ${metrics.safeW} by ${metrics.safeH} pixels (${metrics.exact})`}
+              aria-label={`${metrics.safeW} × ${metrics.safeH} px (${metrics.exact})`}
             >
               {showSafeZone && previewMargins.hasMargins && !activePreset?.isCircle && (
                 <>
@@ -426,7 +543,7 @@ export function PinterestSizeCalculator({ embedded = false }) {
                   style={{ top: `${metrics.cropLinePercent}%` }}
                 >
                   <span className="absolute right-1 -top-4 rounded bg-amber-400/90 px-1 py-0.5 text-[9px] font-bold text-black">
-                    2:3 feed cut
+                    {ui.feedCut}
                   </span>
                 </div>
               )}
@@ -438,7 +555,7 @@ export function PinterestSizeCalculator({ embedded = false }) {
               </div>
             </div>
             <p className="text-center text-[11px] text-zinc-500">
-              {showSafeZone ? 'Red = UI overlap · Green dashed = safe area' : 'Safe-zone overlay hidden'}
+              {showSafeZone ? ui.safeLegend : ui.safeHidden}
             </p>
           </div>
         </div>
@@ -446,14 +563,14 @@ export function PinterestSizeCalculator({ embedded = false }) {
         {/* Attribution footer inside embed widget */}
         {embedded && (
           <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-zinc-400">
-            <span>2027 Pinterest Dimensions Calculator</span>
+            <span>{ui.embedFoot}</span>
             <a
               href="https://kikpin.me/tools/pinterest-size-guide"
               target="_blank"
               rel="noopener"
               className="font-semibold text-[#FF7182] underline underline-offset-2 hover:text-white"
             >
-              Powered by KikPin Pinterest Tools
+              {ui.poweredBy}
             </a>
           </div>
         )}
@@ -463,24 +580,22 @@ export function PinterestSizeCalculator({ embedded = false }) {
       {!embedded && (
         <>
           <section aria-labelledby="specs-table-heading" className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-7">
-            <h2 id="specs-table-heading" className="text-xl font-bold text-white">2027 Pinterest Image, Video &amp; Idea Pin Specs</h2>
-            <p className="mt-2 text-sm text-zinc-400">Quick reference for every Pinterest placement so your Pins stay sharp and uncropped on mobile and desktop.</p>
+            <h2 id="specs-table-heading" className="text-xl font-bold text-white">{ui.tableTitle}</h2>
+            <p className="mt-2 text-sm text-zinc-400">{ui.tableSub}</p>
             <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
               <table className="w-full min-w-[680px] text-left text-sm">
-                <caption className="sr-only">2027 Pinterest dimensions, aspect ratios, file formats, and limits</caption>
+                <caption className="sr-only">{ui.tableCaption}</caption>
                 <thead className="bg-white/[0.04] text-xs uppercase tracking-wide text-zinc-400">
                   <tr>
-                    <th scope="col" className="px-4 py-3">Format</th>
-                    <th scope="col" className="px-4 py-3">Dimensions (px)</th>
-                    <th scope="col" className="px-4 py-3">Ratio</th>
-                    <th scope="col" className="px-4 py-3">File Type</th>
-                    <th scope="col" className="px-4 py-3">Size / Duration</th>
+                    {ui.cols.map((col) => (
+                      <th key={col} scope="col" className="px-4 py-3">{col}</th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/10 text-zinc-300">
                   {PIN_SIZE_PRESETS.map((preset) => (
                     <tr key={preset.id} className="hover:bg-white/[0.02]">
-                      <th scope="row" className="px-4 py-3 font-medium text-white">{preset.label}</th>
+                      <th scope="row" className="px-4 py-3 font-medium text-white">{presetLabel(preset)}</th>
                       <td className="px-4 py-3 font-mono text-xs tabular-nums">{preset.width}×{preset.height}</td>
                       <td className="px-4 py-3 font-mono text-xs">{preset.ratio}</td>
                       <td className="px-4 py-3 text-xs">{preset.formats}</td>
@@ -496,12 +611,10 @@ export function PinterestSizeCalculator({ embedded = false }) {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FF7182]">
-                  <Code2 className="size-4" aria-hidden="true" /> Free Blog Widget
+                  <Code2 className="size-4" aria-hidden="true" /> {ui.embedTag}
                 </p>
-                <h2 id="embed-calculator-heading" className="mt-2 text-xl font-bold text-white">Embed This Calculator on Your Blog (Free)</h2>
-                <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">
-                  Copy and paste this responsive iframe onto WordPress, Webflow, Notion, Ghost, or any HTML page. Zero tracking, instant load, and automatically kept up to date for 2027 specs.
-                </p>
+                <h2 id="embed-calculator-heading" className="mt-2 text-xl font-bold text-white">{ui.embedTitle}</h2>
+                <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">{ui.embedSub}</p>
               </div>
               <button
                 type="button"
@@ -510,14 +623,14 @@ export function PinterestSizeCalculator({ embedded = false }) {
                 className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-[#E60023] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#CC001F] cursor-pointer"
               >
                 {embedCopied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
-                <span>{embedCopied ? 'Copied Embed Code!' : 'Copy Embed Code'}</span>
+                <span>{embedCopied ? ui.embedCopied : ui.embedBtn}</span>
               </button>
             </div>
             <pre className="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-[#0B0B0E] p-4 font-mono text-xs leading-relaxed text-zinc-300">
               <code>{EMBED_SNIPPET}</code>
             </pre>
             <p className="mt-3 text-xs text-zinc-500">
-              Preview the standalone embed:{' '}
+              {ui.embedPreview}{' '}
               <a href="/embed/pinterest-size-calculator" target="_blank" rel="noopener" className="text-zinc-300 underline underline-offset-2 hover:text-white">
                 kikpin.me/embed/pinterest-size-calculator
               </a>

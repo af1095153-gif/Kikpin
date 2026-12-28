@@ -4,8 +4,16 @@ import { ToolPageFrame } from '../../../src/components/creator-tools/ToolPageFra
 export const metadata = {
   title: 'Pinterest Font Generator — Free Unicode Text Styles | KikPin',
   description: 'Create 18 copy-ready Unicode font styles for your Pinterest display name, bio, or board title. Free, instant, and processed in your browser.',
-  alternates: { canonical: 'https://kikpin.me/tools/pinterest-font-generator' },
-  openGraph: { url: 'https://kikpin.me/tools/pinterest-font-generator', type: 'website', siteName: 'KikPin' },
+  alternates: {
+    canonical: 'https://kikpin.me/tools/pinterest-font-generator',
+    languages: {
+      en: 'https://kikpin.me/tools/pinterest-font-generator',
+      ru: 'https://kikpin.me/ru/tools/pinterest-font-generator',
+      ar: 'https://kikpin.me/ar/tools/pinterest-font-generator',
+      'x-default': 'https://kikpin.me/tools/pinterest-font-generator',
+    },
+  },
+  openGraph: { url: 'https://kikpin.me/tools/pinterest-font-generator', type: 'website', siteName: 'KikPin', locale: 'en_US' },
 };
 
 const faqs = [

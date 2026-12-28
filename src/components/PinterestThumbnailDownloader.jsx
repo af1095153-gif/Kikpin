@@ -57,6 +57,32 @@ const labels = {
     rateLimit: 'قيّد Pinterest الطلبات مؤقتًا. انتظر قليلًا ثم حاول مرة أخرى.',
     upstream: 'تعذّر الوصول إلى Pinterest الآن. تحقق من الرابط وحاول مرة أخرى.',
   },
+  hi: {
+    section: 'Pinterest थंबनेल डाउनलोडर',
+    input: 'Pinterest पिन लिंक',
+    placeholder: 'https://pin.it/... या pinterest.com/pin/...',
+    paste: 'पेस्ट करें',
+    button: 'कवर इमेज खोजें',
+    busy: 'कवर खोजा जा रहा है…',
+    help: 'केवल पब्लिक Pinterest वीडियो या Idea Pin जिनमें कवर इमेज उपलब्ध हो, वे यहाँ से निकाले जा सकते हैं। आप पूरा शेयर मैसेज भी पेस्ट कर सकते हैं।',
+    extractError: 'पब्लिक Pin मीडिया नहीं मिला।',
+    noThumbnail: 'Pinterest ने इस Pin के लिए कवर इमेज उपलब्ध नहीं कराई है।',
+    fetchError: 'कवर इमेज लोड नहीं हो सकी।',
+    noCanvas: 'इस ब्राउज़र में Canvas उपलब्ध नहीं है।',
+    encodeError: 'कवर इमेज JPG में सेव नहीं हो सकी।',
+    notice: 'कवर JPG डाउनलोड हो गई।',
+    genericError: 'कवर इमेज डाउनलोड नहीं हो सकी।',
+    downloadButton: 'कवर JPG डाउनलोड करें',
+    clipboardUnavailable: 'इस ब्राउज़र में क्लिपबोर्ड पेस्ट उपलब्ध नहीं है। बॉक्स में टैप करके लिंक मैन्युअली पेस्ट करें।',
+    clipboardEmpty: 'आपका क्लिपबोर्ड खाली है। पहले Pinterest लिंक कॉपी करें, फिर पेस्ट दबाएँ।',
+    pastedInvalid: 'पेस्ट किए गए टेक्स्ट में सही Pinterest पिन लिंक नहीं मिला।',
+    timeout: 'Pinterest ने जवाब देने में बहुत समय लिया। कृपया दोबारा प्रयास करें।',
+    pinNotFound: 'यह पिन हटा दिया गया है या प्राइवेट है, इसलिए कवर इमेज उपलब्ध नहीं है।',
+    privatePin: 'यह पिन प्राइवेट या सीमित है। केवल पब्लिक पिन ही प्रोसेस हो सकते हैं।',
+    notPinterest: 'यह Pinterest लिंक नहीं है। सही pinterest.com/pin/... या pin.it/... लिंक डालें।',
+    rateLimit: 'Pinterest ने अस्थायी रूप से अनुरोध सीमित किए हैं। थोड़ी देर बाद कोशिश करें।',
+    upstream: 'अभी Pinterest से संपर्क नहीं हो सका। कृपया दोबारा प्रयास करें।',
+  },
 };
 
 function friendlyError(payload, status, copy) {
@@ -198,6 +224,7 @@ export function PinterestThumbnailDownloader({ locale = 'en' }) {
     }
   }
 
+  const isHindi = locale === 'hi';
   return (
     <section aria-label={copy.section} className="rounded-2xl border border-white/10 bg-[#111114] p-5 sm:p-7">
       <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
@@ -213,11 +240,11 @@ export function PinterestThumbnailDownloader({ locale = 'en' }) {
       {result?.thumbnailUrl && (
         <div className="mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_240px] md:items-start">
           <div className="flex min-h-44 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black/40 p-2">
-            <img src={result.thumbnailUrl} alt={result.title ? `Cover image for ${result.title}` : isArabic ? 'صورة غلاف Pin على Pinterest' : 'Cover image for Pinterest Pin'} className="max-h-[360px] w-full rounded-lg object-contain" />
+            <img src={result.thumbnailUrl} alt={result.title ? (isHindi ? `${result.title} की कवर इमेज` : isArabic ? `صورة غلاف ${result.title}` : `Cover image for ${result.title}`) : isArabic ? 'صورة غلاف Pin على Pinterest' : isHindi ? 'Pinterest वीडियो कवर इमेज' : 'Cover image for Pinterest Pin'} className="max-h-[360px] w-full rounded-lg object-contain" />
           </div>
           <div className="min-w-0 rounded-xl border border-white/10 bg-[#0B0B0E] p-4">
-            <p className="break-words text-sm font-semibold text-white">{result.title || (isArabic ? 'غلاف Pin على Pinterest' : 'Pinterest Pin cover')}</p>
-            <p className="mt-1 text-xs text-zinc-500">{result.resolution || (isArabic ? 'صورة المصدر المصغّرة' : 'Source thumbnail')}</p>
+            <p className="break-words text-sm font-semibold text-white">{result.title || (isArabic ? 'غلاف Pin على Pinterest' : isHindi ? 'Pinterest पिन कवर' : 'Pinterest Pin cover')}</p>
+            <p className="mt-1 text-xs text-zinc-500">{result.resolution || (isArabic ? 'صورة المصدر المصغّرة' : isHindi ? 'स्रोत थंबनेल' : 'Source thumbnail')}</p>
             <button type="button" onClick={downloadJpg} disabled={busy} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#E60023] px-4 text-sm font-bold text-white hover:bg-[#CC001F] disabled:opacity-50">
               <ImageIcon aria-hidden="true" className="size-4" />
               <Download aria-hidden="true" className="size-4" />

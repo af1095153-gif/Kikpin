@@ -12,6 +12,8 @@ export const metadata: Metadata = {
     canonical: 'https://kikpin.me/pinterest-gif-downloader',
     languages: {
       en: 'https://kikpin.me/pinterest-gif-downloader',
+      hi: 'https://kikpin.me/hi/pinterest-gif-downloader',
+      'hi-Latn': 'https://kikpin.me/hinglish/pinterest-gif-downloader',
       ar: 'https://kikpin.me/ar/pinterest-gif-downloader',
       'x-default': 'https://kikpin.me/pinterest-gif-downloader',
     },

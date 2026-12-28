@@ -60,7 +60,50 @@ export function SiteFooter({ locale = 'en' }) {
     title: copy.headings[groupIndex],
     links: group.links.map(([, href], linkIndex) => [copy.groups[groupIndex][linkIndex], href === '/about' ? aboutHref : locale === 'hi-Latn' ? hinglishHrefs[href] || href : locale === 'ar' ? arabicHrefs[href] || href : href]),
   }));
-  return <><footer className="mt-16 border-t border-white/10 bg-[#0A0A0C]"><div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14"><div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.1fr_2fr]"><div className="max-w-xs"><a href="/" className="flex w-fit items-center gap-2.5 text-lg font-bold tracking-tight text-white"><span aria-hidden="true" className="flex size-7 items-center justify-center rounded-lg bg-[#E60023] text-sm font-extrabold">K</span>KikPin</a><p className="mt-4 text-sm leading-relaxed text-zinc-400">{copy.description}</p><p className="mt-3 text-xs leading-relaxed text-zinc-500">{copy.maintainer} · <a href="mailto:support@kikpin.me" className="underline underline-offset-4 hover:text-zinc-300">support@kikpin.me</a></p><a href={trustpilotUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-zinc-200 hover:border-[#00B67A]/50"><span aria-hidden="true" className="text-[#00B67A]">★</span>{trustpilotLabel}</a><a href="https://newtool.site/item/kikpin?utm_source=kikpin.me" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex w-fit rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label="Featured on NewTool.site"><img src="https://newtool.site/badges/newtool-light.svg" alt="Featured on NewTool.site" width={160} height={54} loading="lazy" decoding="async" className="h-[54px] w-[160px]" /></a></div><div className="grid grid-cols-2 gap-8 sm:grid-cols-3">{groups.map((group) => <FooterGroup key={group.title} aria-label={group.title}><h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-300">{group.title}</h2><ul className="mt-4 grid gap-3">{group.links.map(([label, href]) => <li key={href}><a href={href} className="text-sm text-zinc-500 transition-colors hover:text-white">{label}</a></li>)}</ul></FooterGroup>)}</div></div><div className="mx-auto mt-8 flex max-w-6xl justify-center px-4 sm:justify-start sm:px-6">
+const localeExtraFooterLinks = {
+  en: [['Audio / MP3 Downloader', '/pinterest-audio-downloader']],
+  ru: [
+    ['Скачать звук (MP3)', '/ru/pinterest-audio-downloader'],
+    ['Расширитель ссылок pin.it', '/ru/pin-it-link-expander'],
+    ['Шрифты для Пинтерест', '/ru/tools/pinterest-font-generator'],
+  ],
+  es: [
+    ['Audio / MP3 Pinterest', '/es/pinterest-audio-downloader'],
+    ['Expansor de enlaces pin.it', '/es/pin-it-link-expander'],
+  ],
+  pt: [
+    ['Baixar MP3 do Pinterest', '/pt/pinterest-audio-downloader'],
+    ['Expansor de link pin.it', '/pt/pin-it-link-expander'],
+    ['Tamanho Capa de Pasta', '/pt/tools/pinterest-size-guide'],
+  ],
+  fr: [
+    ['Audio Pinterest (MP3)', '/fr/pinterest-audio-downloader'],
+    ['Développeur de lien pin.it', '/fr/pin-it-link-expander'],
+    ['Nuancier Couleur Pinterest', '/fr/tools/pinterest-color-palette-generator'],
+  ],
+  de: [
+    ['Audio Downloader (MP3)', '/de/pinterest-audio-downloader'],
+    ['pin.it-Link-Expander', '/de/pin-it-link-expander'],
+  ],
+  hi: [
+    ['ऑडियो डाउनलोडर (MP3)', '/hi/pinterest-audio-downloader'],
+    ['थंबनेल डाउनलोडर', '/hi/pinterest-thumbnail-downloader'],
+    ['GIF डाउनलोडर', '/hi/pinterest-gif-downloader'],
+  ],
+  'hi-Latn': [
+    ['Audio MP3 Downloader', '/hinglish/pinterest-audio-downloader'],
+    ['Photo Gallery Downloader', '/hinglish/pinterest-image-downloader'],
+    ['GIF Downloader', '/hinglish/pinterest-gif-downloader'],
+  ],
+  ar: [
+    ['تحميل الصوت (MP3)', '/ar/pinterest-audio-downloader'],
+    ['فتح رابط pin.it', '/ar/pin-it-link-expander'],
+    ['زخرفة اسماء بنترست', '/ar/tools/pinterest-font-generator'],
+  ],
+};
+
+  const extraLinks = localeExtraFooterLinks[locale] || [];
+  return <><footer className="mt-16 border-t border-white/10 bg-[#0A0A0C]"><div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14"><div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.1fr_2fr]"><div className="max-w-xs"><a href="/" className="flex w-fit items-center gap-2.5 text-lg font-bold tracking-tight text-white"><span aria-hidden="true" className="flex size-7 items-center justify-center rounded-lg bg-[#E60023] text-sm font-extrabold">K</span>KikPin</a><p className="mt-4 text-sm leading-relaxed text-zinc-400">{copy.description}</p><p className="mt-3 text-xs leading-relaxed text-zinc-500">{copy.maintainer} · <a href="mailto:support@kikpin.me" className="underline underline-offset-4 hover:text-zinc-300">support@kikpin.me</a></p><a href={trustpilotUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-zinc-200 hover:border-[#00B67A]/50"><span aria-hidden="true" className="text-[#00B67A]">★</span>{trustpilotLabel}</a><a href="https://newtool.site/item/kikpin?utm_source=kikpin.me" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex w-fit rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label="Featured on NewTool.site"><img src="https://newtool.site/badges/newtool-light.svg" alt="Featured on NewTool.site" width={160} height={54} loading="lazy" decoding="async" className="h-[54px] w-[160px]" /></a></div><div className="grid grid-cols-2 gap-8 sm:grid-cols-3">{groups.map((group) => <FooterGroup key={group.title} aria-label={group.title}><h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-300">{group.title}</h2><ul className="mt-4 grid gap-3">{group.links.map(([label, href]) => <li key={href}><a href={href} className="text-sm text-zinc-500 transition-colors hover:text-white">{label}</a></li>)}</ul></FooterGroup>)}</div></div>{extraLinks.length > 0 && <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-6 text-xs">{extraLinks.map(([label, href]) => <a key={href} href={href} className="font-semibold text-zinc-400 underline-offset-4 hover:text-white hover:underline">{label}</a>)}</div>}<div className="mx-auto mt-8 flex max-w-6xl justify-center px-4 sm:justify-start sm:px-6">
         <a href="https://launchbuff.com/products/kikpin-7vt64k" target="_blank" rel="noopener noreferrer" title="Featured on LaunchBuff">
           <img src="https://launchbuff.com/badge-featured-dark.svg" alt="Featured on LaunchBuff" width="256" height="80" />
         </a>

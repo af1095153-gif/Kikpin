@@ -4,11 +4,24 @@ import { useState } from 'react';
 import { ArrowRight, Check, Clipboard, Download, Image as ImageIcon, Loader2, Music, X } from 'lucide-react';
 import { formatDurationSeconds, getAudioLabels } from '../../lib/audioLabels.js';
 
-export function DownloaderPanel({ copy, locale = 'en' }) {
+const PANEL_EXTRA_LABELS = {
+  en: { clear: 'Clear', extracted: 'Extracted media', slide: 'Slide', clipFallback: 'Copy access is restricted. Tap the field and paste manually (Ctrl+V / Cmd+V).' },
+  ru: { clear: 'Очистить', extracted: 'Извлечённые медиа', slide: 'Слайд', clipFallback: 'Доступ к буферу ограничен. Нажмите в поле и вставьте ссылку вручную (Ctrl+V / Cmd+V).' },
+  es: { clear: 'Limpiar', extracted: 'Contenido extraído', slide: 'Diapositiva', clipFallback: 'Portapapeles restringido. Toca el campo y pega el enlace manualmente.' },
+  pt: { clear: 'Limpar', extracted: 'Mídia extraída', slide: 'Slide', clipFallback: 'Área de transferência restrita. Toque no campo e cole manualmente.' },
+  fr: { clear: 'Effacer', extracted: 'Médias extraits', slide: 'Diapositive', clipFallback: 'Presse-papiers restreint. Touchez le champ et collez manuellement.' },
+  de: { clear: 'Löschen', extracted: 'Extrahierte Medien', slide: 'Folie', clipFallback: 'Zwischenablage gesperrt. Tippe ins Feld und füge den Link manuell ein.' },
+  hi: { clear: 'साफ़ करें', extracted: 'निकाला गया मीडिया', slide: 'स्लाइड', clipFallback: 'क्लिपबोर्ड एक्सेस सीमित है। बॉक्स में टैप करके लिंक मैन्युअली पेस्ट करें।' },
+  'hi-Latn': { clear: 'Clear', extracted: 'Nikale gaye media', slide: 'Slide', clipFallback: 'Clipboard access blocked hai. Box me tap karke link manually paste karein.' },
+  ar: { clear: 'مسح', extracted: 'الوسائط المستخرجة', slide: 'الشريحة', clipFallback: 'الوصول إلى الحافظة مقيّد. اضغط داخل الحقل والصق الرابط يدويًا.' },
+};
+
+export function DownloaderPanel({ copy, locale = 'en', audioCallout = null }) {
   const isArabic = locale === 'ar';
   const isHinglish = locale === 'hi-Latn';
   const isRussian = locale === 'ru';
   const audioCopy = getAudioLabels(locale);
+  const extraCopy = PANEL_EXTRA_LABELS[locale] || PANEL_EXTRA_LABELS.en;
   const [url, setUrl] = useState('');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
@@ -128,7 +141,7 @@ export function DownloaderPanel({ copy, locale = 'en' }) {
   async function paste() {
     const inputEl = document.getElementById('localized-pin-url');
     if (!navigator.clipboard || typeof navigator.clipboard.readText !== 'function') {
-      setNotice(isRussian ? 'Доступ к буферу ограничен. Нажмите в поле и вставьте ссылку вручную (Ctrl+V / Cmd+V).' : isArabic ? 'الوصول إلى الحافظة مقيّد. اضغط داخل الحقل والصق الرابط يدويًا.' : copy.error);
+      setNotice(extraCopy.clipFallback);
       inputEl?.focus();
       return;
     }
@@ -142,7 +155,7 @@ export function DownloaderPanel({ copy, locale = 'en' }) {
         inputEl?.focus();
       }
     } catch {
-      setNotice(isRussian ? 'Браузер заблокировал чтение буфера. Нажмите в поле и вставьте ссылку вручную.' : isArabic ? 'منع المتصفح قراءة الحافظة. اضغط داخل الحقل والصق الرابط يدويًا.' : copy.error);
+      setNotice(extraCopy.clipFallback);
       inputEl?.focus();
     }
   }
@@ -174,12 +187,18 @@ export function DownloaderPanel({ copy, locale = 'en' }) {
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF7182]">{copy.eyebrow}</p>
       <h1 id="localized-hero-heading" className="mt-3 text-3xl font-extrabold tracking-tight text-white text-balance sm:text-5xl">{copy.h1}</h1>
       <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-400 sm:text-lg">{copy.subtitle}</p>
+      {audioCallout && (
+        <div className="mt-5 inline-flex max-w-3xl items-center gap-2.5 rounded-xl border border-[#E60023]/30 bg-[#E60023]/10 px-4 py-2.5 text-xs font-medium text-rose-100 sm:text-sm">
+          <Music aria-hidden="true" className="size-4 shrink-0 text-[#FF7182]" />
+          <span>{audioCallout}</span>
+        </div>
+      )}
       <form className="mt-8 rounded-2xl border border-white/10 bg-[#141418] p-2.5 sm:flex sm:items-center sm:gap-2" onSubmit={(event) => { event.preventDefault(); void extract(); }}>
         <label htmlFor="localized-pin-url" className="sr-only">{copy.placeholder}</label>
         <div className="relative flex flex-1 items-center">
           <input id="localized-pin-url" type="text" dir={isArabic ? 'ltr' : undefined} inputMode="url" autoComplete="off" spellCheck={false} value={url} onChange={(event) => setUrl(event.target.value)} placeholder={copy.placeholder} className="min-h-12 w-full rounded-xl bg-transparent px-4 pr-10 font-mono text-sm text-white placeholder:text-zinc-500 focus:outline-none" />
           {url && (
-            <button type="button" onClick={() => { setUrl(''); setNotice(''); }} aria-label={isRussian ? 'Очистить' : isArabic ? 'مسح' : 'Clear'} className="absolute right-1.5 flex size-9 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white cursor-pointer">
+            <button type="button" onClick={() => { setUrl(''); setNotice(''); }} aria-label={extraCopy.clear} className="absolute right-1.5 flex size-9 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white cursor-pointer">
               <X aria-hidden="true" className="size-4" />
             </button>
           )}
@@ -193,9 +212,9 @@ export function DownloaderPanel({ copy, locale = 'en' }) {
       {notice && <p role="alert" className="mt-3 text-sm text-amber-300">{notice}</p>}
       {busy && <p role="status" className="mt-5 rounded-xl border border-white/10 bg-[#141418] p-4 text-sm text-zinc-300">{copy.loading}</p>}
       {result && (
-        <section aria-label={isArabic ? 'الوسائط المستخرجة' : isHinglish ? 'Nikale gaye media' : isRussian ? 'Извлечённые медиа' : 'Extracted media'} className="mt-6 rounded-2xl border border-white/10 bg-[#141418] p-4 sm:p-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#FF7182]">{result.pinType || (isArabic ? 'وسائط Pinterest' : isRussian ? 'Медиа Pinterest' : 'Pinterest media')} · {result.resolution || (isArabic ? 'جودة المصدر' : isHinglish ? 'Original jaisi quality' : isRussian ? 'Исходное качество' : 'Original quality')}</p>
-          <h2 className="mt-2 text-xl font-bold text-white">{result.title || (isArabic ? 'الوسائط المتاحة' : isHinglish ? 'Yeh media mila' : isRussian ? 'Доступные медиа' : 'Available media')}</h2>
+        <section aria-label={extraCopy.extracted} className="mt-6 rounded-2xl border border-white/10 bg-[#141418] p-4 sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#FF7182]">{result.pinType || 'Pinterest'} · {result.resolution || (isArabic ? 'جودة المصدر' : isHinglish ? 'Original jaisi quality' : isRussian ? 'Исходное качество' : 'Original')}</p>
+          <h2 className="mt-2 text-xl font-bold text-white">{result.title || extraCopy.extracted}</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {media.map((item, index) => {
               const itemKey = `${item.mediaUrl || index}`;

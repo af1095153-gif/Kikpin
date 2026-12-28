@@ -9,13 +9,21 @@ const description =
 export const metadata = {
   title,
   description,
-  alternates: { canonical: canonicalUrl },
+  alternates: {
+    canonical: canonicalUrl,
+    languages: {
+      en: canonicalUrl,
+      pt: 'https://kikpin.me/pt/tools/pinterest-size-guide',
+      'x-default': canonicalUrl,
+    },
+  },
   openGraph: {
     title,
     description,
     url: canonicalUrl,
     type: 'website',
     siteName: 'KikPin',
+    locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
@@ -86,6 +94,13 @@ export default function PinterestSizeGuidePage() {
         faqs={faqs}
       >
         <PinterestSizeCalculator />
+        <section aria-labelledby="size-api-notes-heading" className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
+          <h2 id="size-api-notes-heading" className="text-lg font-bold text-white">2027 Upload &amp; API Spec Notes</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
+            Desktop web image uploads accept up to <strong className="text-zinc-200">20 MB</strong> (mobile app up to <strong className="text-zinc-200">32 MB</strong>) in JPG/PNG; video Pins accept up to <strong className="text-zinc-200">2 GB</strong> in MP4/MOV/M4V (H.264/H.265). For text metadata paired with your Pin, remember that the standard Pinterest UI caps descriptions at <strong className="text-zinc-200">500 characters</strong> while the Pinterest API v5 accepts up to <strong className="text-zinc-200">800 characters</strong> (and Profile Bios allow <strong className="text-zinc-200">500 characters</strong>, not 160). Double-check copy in our{' '}
+            <a href="/tools/pinterest-character-counter" className="font-semibold text-[#FF7182] underline underline-offset-2 hover:text-white">2027 Pinterest Character Counter</a>.
+          </p>
+        </section>
       </ToolPageFrame>
     </>
   );
