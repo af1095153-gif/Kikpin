@@ -111,7 +111,7 @@ test('homepage presents supported formats, device steps, and clear-use FAQs', ()
   const homepage = readFileSync(new URL('./LocalizedHome.jsx', import.meta.url), 'utf8');
   const sections = readFileSync(new URL('./components/InfoSections.tsx', import.meta.url), 'utf8');
   const english = getLocaleCopy('en');
-  assert.equal(english.h1, 'Pinterest downloader for videos, images & GIFs');
+  assert.equal(english.h1, 'KikPin — Pinterest downloader for videos, images & GIFs');
   assert.match(sections, /How to download from Pinterest/);
   assert.match(sections, /Supported media and devices/);
   for (const question of [
@@ -331,9 +331,9 @@ test('six scoped SEO fixes keep unique metadata, schema, and Spanish sections', 
   const sitemap = readFileSync(new URL('../app/sitemap.xml/route.js', import.meta.url), 'utf8');
   const i18n = readFileSync(new URL('../lib/i18n.js', import.meta.url), 'utf8');
   assert.ok(!layout.includes("alternates: { canonical: '/' }"));
-  assert.ok(!layout.includes("url: 'https://kikpin.me/'"));
+  assert.ok(!/openGraph:\s*\{[^}]*url:\s*'https:\/\/kikpin\.me\/?'/.test(layout));
   assert.ok(!/openGraph:\s*\{[^}]*title:/.test(layout));
-  assert.ok(layout.includes("alternateName: ['Kik Pin']"));
+  assert.ok(layout.includes("alternateName: ['KikPin.me', 'kikpin', 'Kik Pin']"));
   assert.ok(homepage.includes("'x-default':"));
   assert.ok(homepage.includes('en:'));
   assert.ok(homepage.includes('openGraph:'));

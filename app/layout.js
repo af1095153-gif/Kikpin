@@ -8,6 +8,7 @@ const siteDescription = 'Download public Pinterest videos, Idea Pins with audio,
 
 export const metadata = {
   metadataBase: new URL('https://kikpin.me'),
+  applicationName: 'KikPin',
   title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs',
   description: siteDescription,
   robots: {
@@ -22,15 +23,20 @@ export const metadata = {
     },
   },
   icons: {
-    icon: [{ url: '/icon.png', type: 'image/png', sizes: '96x96' }, { url: '/favicon.ico', type: 'image/x-icon' }],
+    icon: [
+      { url: '/icon.png', type: 'image/png', sizes: '96x96' },
+      { url: '/icons/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon.ico', type: 'image/x-icon' },
+    ],
     shortcut: '/favicon.ico',
+    apple: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
   },
   openGraph: {
     type: 'website',
     siteName: 'KikPin',
-    images: [{ url: '/icon.png', width: 96, height: 96, alt: 'KikPin' }],
+    images: [{ url: '/icons/icon-512.png', width: 512, height: 512, alt: 'KikPin' }],
   },
-  twitter: { card: 'summary_large_image', images: ['/icon.png'] },
+  twitter: { card: 'summary_large_image', images: ['/icons/icon-512.png'] },
   appleWebApp: { capable: true, title: 'KikPin', statusBarStyle: 'default' },
 };
 
@@ -41,6 +47,9 @@ const sameAs = [
   'https://addons.mozilla.org/addon/kikpin-pinterest-downloader/',
   'https://www.crunchbase.com/organization/kikpin',
   'https://www.saashub.com/kikpin',
+  'https://www.trustpilot.com/review/kikpin.me',
+  'https://www.tinylaunch.com/launch/43638-kikpin',
+  'https://sourceforge.net/u/kikpin/profile/',
 ];
 const structuredDescription = 'Free Pinterest video, Idea Pin, GIF, carousel, and image downloader that preserves the source quality Pinterest provides, with no added watermark.';
 const structuredData = {
@@ -50,9 +59,15 @@ const structuredData = {
       '@type': 'Organization',
       '@id': 'https://kikpin.me/#organization',
       name: 'KikPin',
-      alternateName: 'KikPin.me',
-      url: 'https://kikpin.me',
-      logo: 'https://kikpin.me/icon.png',
+      alternateName: ['KikPin.me', 'kikpin', 'Kik Pin'],
+      url: 'https://kikpin.me/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://kikpin.me/icons/icon-512.png',
+        width: 512,
+        height: 512,
+      },
+      image: 'https://kikpin.me/icons/icon-512.png',
       description: structuredDescription,
       contactPoint: {
         '@type': 'ContactPoint',
@@ -61,19 +76,27 @@ const structuredData = {
       },
       sameAs,
     },
-    { '@type': 'WebSite', '@id': 'https://kikpin.me/#website', name: 'KikPin', alternateName: ['Kik Pin'], url: 'https://kikpin.me', dateModified: '2026-11-27', publisher: { '@id': 'https://kikpin.me/#organization' } },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://kikpin.me/#website',
+      name: 'KikPin',
+      alternateName: ['KikPin.me', 'kikpin', 'Kik Pin'],
+      url: 'https://kikpin.me/',
+      dateModified: '2026-12-29',
+      publisher: { '@id': 'https://kikpin.me/#organization' },
+    },
     {
       '@type': 'WebApplication',
       '@id': 'https://kikpin.me/#webapp',
       name: 'KikPin',
-      url: 'https://kikpin.me',
-      logo: 'https://kikpin.me/icon.png',
+      url: 'https://kikpin.me/',
+      image: 'https://kikpin.me/icons/icon-512.png',
       description: structuredDescription,
       sameAs,
       applicationCategory: 'MultimediaApplication',
       operatingSystem: 'All',
       browserRequirements: 'Requires JavaScript. Works in all modern browsers.',
-      dateModified: '2026-11-27',
+      dateModified: '2026-12-29',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@id': 'https://kikpin.me/#organization' },
       isPartOf: { '@id': 'https://kikpin.me/#website' },

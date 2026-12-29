@@ -16,13 +16,14 @@ export const metadata = {
     type: 'website',
     url: `${site}/`,
     siteName: 'KikPin',
-    images: [{ url: `${site}/icon.png`, width: 96, height: 96, alt: 'KikPin' }],
+    locale: 'en_US',
+    images: [{ url: `${site}/icons/icon-512.png`, width: 512, height: 512, alt: 'KikPin' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'KikPin: Pinterest Downloader for Videos, Images & GIFs',
     description: 'Free, ad-free Pinterest downloader by KikPin. Save Pinterest videos, Reels, photos, thumbnails & GIFs in original HD MP4—no watermark, no login, fast.',
-    images: [`${site}/icon.png`],
+    images: [`${site}/icons/icon-512.png`],
   },
 };
 
