@@ -47,6 +47,7 @@ export const sharedViewport = { themeColor: '#0B0B0E', colorScheme: 'dark' };
 const sameAs = [
   'https://microsoftedge.microsoft.com/addons/detail/kikpin-pinterest-video-/kpgnbgodaeeapgnahngpaoijkonoboae',
   'https://addons.mozilla.org/addon/kikpin-pinterest-downloader/',
+  'https://wordpress.org/plugins/kikpin-creator-tools/',
   'https://www.crunchbase.com/organization/kikpin',
   'https://www.saashub.com/kikpin',
   'https://www.trustpilot.com/review/kikpin.me',

@@ -46,6 +46,21 @@ export function ToolsHub() {
         <span><span className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#FF7182]">KikPin downloader</span><span className="mt-2 block text-base font-bold text-white">Pinterest Video Downloader</span><span className="mt-1 block text-sm text-zinc-400">Save public Pin videos in the source quality available.</span></span>
         <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-zinc-300" />
       </a>
+      <a href="https://wordpress.org/plugins/kikpin-creator-tools/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#141418] p-5 transition-colors hover:border-sky-400/40 hover:bg-[#18181D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] sm:p-6">
+        <span className="flex items-start gap-4">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-sky-400">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-8.46 10c0-1.227.265-2.392.735-3.445l4.05 11.097C5.453 18.255 3.54 15.352 3.54 12zm8.46 8.46c-.826 0-1.622-.122-2.378-.342l2.525-7.336 2.587 7.088c.017.041.038.08.06.115a8.42 8.42 0 0 1-2.794.475zm1.163-12.408c.507-.027.964-.08.964-.08.454-.053.4-.72-.054-.694 0 0-1.363.107-2.243.107-.827 0-2.217-.107-2.217-.107-.454-.027-.507.667-.053.694 0 0 .43.053.884.08l1.312 3.597-1.844 5.529-3.068-9.126c.507-.027.964-.08.964-.08.453-.053.4-.72-.054-.694 0 0-1.363.107-2.243.107-.158 0-.344-.004-.54-.01A8.455 8.455 0 0 1 12 3.54c2.2 0 4.205.841 5.71 2.219-.036-.002-.072-.007-.11-.007-.827 0-1.413.72-1.413 1.494 0 .694.4 1.281.827 1.974.32.56.694 1.281.694 2.321 0 .72-.277 1.556-.64 2.721l-.84 2.804-3.065-9.014zm4.962 10.677l2.573-7.442c.48-1.201.64-2.161.64-3.015 0-.31-.02-.597-.057-.865a8.42 8.42 0 0 1 1.179 4.293c0 3.133-1.703 5.865-4.335 7.029z" />
+            </svg>
+          </span>
+          <span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-sky-400">Official WordPress Plugin</span>
+            <span className="mt-1.5 block text-base font-bold text-white">WordPress.org Plugin — KikPin Creator Tools</span>
+            <span className="mt-1 block text-sm text-zinc-400">Embed 4 free zero-upload HTML5 Canvas creator tools on any WordPress site via shortcodes.</span>
+          </span>
+        </span>
+        <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-zinc-300" />
+      </a>
     </ToolPageFrame>
   );
 }

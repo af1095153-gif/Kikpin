@@ -6,6 +6,7 @@ import { aboutCopyHinglish, aboutCopyAr } from './aboutContentHinglishAr.js';
 export const SITE_URL = 'https://kikpin.me';
 export const EDGE_URL = 'https://microsoftedge.microsoft.com/addons/detail/kikpin-pinterest-video-/kpgnbgodaeeapgnahngpaoijkonoboae';
 export const FIREFOX_URL = 'https://addons.mozilla.org/addon/kikpin-pinterest-downloader/';
+export const WORDPRESS_PLUGIN_URL = 'https://wordpress.org/plugins/kikpin-creator-tools/';
 export const YOUTUBE_URL = 'https://www.youtube.com/@xthetic_lavender6608';
 export const GITHUB_URL = 'https://github.com/af1095153-gif';
 export const TRUSTPILOT_URL = 'https://www.trustpilot.com/review/kikpin.me';

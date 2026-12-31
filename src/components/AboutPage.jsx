@@ -3,6 +3,7 @@ import {
   SITE_URL,
   EDGE_URL,
   FIREFOX_URL,
+  WORDPRESS_PLUGIN_URL,
   YOUTUBE_URL,
   GITHUB_URL,
   SOURCEFORGE_URL,
@@ -16,6 +17,7 @@ import {
 const ORG_SAME_AS = [
   EDGE_URL,
   FIREFOX_URL,
+  WORDPRESS_PLUGIN_URL,
   'https://www.crunchbase.com/organization/kikpin',
   'https://www.saashub.com/kikpin',
   'https://www.trustpilot.com/review/kikpin.me',
