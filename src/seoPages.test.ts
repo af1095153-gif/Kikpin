@@ -133,8 +133,8 @@ test('homepage presents supported formats, device steps, and clear-use FAQs', ()
 });
 
 test('root and primary downloader metadata have route-specific SEO signals', () => {
-  const homepage = readFileSync(new URL('../app/page.js', import.meta.url), 'utf8');
-  const downloader = readFileSync(new URL('../app/pinterest-video-downloader/page.tsx', import.meta.url), 'utf8');
+  const homepage = readFileSync(new URL('../app/(en)/page.js', import.meta.url), 'utf8');
+  const downloader = readFileSync(new URL('../app/(en)/pinterest-video-downloader/page.tsx', import.meta.url), 'utf8');
   assert.match(homepage, /title: 'KikPin — Free Pinterest Video Downloader \(HD MP4 & GIF\)'/);
   assert.match(homepage, /keywords: \[/);
   assert.match(homepage, /canonical: `\$\{site\}\/`/);
@@ -147,9 +147,9 @@ test('root and primary downloader metadata have route-specific SEO signals', () 
 test('Next route metadata includes exact titles, descriptions, and canonical URLs', () => {
   const staticRoutes = ['/about', '/privacy-policy', '/terms', '/pricing'];
   const routeFiles = [
-    ...expectedPages.map(({ route }) => `../app${route}/page.tsx`),
-    '../app/extension/page.tsx',
-    ...staticRoutes.map((route) => `../app${route}/page.tsx`),
+    ...expectedPages.map(({ route }) => `../app/(en)${route}/page.tsx`),
+    '../app/(en)/extension/page.tsx',
+    ...staticRoutes.map((route) => `../app/(en)${route}/page.tsx`),
   ];
   const extensionMetadata = {
     title: 'KikPin Browser Extension — 1-Click Pinterest Video Downloader | KikPin',
@@ -162,12 +162,12 @@ test('Next route metadata includes exact titles, descriptions, and canonical URL
     assert.match(source, /export const metadata/);
     assert.match(source, /alternates:\s*\{\s*canonical:/);
   }
-  const extension = readFileSync(new URL('../app/extension/page.tsx', import.meta.url), 'utf8');
+  const extension = readFileSync(new URL('../app/(en)/extension/page.tsx', import.meta.url), 'utf8');
   assert.ok(extension.includes(extensionMetadata.title));
   assert.ok(extension.includes(extensionMetadata.description));
 
   for (const expected of expectedPages) {
-    const source = readFileSync(new URL(`../app${expected.route}/page.tsx`, import.meta.url), 'utf8');
+    const source = readFileSync(new URL(`../app/(en)${expected.route}/page.tsx`, import.meta.url), 'utf8');
     assert.ok(source.includes(expected.title));
     assert.ok(source.includes(expected.description));
     assert.ok(source.includes(`https://kikpin.me${expected.route}`));
@@ -175,7 +175,7 @@ test('Next route metadata includes exact titles, descriptions, and canonical URL
 });
 
 test('About and Terms pages explain product limits, permissions, and independent status', () => {
-  const about = readFileSync(new URL('../app/about/page.tsx', import.meta.url), 'utf8');
+  const about = readFileSync(new URL('../app/(en)/about/page.tsx', import.meta.url), 'utf8');
   const aboutContent = readFileSync(new URL('./aboutContent.js', import.meta.url), 'utf8');
   const aboutPage = readFileSync(new URL('./components/AboutPage.jsx', import.meta.url), 'utf8');
   const trustPages = readFileSync(new URL('./components/TrustPages.tsx', import.meta.url), 'utf8');
@@ -257,7 +257,7 @@ test('homepage trust strip uses the supplied Trustpilot URL and a verified Edge 
 });
 
 test('Next layout preserves the KikPin typography and theme metadata', () => {
-  const layout = readFileSync(new URL('../app/layout.js', import.meta.url), 'utf8');
+  const layout = readFileSync(new URL('./components/RootDocument.jsx', import.meta.url), 'utf8');
   assert.match(layout, /fonts\.googleapis\.com/);
   assert.match(layout, /DM\+Sans/);
   assert.match(layout, /DM\+Sans/);
@@ -274,11 +274,15 @@ test('Arabic locale is unique, complete for the homepage, and sets RTL document 
   for (const key of Object.keys(translations.en)) assert.ok(key in arabic, `Missing Arabic homepage key: ${key}`);
   assert.match(arabic.title, /[\u0600-\u06FF]/);
   assert.match(arabic.faqs[0][0], /[\u0600-\u06FF]/);
-  const layout = readFileSync(new URL('../app/layout.js', import.meta.url), 'utf8');
+  const rootDoc = readFileSync(new URL('./components/RootDocument.jsx', import.meta.url), 'utf8');
+  const arLayout = readFileSync(new URL('../app/(ar)/ar/layout.js', import.meta.url), 'utf8');
+  const localizedLayout = readFileSync(new URL('../app/(localized)/[lang]/layout.js', import.meta.url), 'utf8');
   const localizedHome = readFileSync(new URL('./LocalizedHome.jsx', import.meta.url), 'utf8');
-  assert.doesNotMatch(layout, /next\/headers/);
-  assert.match(layout, /export const revalidate = 86400/);
-  assert.match(layout, /d\.dir=l==='ar'\?'rtl':'ltr'/);
+  assert.doesNotMatch(rootDoc, /next\/headers/);
+  assert.match(arLayout, /export const revalidate = 86400/);
+  assert.match(arLayout, /lang="ar" dir="rtl"/);
+  assert.match(localizedLayout, /export const revalidate = 86400/);
+  assert.match(localizedLayout, /safeLang === 'ar' \? 'rtl' : 'ltr'/);
   assert.match(localizedHome, /lang=\{locale\} dir=\{locale === 'ar' \? 'rtl' : 'ltr'\}/);
 });
 
@@ -326,12 +330,12 @@ test('Arabic core sitemap URLs are unique and paired bidirectionally with Englis
 
 
 test('six scoped SEO fixes keep unique metadata, schema, and Spanish sections', () => {
-  const layout = readFileSync(new URL('../app/layout.js', import.meta.url), 'utf8');
-  const homepage = readFileSync(new URL('../app/page.js', import.meta.url), 'utf8');
+  const layout = readFileSync(new URL('./components/RootDocument.jsx', import.meta.url), 'utf8');
+  const homepage = readFileSync(new URL('../app/(en)/page.js', import.meta.url), 'utf8');
   const localized = readFileSync(new URL('./LocalizedHome.jsx', import.meta.url), 'utf8');
   const priority = readFileSync(new URL('./components/PriorityToolContent.jsx', import.meta.url), 'utf8');
   const pages = readFileSync(new URL('./seoPages.js', import.meta.url), 'utf8');
-  const thumbnail = readFileSync(new URL('../app/pinterest-thumbnail-downloader/page.js', import.meta.url), 'utf8');
+  const thumbnail = readFileSync(new URL('../app/(en)/pinterest-thumbnail-downloader/page.js', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../app/sitemap.xml/route.js', import.meta.url), 'utf8');
   const i18n = readFileSync(new URL('../lib/i18n.js', import.meta.url), 'utf8');
   assert.ok(!layout.includes("alternates: { canonical: '/' }"));

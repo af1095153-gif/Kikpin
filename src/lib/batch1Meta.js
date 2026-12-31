@@ -19,13 +19,13 @@ export function buildBatch1Metadata(page, hreflangs = null) {
       type: 'website',
       siteName: 'KikPin',
       locale: OG_LOCALES[page.locale] || 'en_US',
-      images: [{ url: `${SITE}/icon.png`, width: 96, height: 96, alt: 'KikPin' }],
+      images: [{ url: `${SITE}/icons/icon-512.png`, width: 512, height: 512, alt: 'KikPin' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: page.title,
       description: page.description,
-      images: [`${SITE}/icon.png`],
+      images: [`${SITE}/icons/icon-512.png`],
     },
   };
 }

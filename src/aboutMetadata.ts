@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE_URL, ABOUT_PATHS, ABOUT_HREFLANGS, aboutCopy } from './aboutContent';
 
-const OG_IMAGE = { url: `${SITE_URL}/icon.png`, width: 96, height: 96, alt: 'KikPin' };
+const OG_IMAGE = { url: `${SITE_URL}/icons/icon-512.png`, width: 512, height: 512, alt: 'KikPin' };
 
 export function aboutMetadata(locale = 'en'): Metadata {
   const copy = aboutCopy[locale] || aboutCopy.en;
@@ -40,7 +40,7 @@ export function aboutMetadata(locale = 'en'): Metadata {
       card: 'summary_large_image',
       title: copy.title,
       description: copy.description,
-      images: [`${SITE_URL}/icon.png`],
+      images: [`${SITE_URL}/icons/icon-512.png`],
     },
   };
 }

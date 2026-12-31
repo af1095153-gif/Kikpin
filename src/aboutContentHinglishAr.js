@@ -8,7 +8,7 @@ export const aboutCopyHinglish = {
   homeHref: '/hinglish',
   homeLabel: 'Home',
   breadcrumbLabel: 'About KikPin',
-  h1: 'About KikPin',
+  h1: 'KikPin Ke Baare Mein — Free Pinterest Downloader',
   intro: 'KikPin (kikpin.me) ek independent, privacy-first web platform hai jo public Pinterest media save karna aur Pinterest graphics banana fast, honest aur pop-up ads ya forced login se bilkul free banata hai.',
   who: {
     title: 'KikPin kaun chalata hai',

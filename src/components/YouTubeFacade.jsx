@@ -30,7 +30,9 @@ export default function YouTubeFacade({ videoId, title }) {
     >
       <img
         src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
-        alt=""
+        alt={title}
+        width="480"
+        height="360"
         loading="lazy"
         decoding="async"
         className="h-full w-full object-cover opacity-80 transition group-hover:opacity-100"

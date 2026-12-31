@@ -35,7 +35,7 @@ export function BrowserExtensionSection() {
           rel="noopener noreferrer"
           className={`${browserButtonClassName} border-[#E60023] bg-[#E60023] text-white hover:border-[#CC001F] hover:bg-[#CC001F]`}
         >
-          <img src="https://thesvg.org/icons/microsoft-edge/default.svg" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async" className="size-6 shrink-0 sm:size-5" />
+          <img src="https://thesvg.org/icons/microsoft-edge/default.svg" alt="Microsoft Edge" width="24" height="24" loading="lazy" decoding="async" className="size-6 shrink-0 sm:size-5" />
           <span className="whitespace-nowrap">Get for Microsoft Edge</span>
         </a>
         <a
@@ -44,7 +44,7 @@ export function BrowserExtensionSection() {
           rel="noopener noreferrer"
           className={`${browserButtonClassName} border-white/15 bg-white/[0.04] text-zinc-100 hover:border-white/30 hover:bg-white/[0.08]`}
         >
-          <img src="https://thesvg.org/icons/firefox/default.svg" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async" className="size-6 shrink-0 sm:size-5" />
+          <img src="https://thesvg.org/icons/firefox/default.svg" alt="Firefox" width="24" height="24" loading="lazy" decoding="async" className="size-6 shrink-0 sm:size-5" />
           <span className="whitespace-nowrap">Get for Firefox</span>
         </a>
       </div>
