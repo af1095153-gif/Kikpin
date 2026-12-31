@@ -3,6 +3,7 @@ import { DownloaderPanel } from './components/DownloaderPanel';
 import FAQStructuredData from './components/FAQStructuredData';
 import { Header } from './components/Header';
 import { SiteFooter } from './components/ToolLinks';
+import { WordPressIcon, WORDPRESS_PLUGIN_URL, wordpressPluginCopy } from './components/WordPressIcon';
 import { hinglishLatestCards } from './hinglishBlogPosts';
 
 const edgeUrl = 'https://microsoftedge.microsoft.com/addons/detail/kikpin-pinterest-video-/kpgnbgodaeeapgnahngpaoijkonoboae';
@@ -93,6 +94,24 @@ export default function HinglishHome() {
           <div className="mt-4 flex flex-wrap gap-2 sm:mt-0 sm:shrink-0">
             <a href={edgeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#E60023] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#c9001f]">Microsoft Edge ke liye<ExternalLink aria-hidden="true" className="size-4" /></a>
             <a href={firefoxUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 text-sm font-semibold text-zinc-100 transition-colors hover:bg-white/5">Firefox ke liye<ExternalLink aria-hidden="true" className="size-4" /></a>
+          </div>
+        </section>
+
+        <section aria-labelledby="hinglish-wp-plugin-heading" className="mt-4 rounded-2xl border border-white/[0.08] bg-[#111114] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
+          <div className="flex items-start gap-4">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-sky-400">
+              <WordPressIcon size={20} />
+            </span>
+            <div>
+              <h2 id="hinglish-wp-plugin-heading" className="text-xs font-semibold uppercase tracking-wide text-sky-400">{wordpressPluginCopy['hi-Latn'].eyebrow}</h2>
+              <p className="mt-1.5 text-sm font-semibold text-white">{wordpressPluginCopy['hi-Latn'].title}</p>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-zinc-400">{wordpressPluginCopy['hi-Latn'].description}</p>
+            </div>
+          </div>
+          <div className="mt-4 flex shrink-0 sm:mt-0">
+            <a href={WORDPRESS_PLUGIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 text-sm font-semibold text-zinc-100 transition-colors hover:border-sky-400/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
+              {wordpressPluginCopy['hi-Latn'].button}<ExternalLink aria-hidden="true" className="size-4" />
+            </a>
           </div>
         </section>
 
