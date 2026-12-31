@@ -1,0 +1,4 @@
+import type { Metadata } from 'next';
+import { ContactPage } from '../../../src/components/ContactPage';
+export const metadata: Metadata = { title: 'Contact KikPin Support', description: 'Contact KikPin support to report a broken Pin, share feedback, or request a feature.', alternates: { canonical: 'https://kikpin.me/contact' }, openGraph: { title: 'Contact KikPin Support', description: 'Contact KikPin support to report a broken Pin, share feedback, or request a feature.', url: 'https://kikpin.me/contact', type: 'website', siteName: 'KikPin', images: [{ url: 'https://kikpin.me/icons/icon-512.png', width: 512, height: 512, alt: 'KikPin' }] }, twitter: { card: 'summary_large_image', title: 'Contact KikPin Support', description: 'Contact KikPin support to report a broken Pin, share feedback, or request a feature.', images: ['https://kikpin.me/icons/icon-512.png'] } };
+export default function Page() { return <ContactPage />; }

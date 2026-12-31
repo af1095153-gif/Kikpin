@@ -337,7 +337,7 @@ export function ColorPaletteGenerator({ locale = 'en' }) {
         dropLabel={copy.dropLabel}
         formatsLabel={copy.formatsLabel}
       />
-      {previewUrl && file && <div className="mt-5 flex items-center gap-4 rounded-xl border border-white/[0.08] bg-[#0B0B0E] p-3"><img src={previewUrl} alt={copy.colorAlt} className="size-16 rounded-lg object-cover" /><div><p className="text-sm font-medium text-white">{file.name}</p><p className="mt-1 text-xs text-zinc-500">{copy.sampled}</p></div></div>}
+      {previewUrl && file && <div className="mt-5 flex items-center gap-4 rounded-xl border border-white/[0.08] bg-[#0B0B0E] p-3"><img src={previewUrl} alt={copy.colorAlt} width="64" height="64" loading="lazy" decoding="async" className="size-16 rounded-lg object-cover" /><div><p className="text-sm font-medium text-white">{file.name}</p><p className="mt-1 text-xs text-zinc-500">{copy.sampled}</p></div></div>}
       {colors.length > 0 && (
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {colors.map((color, index) => (

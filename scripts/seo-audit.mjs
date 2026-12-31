@@ -233,7 +233,10 @@ function discoverStaticAppRoutes(dir = APP_DIR) {
       if (entry.includes('[') && entry.includes(']')) continue;
       routes.push(...discoverStaticAppRoutes(full));
     } else if (/^page\.(js|jsx|ts|tsx)$/.test(entry)) {
-      const relDir = relative(APP_DIR, dir).split(sep).join('/');
+      const relDir = relative(APP_DIR, dir)
+        .split(sep)
+        .filter((seg) => seg && !(seg.startsWith('(') && seg.endsWith(')')))
+        .join('/');
       const route = relDir ? `/${relDir}` : '/';
       if (route.startsWith('/embed')) continue;
       if (EXCLUDED_APP_ROUTES.has(route)) continue;
@@ -412,9 +415,12 @@ async function main() {
         }
       }
 
-      // Check dir="rtl" on /ar (supports static/ISR layout with SSR dir="rtl" wrapper + pre-paint sync)
-      if (locale === 'ar' && seo.htmlDir !== 'rtl' && !(seo.hasSsrRtlWrapper && seo.hasPrePaintRtlSync)) {
-        errors.push(`[rtl] Expected dir="rtl" on ${path}, got htmlDir="${seo.htmlDir}" hasSsrRtlWrapper=${seo.hasSsrRtlWrapper} hasPrePaintRtlSync=${seo.hasPrePaintRtlSync}`);
+      // Check exact SSR <html lang> and dir="rtl" on /ar
+      if (seo.htmlLang !== locale) {
+        errors.push(`[html-lang] Expected <html lang="${locale}"> on ${path}, got "${seo.htmlLang}"`);
+      }
+      if (locale === 'ar' && seo.htmlDir !== 'rtl') {
+        errors.push(`[rtl] Expected <html dir="rtl"> on ${path}, got "${seo.htmlDir}"`);
       }
 
       // Check duplicate heading text rendered in DOM (h1/h2/h3)

@@ -240,7 +240,7 @@ export function PinterestThumbnailDownloader({ locale = 'en' }) {
       {result?.thumbnailUrl && (
         <div className="mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_240px] md:items-start">
           <div className="flex min-h-44 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black/40 p-2">
-            <img src={result.thumbnailUrl} alt={result.title ? (isHindi ? `${result.title} की कवर इमेज` : isArabic ? `صورة غلاف ${result.title}` : `Cover image for ${result.title}`) : isArabic ? 'صورة غلاف Pin على Pinterest' : isHindi ? 'Pinterest वीडियो कवर इमेज' : 'Cover image for Pinterest Pin'} className="max-h-[360px] w-full rounded-lg object-contain" />
+            <img src={result.thumbnailUrl} alt={result.title ? (isHindi ? `${result.title} की कवर इमेज` : isArabic ? `صورة غلاف ${result.title}` : `Cover image for ${result.title}`) : isArabic ? 'صورة غلاف Pin على Pinterest' : isHindi ? 'Pinterest वीडियो कवर इमेज' : 'Cover image for Pinterest Pin'} width={result.width || 1000} height={result.height || 1500} loading="lazy" decoding="async" className="max-h-[360px] w-full rounded-lg object-contain" />
           </div>
           <div className="min-w-0 rounded-xl border border-white/10 bg-[#0B0B0E] p-4">
             <p className="break-words text-sm font-semibold text-white">{result.title || (isArabic ? 'غلاف Pin على Pinterest' : isHindi ? 'Pinterest पिन कवर' : 'Pinterest Pin cover')}</p>
