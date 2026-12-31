@@ -7,10 +7,10 @@ import FAQStructuredData from './components/FAQStructuredData';
 import { FormatBenchmarkTable } from './components/FormatBenchmarkTable';
 import { Header } from './components/Header';
 import { SiteFooter } from './components/ToolLinks';
+import { WordPressIcon, WORDPRESS_PLUGIN_URL, wordpressPluginCopy } from './components/WordPressIcon';
 
 const edgeUrl = 'https://microsoftedge.microsoft.com/addons/detail/kikpin-pinterest-video-/kpgnbgodaeeapgnahngpaoijkonoboae';
 const firefoxUrl = 'https://addons.mozilla.org/addon/kikpin-pinterest-downloader/';
-const wordpressPluginUrl = 'https://wordpress.org/plugins/kikpin-creator-tools/';
 const saasHubUrl = 'https://www.saashub.com/kikpin-alternatives';
 const trustpilotUrl = 'https://www.trustpilot.com/review/kikpin.me';
 const guideCards = guides.slice(0, 3).map((guide) => ({ ...guide, readTime: getGuideReadTime(guide) }));
@@ -428,16 +428,12 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
             {[
               { label: labels.badges[0], href: edgeUrl, accent: 'group-hover:text-sky-400' },
               { label: labels.badges[1], href: firefoxUrl, accent: 'group-hover:text-orange-400' },
-              ...(locale === 'en' ? [{ label: 'WordPress.org Plugin', href: wordpressPluginUrl, accent: 'group-hover:text-sky-300', isWp: true }] : []),
+              { label: (wordpressPluginCopy[locale] || wordpressPluginCopy.en).badge, href: WORDPRESS_PLUGIN_URL, accent: 'group-hover:text-sky-300', isWp: true },
               { label: labels.badges[2], href: saasHubUrl, accent: 'group-hover:text-indigo-300' },
               { label: labels.badges[3], href: trustpilotUrl, accent: 'group-hover:text-emerald-400' },
             ].map((listing) => (
               <a key={listing.label} href={listing.href} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.025] px-4 py-2 text-xs font-semibold text-zinc-400 transition-colors hover:border-white/20 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
-                {listing.isWp && (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0 text-sky-400">
-                    <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-8.46 10c0-1.227.265-2.392.735-3.445l4.05 11.097C5.453 18.255 3.54 15.352 3.54 12zm8.46 8.46c-.826 0-1.622-.122-2.378-.342l2.525-7.336 2.587 7.088c.017.041.038.08.06.115a8.42 8.42 0 0 1-2.794.475zm1.163-12.408c.507-.027.964-.08.964-.08.454-.053.4-.72-.054-.694 0 0-1.363.107-2.243.107-.827 0-2.217-.107-2.217-.107-.454-.027-.507.667-.053.694 0 0 .43.053.884.08l1.312 3.597-1.844 5.529-3.068-9.126c.507-.027.964-.08.964-.08.453-.053.4-.72-.054-.694 0 0-1.363.107-2.243.107-.158 0-.344-.004-.54-.01A8.455 8.455 0 0 1 12 3.54c2.2 0 4.205.841 5.71 2.219-.036-.002-.072-.007-.11-.007-.827 0-1.413.72-1.413 1.494 0 .694.4 1.281.827 1.974.32.56.694 1.281.694 2.321 0 .72-.277 1.556-.64 2.721l-.84 2.804-3.065-9.014zm4.962 10.677l2.573-7.442c.48-1.201.64-2.161.64-3.015 0-.31-.02-.597-.057-.865a8.42 8.42 0 0 1 1.179 4.293c0 3.133-1.703 5.865-4.335 7.029z" />
-                  </svg>
-                )}
+                {listing.isWp && <WordPressIcon size={14} className="shrink-0 text-sky-400" />}
                 <span className={`grayscale transition-[filter,color] ${listing.accent}`}>{listing.label}</span>
                 <span className="sr-only">{({ en: ' (opens in a new tab)', es: ' (se abre en una nueva pestaña)', pt: ' (abre em uma nova aba)', fr: ' (s’ouvre dans un nouvel onglet)', de: ' (öffnet in einem neuen Tab)', ru: ' (открывается в новой вкладке)', hi: ' (नए टैब में खुलता है)', ar: ' (يفتح في علامة تبويب جديدة)' })[locale] || ' (opens in a new tab)'}</span>
               </a>
@@ -453,27 +449,23 @@ export default function LocalizedHome({ locale = 'en', localizedGuides = [] }) {
           </div>
         </section>
 
-        {locale === 'en' && (
-          <section aria-labelledby="wp-plugin-heading" className="mt-4 rounded-2xl border border-white/[0.08] bg-[#111114] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
-            <div className="flex items-start gap-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-sky-400">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-8.46 10c0-1.227.265-2.392.735-3.445l4.05 11.097C5.453 18.255 3.54 15.352 3.54 12zm8.46 8.46c-.826 0-1.622-.122-2.378-.342l2.525-7.336 2.587 7.088c.017.041.038.08.06.115a8.42 8.42 0 0 1-2.794.475zm1.163-12.408c.507-.027.964-.08.964-.08.454-.053.4-.72-.054-.694 0 0-1.363.107-2.243.107-.827 0-2.217-.107-2.217-.107-.454-.027-.507.667-.053.694 0 0 .43.053.884.08l1.312 3.597-1.844 5.529-3.068-9.126c.507-.027.964-.08.964-.08.453-.053.4-.72-.054-.694 0 0-1.363.107-2.243.107-.158 0-.344-.004-.54-.01A8.455 8.455 0 0 1 12 3.54c2.2 0 4.205.841 5.71 2.219-.036-.002-.072-.007-.11-.007-.827 0-1.413.72-1.413 1.494 0 .694.4 1.281.827 1.974.32.56.694 1.281.694 2.321 0 .72-.277 1.556-.64 2.721l-.84 2.804-3.065-9.014zm4.962 10.677l2.573-7.442c.48-1.201.64-2.161.64-3.015 0-.31-.02-.597-.057-.865a8.42 8.42 0 0 1 1.179 4.293c0 3.133-1.703 5.865-4.335 7.029z" />
-                </svg>
-              </span>
-              <div>
-                <h2 id="wp-plugin-heading" className="text-xs font-semibold uppercase tracking-wide text-sky-400">Official WordPress Plugin</h2>
-                <p className="mt-1.5 text-sm font-semibold text-white">WordPress.org Plugin — KikPin Creator Tools</p>
-                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-zinc-400">Embed 4 free zero-upload HTML5 Canvas creator tools on any WordPress site via shortcodes.</p>
-              </div>
+        <section aria-labelledby="wp-plugin-heading" className="mt-4 rounded-2xl border border-white/[0.08] bg-[#111114] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
+          <div className="flex items-start gap-4">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-sky-400">
+              <WordPressIcon size={20} />
+            </span>
+            <div>
+              <h2 id="wp-plugin-heading" className="text-xs font-semibold uppercase tracking-wide text-sky-400">{(wordpressPluginCopy[locale] || wordpressPluginCopy.en).eyebrow}</h2>
+              <p className="mt-1.5 text-sm font-semibold text-white">{(wordpressPluginCopy[locale] || wordpressPluginCopy.en).title}</p>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-zinc-400">{(wordpressPluginCopy[locale] || wordpressPluginCopy.en).description}</p>
             </div>
-            <div className="mt-4 flex shrink-0 sm:mt-0">
-              <a href={wordpressPluginUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 text-sm font-semibold text-zinc-100 transition-colors hover:border-sky-400/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
-                Get on WordPress.org<ExternalLink aria-hidden="true" className="size-4" />
-              </a>
-            </div>
-          </section>
-        )}
+          </div>
+          <div className="mt-4 flex shrink-0 sm:mt-0">
+            <a href={WORDPRESS_PLUGIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 text-sm font-semibold text-zinc-100 transition-colors hover:border-sky-400/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
+              {(wordpressPluginCopy[locale] || wordpressPluginCopy.en).button}<ExternalLink aria-hidden="true" className="size-4" />
+            </a>
+          </div>
+        </section>
 
         <section className="mt-14"><div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-wide text-zinc-400">KikPin</p><h2 className="mt-2 text-2xl font-bold text-white">{copy.whyTitle}</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">{copy.whyText}</p></div><ul className={`mt-5 grid gap-3 ${locale === 'ru' ? 'sm:grid-cols-2' : 'md:grid-cols-3'}`}>{homepageFeatures.map(([feature, description]) => <li key={feature} className="rounded-xl border border-white/[0.08] bg-[#141418] p-5"><Check aria-hidden="true" className="size-5 text-zinc-400" /><h3 className="mt-3 text-sm font-semibold text-white">{feature}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p></li>)}</ul><div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">{locale === 'ru' ? <h2 className="mb-2 px-4 pt-4 text-lg font-semibold text-white">{labels.compare}</h2> : <h3 className="mb-2 px-4 pt-4 text-lg font-semibold text-white">{labels.compare}</h3>}<table className="w-full min-w-[600px] text-left text-sm"><caption className="sr-only">{labels.columns.join(' · ')}</caption><thead className="bg-[#141418] text-xs uppercase tracking-wide text-zinc-400"><tr>{labels.columns.map((column, index) => <th key={column} scope="col" className={`px-4 py-3 ${index === 1 ? 'text-white' : ''}`}>{column}</th>)}</tr></thead><tbody className="divide-y divide-white/10">{labels.rows.map(([label, ...cells]) => <tr key={label}><th scope="row" className="px-4 py-3 font-medium text-white">{label}</th>{cells.map((cell, cellIndex) => <td key={`${label}-${cellIndex}`} className={`px-4 py-3 ${cellIndex === 0 ? 'font-medium text-emerald-300' : 'text-zinc-500'}`}>{cell}</td>)}</tr>)}</tbody></table></div></section>
 
