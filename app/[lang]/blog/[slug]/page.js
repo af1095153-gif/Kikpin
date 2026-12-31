@@ -5,6 +5,22 @@ import { InfoPageShell } from '../../../../src/components/InfoPageShell';
 
 const site = 'https://kikpin.me';
 const supportedLocales = ['es', 'pt', 'ru', 'hi', 'ar'];
+const arabicBlogSlugs = {
+  'is-it-legal-safe-to-download-pinterest-videos': 'is-it-legal-safe-to-download-pinterest-videos',
+  'save-pinterest-videos-to-iphone-camera-roll-android-gallery': 'save-pinterest-videos-to-iphone-camera-roll-android-gallery',
+  'how-to-download-pinterest-videos-idea-pins-with-audio': 'how-to-download-pinterest-videos-idea-pins-with-audio',
+  'troubleshooting-pinterest-downloads': 'troubleshooting-pinterest-downloads',
+  'pinterest-video-quality-720p-1080p-4k': 'pinterest-video-quality-720p-1080p-4k',
+};
+const hinglishBlogSlugs = {
+  'is-it-legal-safe-to-download-pinterest-videos': 'kya-pinterest-video-download-karna-safe-legal-hai',
+  'save-pinterest-videos-to-iphone-camera-roll-android-gallery': 'iphone-camera-roll-android-gallery-pinterest-video-save',
+  'how-to-download-pinterest-videos-idea-pins-with-audio': 'pinterest-video-idea-pins-audio-ke-sath-download',
+  'troubleshooting-pinterest-downloads': 'pinterest-video-download-nahi-ho-raha-fix-guide',
+  'pinterest-video-quality-720p-1080p-4k': 'pinterest-video-quality-720p-1080p-4k-formats',
+  'save-pinterest-content-offline-without-account': 'bina-account-bina-login-pinterest-content-offline-save',
+  'privacy-first-pinterest-downloader-extension': 'safe-pinterest-downloader-extension-kaise-chune',
+};
 
 async function getLocalizedEntry(lang, slug) {
   const entries = await cms.getEntries('blog');
@@ -27,6 +43,8 @@ export async function generateMetadata({ params }) {
   const entries = await cms.getEntries('blog');
   const languages = Object.fromEntries([
     ['en', `${site}/blog/${translationGroup}`],
+    ...(hinglishBlogSlugs[translationGroup] ? [['hi-Latn', `${site}/hinglish/blog/${hinglishBlogSlugs[translationGroup]}`]] : []),
+    ...(arabicBlogSlugs[translationGroup] ? [['ar', `${site}/ar/blog/${arabicBlogSlugs[translationGroup]}`]] : []),
     ...entries
       .filter(({ data }) => data.status === 'published' && data.translationOf === translationGroup && data.routePath)
       .map(({ data }) => [data.locale, `${site}${data.routePath}`]),

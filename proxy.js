@@ -37,7 +37,8 @@ export function proxy(request) {
   if (destinationPath !== pathname) {
     const destination = new URL(destinationPath, request.url);
     destination.search = request.nextUrl.search;
-    return NextResponse.redirect(destination, 307);
+    const isPermanentAlias = Boolean(redirectPath) && localizedPath === pathname;
+    return NextResponse.redirect(destination, isPermanentAlias ? 308 : 307);
   }
 
   const locale = isHinglishPath ? 'hi-Latn' : locales.includes(firstSegment) ? firstSegment : 'en';

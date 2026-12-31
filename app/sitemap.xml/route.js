@@ -4,7 +4,7 @@ import { AUDIO_HREFLANGS, BATCH1_ALL_SITEMAP_ENTRIES, EXPANDER_HREFLANGS } from 
 const site = 'https://kikpin.me';
 const lastModified = '2026-11-27';
 const languages = {
-  en: `${site}/`,
+  en: site,
   ru: `${site}/ru`,
   hi: `${site}/hi`,
   es: `${site}/es`,
@@ -117,12 +117,16 @@ export async function GET() {
     group[data.locale] = `${site}${data.routePath}`;
     groups.set(data.translationOf, group);
   }
-  const alternatesByUrl = new Map();
+  const alternateGroupsByUrl = new Map();
   function registerAlternateGroup(group) {
-    const links = Object.entries(group)
-      .map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`)
-      .join('\n');
-    for (const href of Object.values(group)) alternatesByUrl.set(href, links);
+    const merged = {};
+    for (const href of Object.values(group)) {
+      const existing = alternateGroupsByUrl.get(href);
+      if (existing) Object.assign(merged, existing);
+    }
+    Object.assign(merged, group);
+    if (merged.en) merged['x-default'] = merged.en;
+    for (const href of Object.values(merged)) alternateGroupsByUrl.set(href, merged);
   }
   for (const group of groups.values()) {
     group['x-default'] = group.en;
@@ -214,11 +218,16 @@ export async function GET() {
   registerAlternateGroup({ ...aboutUrls, 'x-default': `${site}/about` });
   const entries = [...paths, ...toolPaths, ...BATCH1_ALL_SITEMAP_ENTRIES, ...cmsPaths].map(([path, changeFrequency, priority, pageLastModified = lastModified]) => {
     const url = `${site}${path}`;
+    const mergedGroup = alternateGroupsByUrl.get(url);
     const alternateLinks = path === '' || Object.values(languages).includes(url)
-      ? Object.entries({ ...languages, 'x-default': `${site}/` })
+      ? Object.entries({ ...languages, 'x-default': site })
           .map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`)
           .join('\n')
-      : alternatesByUrl.get(url) || '';
+      : mergedGroup
+        ? Object.entries(mergedGroup)
+            .map(([language, href]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${xmlEscape(href)}" />`)
+            .join('\n')
+        : '';
 
     return [
       '  <url>',

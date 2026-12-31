@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { cms } from '../../../../lib/cms';
 import { hinglishPosts } from '../../../../src/hinglishBlogPosts';
 import { HinglishBlogArticle } from '../../../../src/components/HinglishBlogArticle';
 
@@ -22,6 +23,9 @@ export async function generateMetadata({ params }) {
 
   const canonical = `${site}/hinglish/blog/${post.slug}`;
   const englishCanonical = `${site}/blog/${post.englishSlug}`;
+  const cmsTranslations = (await cms.getEntries('blog'))
+    .filter(({ data }) => data.status === 'published' && data.translationOf === post.englishSlug && data.routePath)
+    .map(({ data }) => [data.locale, `${site}${data.routePath}`]);
   const title = `${post.title} | KikPin Hinglish Blog`;
   return {
     title,
@@ -30,6 +34,7 @@ export async function generateMetadata({ params }) {
       canonical,
       languages: {
         en: englishCanonical,
+        ...Object.fromEntries(cmsTranslations),
         ...(arabicSlugs[post.slug] ? { ar: `${site}/ar/blog/${arabicSlugs[post.slug]}` } : {}),
         'hi-Latn': canonical,
         'x-default': englishCanonical,
