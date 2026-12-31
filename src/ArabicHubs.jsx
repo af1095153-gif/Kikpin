@@ -15,8 +15,8 @@ export function ArabicBlogHub() {
       description="أدلة عملية بالعربية لتحميل فيديوهات بنترست وبينتريست وحفظها في الاستديو أو المعرض بدون علامة مائية وبدون تطبيق. نصائح الأمان وحقوق النشر، الصوت في Idea Pins، حل المشكلات، والجودة والصيغ — بروابط عامة فقط وبدون تسجيل دخول."
     >
       <div className="flex flex-wrap gap-3 text-sm">
-        <a href="/ar/guides" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 px-5 font-semibold text-zinc-200 hover:bg-white/5">
-          الأدلة خطوة بخطوة <ArrowRight aria-hidden="true" className="size-4 rotate-180" />
+        <a href="/ar/pinterest-audio-downloader" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 px-5 font-semibold text-zinc-200 hover:bg-white/5">
+          تحميل الصوت MP3 <ArrowRight aria-hidden="true" className="size-4 rotate-180" />
         </a>
         <a href="/ar#downloader" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#E60023] px-5 font-bold text-white hover:bg-[#c9001f]">
           فتح أداة التنزيل

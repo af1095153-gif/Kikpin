@@ -141,8 +141,8 @@ export function HinglishBlogArticle({ post }) {
               <a href="/hinglish" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#E60023] px-5 text-sm font-bold text-white hover:bg-[#c9001f]">
                 Hinglish downloader <ArrowRight aria-hidden="true" className="size-4" />
               </a>
-              <a href="/hinglish/guides" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-5 text-sm font-semibold text-zinc-200 hover:bg-white/5">
-                Guides hub
+              <a href="/hinglish/blog" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-5 text-sm font-semibold text-zinc-200 hover:bg-white/5">
+                Blog aur guides
               </a>
             </div>
           </section>

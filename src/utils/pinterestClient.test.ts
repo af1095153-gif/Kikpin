@@ -37,6 +37,15 @@ test('validatePinUrlInput validates pinterest.com, regional domains, pin.it, and
   const bareShareText = validatePinUrlInput('Check out this Pin pin.it/abc123, save it!');
   assert.equal(bareShareText.valid, true);
   assert.equal(bareShareText.normalized, 'https://pin.it/abc123');
+  const whatsappShare = validatePinUrlInput('Look at this pin! 🔥 https://pin.it/3xYzAbC) sent via WhatsApp');
+  assert.equal(whatsappShare.valid, true);
+  assert.equal(whatsappShare.normalized, 'https://pin.it/3xYzAbC');
+  const multiUrlShare = validatePinUrlInput('From https://example.com/chat check https://in.pinterest.com/pin/987654321/ now!');
+  assert.equal(multiUrlShare.valid, true);
+  assert.equal(multiUrlShare.normalized, 'https://in.pinterest.com/pin/987654321/');
+  const trailingPunct = validatePinUrlInput('Save this video: https://www.pinterest.com/pin/555666777/?s=1.');
+  assert.equal(trailingPunct.valid, true);
+  assert.equal(trailingPunct.normalized, 'https://www.pinterest.com/pin/555666777/?s=1');
   assert.equal(validatePinUrlInput('https://evil.com/pinterest.com/pin/123').valid, false);
   assert.equal(validatePinUrlInput('').valid, false);
   assert.equal(validatePinUrlInput('https://youtube.com/watch?v=123').valid, false);

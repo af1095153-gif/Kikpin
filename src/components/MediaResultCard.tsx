@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   AlertCircle,
+  Archive,
   Check,
   Download,
   ExternalLink,
@@ -25,8 +26,8 @@ interface MediaResultCardProps {
 }
 
 const labels = {
-  en: { section: 'Extracted media preview', loading: 'Extracting Pinterest media', loadPreview: 'Preview blocked by browser; direct download still works.', slides: 'Idea Pin Slides', slide: 'Slide', errorTitle: 'Could not extract media from this link', errorFallback: 'Please check that the Pin is public and try again.', retry: 'Retry', dismiss: 'Dismiss', sourceQuality: 'Source quality', containerFormat: 'Container Format', detectedQuality: 'Detected Quality', preparing: 'Preparing File', started: 'Download Started', download: 'Download HD to Device', downloadCover: 'Download Cover JPG', openRaw: 'Open Raw Media Link', downloadFailed: 'Download could not start automatically. Use "Open Raw Media Link" instead.', coverFetchFailed: 'Could not fetch the cover image.', coverPrepareFailed: 'Your browser could not prepare the JPG.', coverEncodeFailed: 'Could not convert the cover to JPG.', coverDownloadFailed: 'Cover JPG download failed.', proxy: 'Files stream directly from Pinterest CDN through our SSRF-protected proxy with attachment headers.' },
-  ar: { section: 'معاينة الوسائط المستخرجة', loading: 'جارٍ استخراج وسائط Pinterest', loadPreview: 'تعذّرت معاينة الملف في المتصفح؛ لا يزال التنزيل المباشر متاحًا.', slides: 'شرائح Idea Pin', slide: 'الشريحة', errorTitle: 'تعذّر استخراج الوسائط من هذا الرابط', errorFallback: 'تحقق من أن Pin عام ثم أعد المحاولة.', retry: 'إعادة المحاولة', dismiss: 'إغلاق', sourceQuality: 'جودة المصدر', containerFormat: 'صيغة الملف', detectedQuality: 'الجودة المكتشفة', preparing: 'جارٍ تجهيز الملف', started: 'بدأ التنزيل', download: 'تنزيل HD إلى الجهاز', downloadCover: 'تنزيل الغلاف بصيغة JPG', openRaw: 'فتح رابط الوسائط المباشر', downloadFailed: 'تعذّر بدء التنزيل تلقائيًا. استخدم «فتح رابط الوسائط المباشر».', coverFetchFailed: 'تعذّر جلب صورة الغلاف.', coverPrepareFailed: 'تعذّر تجهيز JPG في المتصفح.', coverEncodeFailed: 'تعذّر تحويل الغلاف إلى JPG.', coverDownloadFailed: 'تعذّر تنزيل الغلاف بصيغة JPG.', proxy: 'تُنقل الملفات مباشرة من شبكة Pinterest عبر وسيط محمي قبل إرسالها إلى جهازك.' },
+  en: { section: 'Extracted media preview', loading: 'Extracting Pinterest media', loadPreview: 'Preview blocked by browser; direct download still works.', slides: 'Idea Pin Slides', slide: 'Slide', errorTitle: 'Could not extract media from this link', errorFallback: 'Please check that the Pin is public and try again.', retry: 'Retry', dismiss: 'Dismiss', sourceQuality: 'Source quality', containerFormat: 'Container Format', detectedQuality: 'Detected Quality', preparing: 'Preparing File', started: 'Download Started', download: 'Download HD to Device', downloadCover: 'Download Cover JPG', openRaw: 'Open Raw Media Link', downloadFailed: 'Download could not start automatically. Use "Open Raw Media Link" instead.', coverFetchFailed: 'Could not fetch the cover image.', coverPrepareFailed: 'Your browser could not prepare the JPG.', coverEncodeFailed: 'Could not convert the cover to JPG.', coverDownloadFailed: 'Cover JPG download failed.', proxy: 'Files stream directly from Pinterest CDN through our SSRF-protected proxy with attachment headers.', zipAll: 'Download All as ZIP', packing: 'Packing', zipDone: 'ZIP ready', zipPartial: 'Packed {ok}/{total} slides. Save remaining items directly.', zipFailed: 'Could not build ZIP due to source restrictions. Save each slide directly.' },
+  ar: { section: 'معاينة الوسائط المستخرجة', loading: 'جارٍ استخراج وسائط Pinterest', loadPreview: 'تعذّرت معاينة الملف في المتصفح؛ لا يزال التنزيل المباشر متاحًا.', slides: 'شرائح Idea Pin', slide: 'الشريحة', errorTitle: 'تعذّر استخراج الوسائط من هذا الرابط', errorFallback: 'تحقق من أن Pin عام ثم أعد المحاولة.', retry: 'إعادة المحاولة', dismiss: 'إغلاق', sourceQuality: 'جودة المصدر', containerFormat: 'صيغة الملف', detectedQuality: 'الجودة المكتشفة', preparing: 'جارٍ تجهيز الملف', started: 'بدأ التنزيل', download: 'تنزيل HD إلى الجهاز', downloadCover: 'تنزيل الغلاف بصيغة JPG', openRaw: 'فتح رابط الوسائط المباشر', downloadFailed: 'تعذّر بدء التنزيل تلقائيًا. استخدم «فتح رابط الوسائط المباشر».', coverFetchFailed: 'تعذّر جلب صورة الغلاف.', coverPrepareFailed: 'تعذّر تجهيز JPG في المتصفح.', coverEncodeFailed: 'تعذّر تحويل الغلاف إلى JPG.', coverDownloadFailed: 'تعذّر تنزيل الغلاف بصيغة JPG.', proxy: 'تُنقل الملفات مباشرة من شبكة Pinterest عبر وسيط محمي قبل إرسالها إلى جهازك.', zipAll: 'تنزيل الكل كـ ZIP', packing: 'جارٍ التجميع', zipDone: 'ملف ZIP جاهز', zipPartial: 'تم تجميع {ok}/{total} عناصر. احفظ العناصر المتبقية بشكل منفرد.', zipFailed: 'تعذّر إنشاء ملف ZIP. احفظ كل عنصر مباشرة.' },
 };
 
 export function MediaResultCard({
@@ -50,6 +51,8 @@ export function MediaResultCard({
   const [audioNotice, setAudioNotice] = useState<string | null>(null);
   const [audioDisabled, setAudioDisabled] = useState(false);
   const [audioSavedSize, setAudioSavedSize] = useState<string | null>(null);
+  const [zipBusy, setZipBusy] = useState(false);
+  const [zipStatus, setZipStatus] = useState<string>('');
 
   if (status === 'idle') {
     return null;
@@ -264,6 +267,40 @@ export function MediaResultCard({
     }
   };
 
+  const handleDownloadZip = async () => {
+    if (!slides || slides.length < 3 || zipBusy) return;
+    setZipBusy(true);
+    setZipStatus(`${copy.packing} 1/${slides.length}...`);
+    setDownloadError(null);
+    try {
+      const { downloadSlidesAsZip } = await import('../../lib/client/downloadZip');
+      const outcome = await downloadSlidesAsZip({
+        items: slides.map((slide) => ({
+          mediaUrl: slide.mediaUrl,
+          type: slide.type,
+          format: slide.format,
+        })),
+        zipName: `kikpin-slides-${Date.now()}.zip`,
+        onProgress: (current, total) => {
+          setZipStatus(`${copy.packing} ${current}/${total}...`);
+        },
+      });
+      if (!outcome.ok) {
+        setZipStatus('');
+        setDownloadError(copy.zipFailed);
+      } else if (outcome.failedCount > 0) {
+        setZipStatus(copy.zipPartial.replace('{ok}', String(outcome.packedCount)).replace('{total}', String(outcome.total)));
+      } else {
+        setZipStatus(`${copy.zipDone} (${outcome.packedCount}/${outcome.total})`);
+      }
+    } catch {
+      setZipStatus('');
+      setDownloadError(copy.zipFailed);
+    } finally {
+      setZipBusy(false);
+    }
+  };
+
   return (
     <section
       aria-label={copy.section}
@@ -346,6 +383,21 @@ export function MediaResultCard({
                   );
                 })}
               </div>
+              {slides.length >= 3 && (
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    data-testid="download-all-zip-button"
+                    disabled={zipBusy}
+                    onClick={() => void handleDownloadZip()}
+                    className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-[#E60023]/40 bg-[#E60023]/15 px-4 text-xs font-semibold text-white transition-colors hover:bg-[#E60023]/25 disabled:opacity-60 cursor-pointer"
+                  >
+                    {zipBusy ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : <Archive className="size-3.5 text-[#FF7182]" aria-hidden="true" />}
+                    <span>{zipBusy ? zipStatus : `${copy.zipAll} (${slides.length})`}</span>
+                  </button>
+                  {zipStatus && !zipBusy && <p role="status" className="text-xs text-emerald-300">{zipStatus}</p>}
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -356,10 +408,14 @@ export function MediaResultCard({
             {/* Unboxed metadata row with typographic separators (Zero-Pill Discipline) */}
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-400">
               <span className="text-[#FF4D64] font-semibold">{result.pinType}</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-mono tabular-nums text-zinc-200" data-testid="detected-resolution">
-                {activeResolution}
-              </span>
+              {activeResolution && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono tabular-nums text-zinc-200" data-testid="detected-resolution">
+                    {activeResolution}
+                  </span>
+                </>
+              )}
               <span aria-hidden="true">·</span>
               <span>{formatShortHost(result.sourceUrl)}</span>
               {result.author && (

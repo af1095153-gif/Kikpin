@@ -5,6 +5,8 @@ export function proxy(request) {
   const redirects = {
     '/privacy-policy': '/privacy',
     '/idea-pin-downloader': '/pinterest-idea-pin-downloader',
+    '/hinglish/guides': '/hinglish/blog',
+    '/ar/guides': '/ar/blog',
   };
   const pathname = request.nextUrl.pathname;
   const isStaticAsset = /\.(?:avif|gif|ico|jpe?g|png|svg|webp|css|mjs|js|woff2?|json|txt|xml|map|webmanifest)$/i.test(pathname);
@@ -30,10 +32,13 @@ export function proxy(request) {
     ? `/ar${pathname === '/' ? '' : pathname}`
     : pathname;
   const localizedAlias = localizedPath.startsWith('/ar/') ? localizedPath.slice(3) : localizedPath;
-  const redirectPath = redirects[localizedAlias];
-  const destinationPath = redirectPath
-    ? `${localizedPath.startsWith('/ar/') ? '/ar' : ''}${redirectPath}`
-    : localizedPath;
+  const directLocaleRedirect = redirects[localizedPath];
+  const redirectPath = directLocaleRedirect || redirects[localizedAlias];
+  const destinationPath = directLocaleRedirect
+    ? directLocaleRedirect
+    : redirectPath
+      ? `${localizedPath.startsWith('/ar/') ? '/ar' : ''}${redirectPath}`
+      : localizedPath;
   if (destinationPath !== pathname) {
     const destination = new URL(destinationPath, request.url);
     destination.search = request.nextUrl.search;

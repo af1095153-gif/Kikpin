@@ -26,8 +26,8 @@ export function ToolLinks() {
 
 export function SiteFooter({ locale = 'en' }) {
   const copy = footerCopy[locale] || footerCopy.en;
-  const hinglishHrefs = { '/blog': '/hinglish/blog', '/how-to-download-pinterest-videos': '/hinglish/guides' };
-  const arabicHrefs = { '/blog': '/ar/blog', '/how-to-download-pinterest-videos': '/ar/guides', '/about': '/ar/about' };
+  const hinglishHrefs = { '/blog': '/hinglish/blog', '/how-to-download-pinterest-videos': '/hinglish/blog' };
+  const arabicHrefs = { '/blog': '/ar/blog', '/how-to-download-pinterest-videos': '/ar/blog', '/about': '/ar/about' };
   hinglishHrefs['/about'] = '/hinglish/about';
   const aboutHref = locale === 'hi-Latn' ? '/hinglish/about' : locale === 'ar' ? '/ar/about' : locale === 'en' ? '/about' : `/${locale}/about`;
   const FooterGroup = 'div';

@@ -39,17 +39,23 @@ function isIosSafari(): boolean {
   return isIos && isSafari;
 }
 
-export default function PwaInstallButton({ locale = 'en' }: { locale?: string }) {
+export default function PwaInstallButton({ locale }: { locale?: string }) {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showIosTip, setShowIosTip] = useState(false);
   const [dismissed, setDismissed] = useState(true);
   const [isEmbed, setIsEmbed] = useState(false);
+  const [detectedLocale, setDetectedLocale] = useState(locale || 'en');
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (window.location.pathname.startsWith('/embed')) {
       setIsEmbed(true);
       return;
+    }
+    if (!locale) {
+      const seg = window.location.pathname.split('/')[1] || '';
+      const map: Record<string, string> = { ru: 'ru', hi: 'hi', es: 'es', pt: 'pt', fr: 'fr', de: 'de', ar: 'ar', hinglish: 'hi-Latn' };
+      setDetectedLocale(map[seg] || 'en');
     }
     if (isStandaloneMode()) return;
     try {
@@ -82,13 +88,13 @@ export default function PwaInstallButton({ locale = 'en' }: { locale?: string })
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
     };
-  }, []);
+  }, [locale]);
 
   if (isEmbed || dismissed || (!deferredPrompt && !showIosTip)) {
     return null;
   }
 
-  const copy = COPY[locale] || COPY.en;
+  const copy = COPY[locale || detectedLocale] || COPY.en;
 
   const handleDismiss = () => {
     setDismissed(true);

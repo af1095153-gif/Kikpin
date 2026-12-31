@@ -14,8 +14,8 @@ export function HinglishBlogHub() {
       description="Pinterest se video kaise download kare, Idea Pin audio, mobile gallery, common errors aur video quality ke aasan Hinglish guides. Public Pin links ke practical tips aur free creator tools — bina app, bina login aur bina watermark ke."
     >
       <div className="flex flex-wrap gap-3 text-sm">
-        <a href="/hinglish/guides" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 px-5 font-semibold text-zinc-200 hover:bg-white/5">
-          Guides hub kholein <ArrowRight aria-hidden="true" className="size-4" />
+        <a href="/hinglish/pinterest-audio-downloader" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 px-5 font-semibold text-zinc-200 hover:bg-white/5">
+          Audio / MP3 Downloader <ArrowRight aria-hidden="true" className="size-4" />
         </a>
         <a href="/hinglish#downloader" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#E60023] px-5 font-bold text-white hover:bg-[#c9001f]">
           Pinterest downloader kholein

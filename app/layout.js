@@ -1,15 +1,16 @@
-import { headers } from 'next/headers';
 import DeferredStartupBar from '../src/components/DeferredStartupBar';
 import PwaRegister from '../components/PwaRegister';
 import PwaInstallButton from '../components/PwaInstallButton';
 import '../src/index.css';
+
+export const revalidate = 86400;
 
 const siteDescription = 'Download public Pinterest videos, Idea Pins with audio, carousels, GIFs, and original images in the best source quality available. Free, no login, and no pop-up ads.';
 
 export const metadata = {
   metadataBase: new URL('https://kikpin.me'),
   applicationName: 'KikPin',
-  title: 'KikPin — Pinterest Downloader for HD Videos, Images & GIFs',
+  title: 'KikPin — Free Pinterest Video Downloader (HD MP4 & GIF)',
   description: siteDescription,
   robots: {
     index: true,
@@ -82,7 +83,7 @@ const structuredData = {
       name: 'KikPin',
       alternateName: ['KikPin.me', 'kikpin', 'Kik Pin'],
       url: 'https://kikpin.me/',
-      dateModified: '2026-12-29',
+      dateModified: '2026-12-31',
       publisher: { '@id': 'https://kikpin.me/#organization' },
     },
     {
@@ -96,7 +97,7 @@ const structuredData = {
       applicationCategory: 'MultimediaApplication',
       operatingSystem: 'All',
       browserRequirements: 'Requires JavaScript. Works in all modern browsers.',
-      dateModified: '2026-12-29',
+      dateModified: '2026-12-31',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@id': 'https://kikpin.me/#organization' },
       isPartOf: { '@id': 'https://kikpin.me/#website' },
@@ -104,40 +105,23 @@ const structuredData = {
   ],
 };
 
-export default async function RootLayout({ children }) {
-  const requestHeaders = await headers();
-  const locale = requestHeaders.get('x-kikpin-locale') || 'en';
-  const pageStructuredData = locale === 'ar'
-    ? {
-        ...structuredData,
-        '@graph': structuredData['@graph'].map((entry) => entry['@type'] === 'Organization'
-          ? { ...entry, description: 'KikPin أداة مستقلة لتنزيل الوسائط العامة التي يتيحها Pinterest.' }
-          : entry['@type'] === 'WebApplication'
-            ? { ...entry, description: 'أداة مجانية لتنزيل فيديوهات Pinterest وشرائح Idea Pin وملفات GIF والصور بالجودة التي يتيحها المصدر، من دون علامة مائية مضافة.', browserRequirements: 'يتطلب JavaScript ويعمل في المتصفحات الحديثة.' }
-            : entry),
-      }
-    : locale === 'hi-Latn'
-      ? {
-          ...structuredData,
-          '@graph': structuredData['@graph'].map((entry) => entry['@type'] === 'WebApplication'
-            ? { ...entry, '@id': 'https://kikpin.me/hinglish#webapp', name: 'KikPin Hinglish', url: 'https://kikpin.me/hinglish', inLanguage: 'hi-Latn', isAccessibleForFree: true, applicationCategory: 'MultimediaApplication', description: 'Pinterest se video, Idea Pin (audio ke sath), HD photo, GIF aur carousel free me download karein, bina login aur bina watermark ke.' }
-            : entry['@type'] === 'WebSite'
-              ? { ...entry, inLanguage: 'hi-Latn' }
-              : entry),
-        }
-      : structuredData;
+// Synchronously sets <html lang> and dir="rtl" before first paint without forcing SSR headers()
+const localeDirSyncScript = `(()=>{try{var s=location.pathname.split('/')[1];var m={ru:'ru',hi:'hi',es:'es',pt:'pt',fr:'fr',de:'de',ar:'ar',hinglish:'hi-Latn'};var l=m[s]||'en';var d=document.documentElement;d.lang=l;d.dir=l==='ar'?'rtl':'ltr';}catch(e){}})();`;
+
+export default function RootLayout({ children }) {
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="dark scroll-smooth">
+    <html lang="en" dir="ltr" suppressHydrationWarning className="dark scroll-smooth">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: localeDirSyncScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageStructuredData) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </head>
       <body className="bg-[#0B0B0E] text-[#F4F4F6] antialiased selection:bg-[#E60023]/30 selection:text-white">
         {children}
         <PwaRegister />
-        <PwaInstallButton locale={locale} />
+        <PwaInstallButton />
         <DeferredStartupBar />
       </body>
     </html>

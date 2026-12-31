@@ -11,12 +11,14 @@ export interface UrlValidationResult {
 
 export function extractPinterestUrlCandidate(rawInput: string): string {
   const trimmed = (rawInput || '').trim();
-  const schemed = trimmed.match(/https?:\/\/[^\s"'<>]+/i);
-  if (schemed) return schemed[0].replace(/[)\]}>.,;!?]+$/g, '');
+  const pinterestSchemed = trimmed.match(/https?:\/\/(?:[a-z0-9-]+\.)*(?:pin\.it|pinterest\.[a-z]{2,}(?:\.[a-z]{2,})?)(?:\/[^\s"'<>]*)?/i);
+  if (pinterestSchemed) return pinterestSchemed[0].replace(/[)\]}>.,;!?]+$/g, '');
   const protocolRelative = trimmed.match(/(?:^|[\s(])(\/\/(?:[a-z0-9-]+\.)*(?:pin\.it|pinterest\.[a-z]{2,}(?:\.[a-z]{2,})?)\/[^\s"'<>]+)/i);
   if (protocolRelative) return `https:${protocolRelative[1].replace(/[)\]}>.,;!?]+$/g, '')}`;
   const bare = trimmed.match(/(?:^|[\s(])((?:[a-z0-9-]+\.)*(?:pin\.it|pinterest\.[a-z]{2,}(?:\.[a-z]{2,})?)\/[^\s"'<>]+)/i);
   if (bare) return bare[1].replace(/[)\]}>.,;!?]+$/g, '');
+  const schemed = trimmed.match(/https?:\/\/[^\s"'<>]+/i);
+  if (schemed) return schemed[0].replace(/[)\]}>.,;!?]+$/g, '');
   return trimmed.replace(/[)\]}>.,;!?]+$/g, '');
 }
 

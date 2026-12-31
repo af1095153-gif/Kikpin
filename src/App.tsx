@@ -186,7 +186,7 @@ export default function App({ pathname = '/', locale = 'en' }: { pathname?: stri
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B0B0E] text-[#F4F4F6]">
+    <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-[#0B0B0E] text-[#F4F4F6]">
       <Header {...{
         onPasteAction:
           pathname === '/extension'
