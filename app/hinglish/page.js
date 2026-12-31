@@ -12,6 +12,17 @@ const hreflangs = Object.fromEntries([
 export const metadata = {
   title,
   description,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   alternates: { canonical: `${site}/hinglish`, languages: hreflangs },
   openGraph: {
     title,

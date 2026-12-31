@@ -23,22 +23,17 @@ export async function generateMetadata({ params }) {
   return {
     title: copy.title,
     description: copy.description,
-    ...(isRussian ? {
-      robots: {
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
         index: true,
         follow: true,
         'max-image-preview': 'large',
         'max-snippet': -1,
         'max-video-preview': -1,
-        googleBot: {
-          index: true,
-          follow: true,
-          'max-image-preview': 'large',
-          'max-snippet': -1,
-          'max-video-preview': -1,
-        },
       },
-    } : {}),
+    },
     alternates: { canonical: `${siteUrl}/${lang}`, languages: hreflangs },
     openGraph: {
       title: copy.title,

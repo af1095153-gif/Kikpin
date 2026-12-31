@@ -8,6 +8,17 @@ const languages = { en: `${site}/`, ru: `${site}/ru`, hi: `${site}/hi`, es: `${s
 export const metadata = {
   title: 'KikPin: Pinterest Downloader for Videos, Images & GIFs',
   description: 'Free, ad-free Pinterest downloader by KikPin. Save Pinterest videos, Reels, photos, thumbnails & GIFs in original HD MP4—no watermark, no login, fast.',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   keywords: ['Pinterest video downloader', 'Pinterest image downloader', 'Pinterest GIF downloader', 'KikPin', 'pin.it downloader', 'Pinterest reels downloader', 'Pinterest story downloader'],
   alternates: { canonical: `${site}/`, languages },
   openGraph: {

@@ -45,12 +45,24 @@ export async function generateMetadata({ params }) {
     ...translations.map(({ data }) => [data.locale, `${site}${data.routePath}`]),
   ]);
   const canonical = `${site}/blog/${slug}`;
+  const robots = {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  };
   if (publishedEntry) {
     const { data } = publishedEntry;
     return {
       title: `${publishedEntry.title} | KikPin Blog`,
       description: data.metaDescription || data.description || data.excerpt,
-alternates: { canonical, ...(Object.keys(languages).length ? { languages: { en: canonical, ...languages, 'x-default': canonical } } : {}) },
+      robots,
+      alternates: { canonical, ...(Object.keys(languages).length ? { languages: { en: canonical, ...languages, 'x-default': canonical } } : {}) },
       openGraph: {
         title: publishedEntry.title,
         description: data.metaDescription || data.description || data.excerpt,
@@ -67,6 +79,7 @@ alternates: { canonical, ...(Object.keys(languages).length ? { languages: { en: 
   return {
     title: `${guide.title} | KikPin Blog`,
     description: guide.metaDescription || guide.excerpt,
+    robots,
     alternates: { canonical, ...(Object.keys(languages).length ? { languages: { en: canonical, ...languages, 'x-default': canonical } } : {}) },
     openGraph: { title: guide.title, description: guide.metaDescription || guide.excerpt, type: 'article', url: canonical, images: [{ url: `${site}/images/blog/${slug}.svg`, width: 1200, height: 675, alt: guide.coverAlt }], publishedTime: guide.datePublished, modifiedTime: guide.dateModified || guide.datePublished },
     twitter: { card: 'summary_large_image', title: guide.title, description: guide.metaDescription || guide.excerpt, images: [`${site}/images/blog/${slug}.svg`] },

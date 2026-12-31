@@ -34,6 +34,17 @@ export async function generateMetadata({ params }) {
   return {
     title: `${entry.title} | KikPin`,
     description: entry.data.metaDescription || entry.data.description || entry.data.excerpt,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
+    },
     alternates: { canonical: `${site}${entry.data.routePath}`, languages: { ...languages, 'x-default': `${site}/blog/${translationGroup}` } },
     openGraph: {
       title: entry.title,

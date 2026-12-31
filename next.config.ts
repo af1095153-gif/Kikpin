@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   ...(allowedDevOrigins.length ? { allowedDevOrigins } : {}),
   // Ensure Next.js always places <title>, meta, canonical, og:url, and hreflang in <head> for all crawlers.
   htmlLimitedBots: /.*/,
+  // Ensure v0-cms Markdown files are bundled inside Vercel serverless functions (fixes 16 live 404/noindex blog URLs).
+  outputFileTracingIncludes: {
+    '/**': ['./.v0-cms/**/*'],
+  },
   async headers() {
     return [
       {
