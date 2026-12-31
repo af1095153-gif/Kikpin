@@ -184,7 +184,7 @@ const rawPosts = [
       ['KikPin بالعربية', '/ar'],
       ['منزّل Idea Pin', '/ar/pinterest-idea-pin-downloader'],
       ['أداة تنزيل الصور المصغرة', '/pinterest-thumbnail-downloader'],
-      ['أدلة فيديو بنترست', '/ar/guides'],
+      ['أدلة فيديو بنترست', '/ar/blog'],
     ],
   },
   {
@@ -246,7 +246,7 @@ const rawPosts = [
       ['KikPin بالعربية', '/ar'],
       ['موسّع رابط pin.it', '/pin-it-link-expander'],
       ['منزّل الفيديو', '/ar/pinterest-video-downloader'],
-      ['كل الأدلة العربية', '/ar/guides'],
+      ['كل الأدلة العربية', '/ar/blog'],
     ],
   },
   {
@@ -347,5 +347,5 @@ export const arabicLatestCards = arabicPosts.slice(0, 3).map((post) => ({
 
 export const arabicBlogAlternates = {
   hub: { en: '/blog', ar: '/ar/blog', 'hi-Latn': '/hinglish/blog' },
-  guides: { en: '/how-to-download-pinterest-videos', ar: '/ar/guides', 'hi-Latn': '/hinglish/guides' },
+  guides: { en: '/how-to-download-pinterest-videos', ar: '/ar/blog', 'hi-Latn': '/hinglish/blog' },
 };

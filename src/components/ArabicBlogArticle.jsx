@@ -119,7 +119,7 @@ export function ArabicBlogArticle({ post }) {
               <a href="/ar#downloader" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#E60023] px-5 text-sm font-bold text-white hover:bg-[#c9001f]">
                 فتح أداة التنزيل <ArrowRight aria-hidden="true" className="size-4 rotate-180" />
               </a>
-              <a href="/ar/guides" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-5 text-sm font-semibold text-zinc-200 hover:bg-white/5">
+              <a href="/ar/blog" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-5 text-sm font-semibold text-zinc-200 hover:bg-white/5">
                 جميع الأدلة
               </a>
             </div>

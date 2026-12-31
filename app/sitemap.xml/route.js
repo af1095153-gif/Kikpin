@@ -25,7 +25,6 @@ const paths = [
   ['/ar', 'weekly', 0.9, '2026-12-22'],
   ['/hinglish', 'weekly', 0.9, '2026-12-24'],
   ['/hinglish/blog', 'weekly', 0.8, '2026-12-24'],
-  ['/hinglish/guides', 'weekly', 0.8, '2026-12-24'],
   ['/hinglish/blog/kya-pinterest-video-download-karna-safe-legal-hai', 'monthly', 0.7, '2026-12-24'],
   ['/hinglish/blog/iphone-camera-roll-android-gallery-pinterest-video-save', 'monthly', 0.7, '2026-12-24'],
   ['/hinglish/blog/pinterest-video-idea-pins-audio-ke-sath-download', 'monthly', 0.7, '2026-12-24'],
@@ -34,7 +33,6 @@ const paths = [
   ['/hinglish/blog/bina-account-bina-login-pinterest-content-offline-save', 'monthly', 0.7, '2026-12-24'],
   ['/hinglish/blog/safe-pinterest-downloader-extension-kaise-chune', 'monthly', 0.7, '2026-12-24'],
   ['/ar/blog', 'weekly', 0.8, '2026-12-24'],
-  ['/ar/guides', 'weekly', 0.8, '2026-12-24'],
   ['/ar/blog/is-it-legal-safe-to-download-pinterest-videos', 'monthly', 0.7, '2026-12-24'],
   ['/ar/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery', 'monthly', 0.7, '2026-12-24'],
   ['/ar/blog/how-to-download-pinterest-videos-idea-pins-with-audio', 'monthly', 0.7, '2026-12-24'],
@@ -74,9 +72,7 @@ const paths = [
   ['/guides', 'weekly', 0.7, '2026-12-27'],
   ['/compare', 'monthly', 0.7],
   ['/why-kikpin', 'monthly', 0.6],
-  ['/changelog', 'monthly', 0.5, '2026-12-25'],
   ['/glossary', 'monthly', 0.6],
-  ['/contact', 'monthly', 0.4],
   ['/how-to-download-pinterest-videos', 'monthly', 0.6, '2026-12-26'],
   ['/blog/how-to-download-pinterest-videos-idea-pins-with-audio', 'monthly', 0.7, '2026-12-20'],
   ['/blog/save-pinterest-content-offline-without-account', 'monthly', 0.7, '2026-12-20'],
@@ -180,7 +176,6 @@ export async function GET() {
   });
   const hinglishHubPairs = [
     ['/blog', '/hinglish/blog'],
-    ['/how-to-download-pinterest-videos', '/hinglish/guides'],
     ['/blog/is-it-legal-safe-to-download-pinterest-videos', '/hinglish/blog/kya-pinterest-video-download-karna-safe-legal-hai'],
     ['/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery', '/hinglish/blog/iphone-camera-roll-android-gallery-pinterest-video-save'],
     ['/blog/how-to-download-pinterest-videos-idea-pins-with-audio', '/hinglish/blog/pinterest-video-idea-pins-audio-ke-sath-download'],
@@ -194,7 +189,6 @@ export async function GET() {
   }
   const arabicPairs = [
     ['/blog', '/hinglish/blog', '/ar/blog'],
-    ['/how-to-download-pinterest-videos', '/hinglish/guides', '/ar/guides'],
     ['/blog/is-it-legal-safe-to-download-pinterest-videos', '/hinglish/blog/kya-pinterest-video-download-karna-safe-legal-hai', '/ar/blog/is-it-legal-safe-to-download-pinterest-videos'],
     ['/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery', '/hinglish/blog/iphone-camera-roll-android-gallery-pinterest-video-save', '/ar/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery'],
     ['/blog/how-to-download-pinterest-videos-idea-pins-with-audio', '/hinglish/blog/pinterest-video-idea-pins-audio-ke-sath-download', '/ar/blog/how-to-download-pinterest-videos-idea-pins-with-audio'],

@@ -182,8 +182,7 @@ export default function HinglishHome() {
               <h2 id="hinglish-blog-heading" className="mt-2 text-2xl font-bold text-white">Latest from the Blog</h2>
             </div>
             <div className="flex flex-wrap gap-4 text-sm font-semibold text-zinc-300">
-              <a href="/hinglish/blog" className="hover:text-white">Sabhi articles <ArrowRight aria-hidden="true" className="ml-1 inline size-4" /></a>
-              <a href="/hinglish/guides" className="hover:text-white">Guides hub <ArrowRight aria-hidden="true" className="ml-1 inline size-4" /></a>
+              <a href="/hinglish/blog" className="hover:text-white">Sabhi articles aur guides <ArrowRight aria-hidden="true" className="ml-1 inline size-4" /></a>
             </div>
           </div>
           <div className="mt-5 grid gap-3 md:grid-cols-3">

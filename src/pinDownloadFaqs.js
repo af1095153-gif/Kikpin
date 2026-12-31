@@ -17,7 +17,7 @@ export const pinDownloadFaqs = [
   ],
   [
     'How do I download a multi-slide Pinterest Idea Pin with original audio intact?',
-    'Copy the public Idea Pin share link, paste it into KikPin, and tap Extract Media to view every available slide and video clip. Original audio stays inside each MP4 clip when Pinterest includes it in the source; silent clips cannot have audio restored, and KikPin does not extract standalone MP3 files.',
+    'Copy the public Idea Pin share link, paste it into KikPin, and tap Extract Media to view every available slide and video clip. Original audio stays inside each MP4 clip when Pinterest includes it in the source—and when a clip has audio, you can also extract standalone MP3 or M4A audio directly in your browser on /pinterest-audio-downloader (silent clips cannot have audio restored).',
   ],
   [
     "Can you actually download Pinterest videos in 4K or only the creator's original resolution?",

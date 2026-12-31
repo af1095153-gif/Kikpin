@@ -32,6 +32,9 @@ const standalonePages = {
       ['هل تُرفع الصورة إلى خادم KikPin؟', 'لا. يجلب KikPin صورة المعاينة العامة، ويحوّل نسخة JPG محليًا في متصفحك.'],
       ['لماذا لا تظهر صورة الغلاف؟', 'لا يتيح Pinterest صورة غلاف منفصلة لكل Pin. جرّب منشور فيديو عامًا آخر.'],
       ['كيف أنزّل الغلاف من دون علامة التشغيل؟', 'يحفظ KikPin صورة الملصق التي يقدمها Pinterest، لا لقطة شاشة لمشغّل الفيديو؛ لذلك لا تظهر أزرار المشغّل في الصورة. إذا كانت علامة التشغيل جزءًا من صورة المصدر نفسها فلا يمكن حذفها من دون تعديل الصورة.'],
+      ['ما الفرق بين صورة الغلاف المصغرة وملف الفيديو الأصلي؟', 'صورة الغلاف هي الإطار الثابت الذي يعرضه بنترست قبل تشغيل الفيديو، وتكون بصيغة JPG خفيفة وحادة ومناسبة للتصميم أو المدونات أو أرشفة الأفكار، بينما يحفظ الفيديو الكامل الحركة والصوت بصيغة MP4.'],
+      ['هل تناسب صور الغلاف المستخرجة التصميم على Canva أو الجوال؟', 'نعم. تُحفظ الصورة بالدقة الكاملة التي يرسلها بنترست دون قصّ أو ضغط إضافي، ويمكن فتحها مباشرة في تطبيقات التصميم أو تحرير الصور على الآيفون والأندرويد أو سطح المكتب.'],
+      ['هل يمكن استخراج الغلاف من روابط pin.it المختصرة؟', 'بالتأكيد. تدعم الأداة روابط pin.it القصيرة وجميع نطاقات بنترست الإقليمية، وتستخرج صورة المعاينة تلقائيًا بمجرد لصق الرابط والضغط على زر البحث.'],
     ],
   },
   '/pin-it-link-expander': {
@@ -45,6 +48,9 @@ const standalonePages = {
       ['ما الذي يعيده موسّع الرابط؟', 'يعرض عنوان Pin الأصلي على Pinterest ومعرّفه الرقمي الذي يصل إليه رابط pin.it العام، لتتمكن من نسخه أو فتحه في KikPin.'],
       ['هل يكشف Pins الخاصة أو المحذوفة؟', 'لا. تستخدم الأداة مستخرج الروابط العامة فقط ولا تتجاوز خصوصية اللوحات أو المنشورات المقيدة.'],
       ['لماذا تعذّر توسيع الرابط القصير؟', 'تحقق من نسخ الرابط كاملًا ومن أنه يفتح منشورًا عامًا في Pinterest. لا يمكن توسيع الروابط المنتهية أو غير الصالحة أو غير المتاحة.'],
+      ['لماذا تفشل روابط pin.it في بعض المتصفحات أو تطبيقات المراسلة؟', 'تقوم تطبيقات مثل واتساب أو المتصفحات المدمجة أحيانًا بإضافة نص حول الرابط أو اعتراض التوجيه التلقائي لفتح تطبيق بنترست بدل صفحة الويب. فك الرابط يمنحك عنوان Pin المباشر الذي يعمل بثبات في أي متصفح.'],
+      ['هل فحص رابط pin.it قبل فتحه آمن؟', 'نعم. تعرض لك الأداة الوجهة النهائية ومعرّف المنشور الرقمي دون تحميل أي ملفات على جهازك، مما يساعدك على التأكد من أن الرابط يشير فعلًا إلى منشور بنترست عام وليس إلى موقع خارجي.'],
+      ['ماذا أفعل بعد الحصول على رابط pinterest.com/pin/ الكامل؟', 'يمكنك فتح الرابط مباشرة في المتصفح، أو مشاركته بشكل أنظف، أو لصقه في أداة تحميل الفيديو أو تحميل الصوت MP3 على KikPin لحفظ المحتوى بجودته الأصلية.'],
     ],
   },
 };
@@ -125,7 +131,25 @@ export default async function LocalizedCatchAllRoute({ params }) {
   if (getSeoPage(pathname, 'ar')) return <App pathname={pathname} locale="ar" />;
 
   if (pathname === '/pinterest-thumbnail-downloader') {
-    return <ToolPageFrame eyebrow={page.eyebrow} title={page.heading || page.title} description={page.description} howTo={page.howTo} faqs={page.faqs} locale="ar"><PinterestThumbnailDownloader locale="ar" /><section className="rounded-2xl border border-white/10 bg-[#141418] p-5"><h2 className="text-lg font-bold text-white">ما الذي يعمل وما الذي لا يعمل</h2><p className="mt-2 text-sm leading-relaxed text-zinc-400">تتوفر صورة الغلاف عندما يتيح Pinterest معاينة لمنشور عام. لا يمكن معالجة Pins الخاصة أو المحذوفة أو المقيدة أو التي لا تملك صورة ملصق.</p><p className="mt-3 text-xs text-zinc-400">تريد استخراج الصوت فقط من فيديو بنترست؟ جرّب أداة <a href="/ar/pinterest-audio-downloader" className="font-semibold text-[#FF7182] underline underline-offset-2">تحميل صوت فيديو بنترست (MP3)</a>.</p></section></ToolPageFrame>;
+    return (
+      <ToolPageFrame eyebrow={page.eyebrow} title={page.heading || page.title} description={page.description} howTo={page.howTo} faqs={page.faqs} locale="ar">
+        <PinterestThumbnailDownloader locale="ar" />
+        <section className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
+          <h2 className="text-lg font-bold text-white">خطوات حفظ صورة غلاف فيديو بنترست بجودة واضحة</h2>
+          <ol className="mt-4 grid gap-3 text-sm leading-relaxed text-zinc-300 md:grid-cols-3">
+            <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="block text-white">1. انسخ رابط المنشور</strong><p className="mt-2 text-zinc-400">افتح فيديو بنترست العام واضغط على زر المشاركة ثم نسخ الرابط سواء كان عنوان <span dir="ltr" className="font-mono text-zinc-200">pinterest.com</span> أو رابطًا مختصرًا <span dir="ltr" className="font-mono text-zinc-200">pin.it</span>.</p></li>
+            <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="block text-white">2. استخرج صورة الغلاف الأصلية</strong><p className="mt-2 text-zinc-400">الصق الرابط في الحقل أعلاه لتعرض الأداة صورة الملصق الثابتة كما يقدمها بنترست من دون أيقونة التشغيل أو شريط التقدم.</p></li>
+            <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="block text-white">3. نزّل نسخة JPG محليًا</strong><p className="mt-2 text-zinc-400">اضغط على زر التنزيل لحفظ الصورة فورًا بصيغة JPG عالية الوضوح في معرض الصور أو مجلد التنزيلات.</p></li>
+          </ol>
+        </section>
+        <section className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
+          <h2 className="text-lg font-bold text-white">متى يحتاج صنّاع المحتوى إلى صورة الغلاف؟</h2>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400">تساعدك صورة الغلاف النظيفة على إنشاء لوحات إلهام متناسقة، ومقارنة أفكار التصاميم والألوان قبل إطلاق حملة جديدة، أو حفظ مرجع بصري سريع لوصفات الطبخ والديكور والمشاريع اليدوية بدل التقاط لقطات شاشة مشوّشة تحتوي على أزرار التطبيق. كما يمكنك الاستفادة من هذه الصورة مباشرة داخل محررات التصميم لإعداد صور مصغرة واضحة للمقالات أو الفيديوهات.</p>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">تتوفر صورة الغلاف عندما يتيح Pinterest معاينة لمنشور عام فقط. لا يمكن معالجة المنشورات الخاصة أو المحذوفة أو المقيدة أو التي لا تملك صورة ملصق منفصلة.</p>
+          <p className="mt-3 text-xs text-zinc-400">تريد استخراج الصوت فقط من فيديو بنترست؟ جرّب أداة <a href="/ar/pinterest-audio-downloader" className="font-semibold text-[#FF7182] underline underline-offset-2">تحميل صوت فيديو بنترست (MP3)</a> أو فك الروابط المختصرة عبر <a href="/ar/pin-it-link-expander" className="font-semibold text-[#FF7182] underline underline-offset-2">موسّع رابط pin.it</a>.</p>
+        </section>
+      </ToolPageFrame>
+    );
   }
 
   if (pathname === '/pin-it-link-expander') {
@@ -133,13 +157,17 @@ export default async function LocalizedCatchAllRoute({ params }) {
       <ToolPageFrame eyebrow={page.eyebrow} title={page.heading || page.title} description={page.description} howTo={page.howTo} faqs={page.faqs} locale="ar">
         <PinItLinkExpander locale="ar" />
         <section className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
+          <h2 className="text-lg font-bold text-white">لماذا لا تفتح روابط pin.it المختصرة أحيانًا؟</h2>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400">يولّد تطبيق بنترست روابط قصيرة تبدأ بـ <span dir="ltr" className="font-mono text-zinc-200">pin.it</span> لتسهيل المشاركة السريعة عبر واتساب والرسائل، لكن بعض المتصفحات المدمجة تعترض التحويل التلقائي أو تفقد معرّف المنشور، ما يؤدي إلى صفحة فارغة أو رسالة بأن الرابط غير صالح. عند توسيع الرابط عبر KikPin تحصل على عنوان <span dir="ltr" className="font-mono text-zinc-200">pinterest.com/pin/</span> المباشر النظيف الذي يفتح بسلاسة على الأندرويد والآيفون والكمبيوتر.</p>
+        </section>
+        <section className="rounded-2xl border border-white/10 bg-[#141418] p-5 sm:p-6">
           <h2 className="text-lg font-bold text-white">3 خطوات لحل مشكلة عدم فتح رابط pin.it</h2>
           <ol className="mt-4 grid gap-3 text-sm leading-relaxed text-zinc-300 md:grid-cols-3">
-            <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">1. تأكد من الرابط الكامل:</strong> يجب أن يبدأ بـ <span dir="ltr" className="font-mono text-zinc-200">https://pin.it/</span> دون حذف أحرف من النهاية.</li>
-            <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">2. فك الرابط هنا:</strong> انسخ الرابط الأصلي الكامل لتتجاوز أخطاء التوجيه داخل تطبيق بنترست.</li>
-            <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">3. تحقق من الخصوصية:</strong> إذا ظهر أن المنشور غير موجود أو خاص فهذا يعني أنه محذوف أو في لوحة سرية.</li>
+            <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">1. تأكد من الرابط الكامل:</strong> يجب أن يبدأ بـ <span dir="ltr" className="font-mono text-zinc-200">https://pin.it/</span> دون حذف أحرف من النهاية، كما تتجاهل الأداة أي نص إضافي ملتصق بالرسالة تلقائيًا.</li>
+            <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">2. فك الرابط هنا:</strong> اضغط توسيع الرابط ثم انسخ العنوان الأصلي الكامل لتتجاوز أخطاء التوجيه وحلقات التحميل داخل تطبيق بنترست.</li>
+            <li className="rounded-xl border border-white/10 bg-black/20 p-4"><strong className="text-white">3. تحقق من الخصوصية:</strong> إذا ظهر أن المنشور غير موجود أو خاص فهذا يعني أنه محذوف أو موضوع داخل لوحة سرية لا يمكن الوصول إليها بدون حساب.</li>
           </ol>
-          <p className="mt-4 text-xs text-zinc-400">أدوات عربية إضافية: <a href="/ar/pinterest-audio-downloader" className="font-semibold text-[#FF7182] underline underline-offset-2">تحميل صوت فيديو بنترست (MP3)</a> · <a href="/ar/tools/pinterest-font-generator" className="font-semibold text-[#FF7182] underline underline-offset-2">زخرفة اسماء بنترست</a></p>
+          <p className="mt-4 text-xs text-zinc-400">أدوات عربية إضافية: <a href="/ar/pinterest-audio-downloader" className="font-semibold text-[#FF7182] underline underline-offset-2">تحميل صوت فيديو بنترست (MP3)</a> · <a href="/ar/pinterest-thumbnail-downloader" className="font-semibold text-[#FF7182] underline underline-offset-2">تنزيل غلاف فيديو بنترست</a> · <a href="/ar/tools/pinterest-font-generator" className="font-semibold text-[#FF7182] underline underline-offset-2">زخرفة اسماء بنترست</a></p>
         </section>
       </ToolPageFrame>
     );

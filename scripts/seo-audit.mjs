@@ -24,8 +24,12 @@ const APP_DIR = join(process.cwd(), 'app');
 
 const EXCLUDED_APP_ROUTES = new Set([
   '/offline',
-  '/privacy-policy', // redirects to /privacy
-  '/idea-pin-downloader', // redirects to /pinterest-idea-pin-downloader
+  '/privacy-policy', // redirects 308 to /privacy
+  '/idea-pin-downloader', // redirects 308 to /pinterest-idea-pin-downloader
+  '/ar/guides', // consolidated via 308 to /ar/blog
+  '/hinglish/guides', // consolidated via 308 to /hinglish/blog
+  '/contact', // utility page kept HTTP 200, excluded from sitemap.xml
+  '/changelog', // utility page kept HTTP 200, excluded from sitemap.xml
 ]);
 
 // High-signal English UI strings that should NOT leak untranslated into non-English pages
@@ -197,6 +201,9 @@ function parseHtmlSeo(html) {
   }
   const visibleText = stripTags(bodyRaw);
 
+  const hasSsrRtlWrapper = /<div[^>]*\bdir="rtl"/i.test(bodyRaw);
+  const hasPrePaintRtlSync = /d\.dir=l==='ar'\?'rtl':'ltr'/.test(html);
+
   return {
     title,
     description,
@@ -206,6 +213,8 @@ function parseHtmlSeo(html) {
     hreflangs,
     htmlLang,
     htmlDir,
+    hasSsrRtlWrapper,
+    hasPrePaintRtlSync,
     headings,
     internalLinks: [...internalLinks],
     visibleText,
@@ -403,9 +412,9 @@ async function main() {
         }
       }
 
-      // Check dir="rtl" on /ar
-      if (locale === 'ar' && seo.htmlDir !== 'rtl') {
-        errors.push(`[rtl] Expected dir="rtl" on ${path}, got "${seo.htmlDir}"`);
+      // Check dir="rtl" on /ar (supports static/ISR layout with SSR dir="rtl" wrapper + pre-paint sync)
+      if (locale === 'ar' && seo.htmlDir !== 'rtl' && !(seo.hasSsrRtlWrapper && seo.hasPrePaintRtlSync)) {
+        errors.push(`[rtl] Expected dir="rtl" on ${path}, got htmlDir="${seo.htmlDir}" hasSsrRtlWrapper=${seo.hasSsrRtlWrapper} hasPrePaintRtlSync=${seo.hasPrePaintRtlSync}`);
       }
 
       // Check duplicate heading text rendered in DOM (h1/h2/h3)

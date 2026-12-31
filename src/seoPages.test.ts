@@ -135,7 +135,7 @@ test('homepage presents supported formats, device steps, and clear-use FAQs', ()
 test('root and primary downloader metadata have route-specific SEO signals', () => {
   const homepage = readFileSync(new URL('../app/page.js', import.meta.url), 'utf8');
   const downloader = readFileSync(new URL('../app/pinterest-video-downloader/page.tsx', import.meta.url), 'utf8');
-  assert.match(homepage, /title: 'KikPin: Pinterest Downloader for Videos, Images & GIFs'/);
+  assert.match(homepage, /title: 'KikPin — Free Pinterest Video Downloader \(HD MP4 & GIF\)'/);
   assert.match(homepage, /keywords: \[/);
   assert.match(homepage, /canonical: `\$\{site\}\/`/);
   assert.match(downloader, /canonical: 'https:\/\/kikpin\.me\/pinterest-video-downloader'/);
@@ -275,7 +275,11 @@ test('Arabic locale is unique, complete for the homepage, and sets RTL document 
   assert.match(arabic.title, /[\u0600-\u06FF]/);
   assert.match(arabic.faqs[0][0], /[\u0600-\u06FF]/);
   const layout = readFileSync(new URL('../app/layout.js', import.meta.url), 'utf8');
-  assert.match(layout, /lang=\{locale\} dir=\{locale === 'ar' \? 'rtl' : 'ltr'\}/);
+  const localizedHome = readFileSync(new URL('./LocalizedHome.jsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(layout, /next\/headers/);
+  assert.match(layout, /export const revalidate = 86400/);
+  assert.match(layout, /d\.dir=l==='ar'\?'rtl':'ltr'/);
+  assert.match(localizedHome, /lang=\{locale\} dir=\{locale === 'ar' \? 'rtl' : 'ltr'\}/);
 });
 
 test('Arabic core downloader pages have localized titles, copy, and route metadata', () => {
