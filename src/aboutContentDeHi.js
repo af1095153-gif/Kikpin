@@ -2,7 +2,7 @@ export const aboutCopyDe = {
   inLanguage: 'de',
   ogLocale: 'de_DE',
   title: 'Über KikPin – Werbefreier Pinterest Downloader & Tools',
-  description: 'Erfahre mehr über Gründer Ahmad Faraz und wie KikPin werbefreie Pinterest-Downloads in Original-HD sowie 9 lokale Browser-Tools ohne Upload bietet.',
+  description: 'Erfahre mehr über Gründer Ahmad Faraz und wie KikPin werbefreie Pinterest-Downloads in Original-HD sowie 10 lokale Browser-Tools ohne Upload bietet.',
   founderName: 'Ahmad Faraz',
   founderRole: 'Gründer und Entwickler',
   homeHref: '/de',
@@ -27,7 +27,7 @@ export const aboutCopyDe = {
   },
   works: {
     title: 'So funktioniert KikPin: Datenschutz ohne Upload',
-    body: 'Neben dem Media-Downloader bietet KikPin unter /tools 9 kostenlose Pinterest-Werkzeuge für Creator – darunter den Bildgrößen-Anpasser für Pinterest (1000×1500-Vorgaben), die Prüfung der mobilen Sicherheitszone, den Stapel-Konverter von WebP zu JPG, die Farbpaletten-Extraktion, den Zeichenzähler, den Alternativtext-Generator und den Thumbnail-Downloader. Alle Werkzeuge laufen zu 100 % lokal in deinem Browser mit HTML5 Canvas. Deine Designs und Fotos werden nie auf einen externen Server hochgeladen – so sind Verarbeitung sofort und deine Dateien privat. Dieselbe Regel gilt für den Downloader: Er liefert eine direkte Datei zum Speichern im Browser und legt keine persönliche Cloud-Kopie deiner Downloads an.',
+    body: 'Neben dem Media-Downloader bietet KikPin unter /tools 10 kostenlose Pinterest-Werkzeuge für Creator – darunter den Bildgrößen-Anpasser für Pinterest (1000×1500-Vorgaben), die Prüfung der mobilen Sicherheitszone, den Stapel-Konverter von WebP zu JPG, die Farbpaletten-Extraktion, den Zeichenzähler, den Alternativtext-Generator und den Thumbnail-Downloader. Alle Werkzeuge laufen zu 100 % lokal in deinem Browser mit HTML5 Canvas. Deine Designs und Fotos werden nie auf einen externen Server hochgeladen – so sind Verarbeitung sofort und deine Dateien privat. Dieselbe Regel gilt für den Downloader: Er liefert eine direkte Datei zum Speichern im Browser und legt keine persönliche Cloud-Kopie deiner Downloads an.',
   },
   profiles: {
     title: 'Offizielle Browser-Erweiterungen und geprüfte Profile',
@@ -37,6 +37,8 @@ export const aboutCopyDe = {
     extDetails: 'KikPin-Erweiterung im Detail',
     edge: 'Microsoft Edge Add-ons',
     firefox: 'Mozilla Firefox Add-ons',
+    wordpress: 'KikPin Creator Tools (Offizielles WordPress.org-Plugin, v1.0.0)',
+    wordpressNote: 'Auf WordPress.org geprüftes Plugin (v1.0.0) zum Einbetten von 4 lokalen HTML5-Canvas-Tools (Resizer, Farbpalette, Schriftarten und Zeichenzähler) per Shortcode ohne Tracking oder Uploads.',
     channelsTitle: 'Gründer- und Tutorial-Kanäle',
     youtube: 'YouTube: KikPin-Tutorials und Shorts (@xthetic_lavender6608)',
     github: 'GitHub: github.com/af1095153-gif',
@@ -64,7 +66,7 @@ export const aboutCopyHi = {
   inLanguage: 'hi',
   ogLocale: 'hi_IN',
   title: 'KikPin के बारे में – फ्री Pinterest डाउनलोडर और टूल्स',
-  description: 'संस्थापक Ahmad Faraz से मिलें और जानें कि KikPin बिना विज्ञापन और लॉगिन के असली HD Pinterest डाउनलोड व 9 ज़ीरो-अपलोड ब्राउज़र टूल्स कैसे देता है।',
+  description: 'संस्थापक Ahmad Faraz से मिलें और जानें कि KikPin बिना विज्ञापन और लॉगिन के असली HD Pinterest डाउनलोड व 10 ज़ीरो-अपलोड ब्राउज़र टूल्स कैसे देता है।',
   founderName: 'Ahmad Faraz',
   founderRole: 'संस्थापक और डेवलपर',
   homeHref: '/hi',
@@ -89,7 +91,7 @@ export const aboutCopyHi = {
   },
   works: {
     title: 'KikPin कैसे काम करता है: बिना अपलोड वाली प्राइवेसी',
-    body: 'मीडिया डाउनलोडर के साथ KikPin, /tools पर 9 मुफ़्त Pinterest क्रिएटर टूल्स भी देता है—जैसे Pinterest इमेज रीसाइज़र (1000×1500 प्रीसेट), मोबाइल सेफ़ ज़ोन चेकर, बैच WebP-से-JPG कन्वर्टर, कलर पैलेट एक्सट्रैक्टर, कैरेक्टर काउंटर, Alt-Text जेनरेटर और थंबनेल डाउनलोडर। हर टूल आपके ब्राउज़र में HTML5 Canvas के साथ 100% लोकल चलता है। आपकी डिज़ाइन और फ़ोटो कभी किसी बाहरी सर्वर पर अपलोड नहीं होतीं, जिससे प्रोसेसिंग तुरंत होती है और फ़ाइलें पूरी तरह निजी रहती हैं। डाउनलोडर पर भी यही नियम लागू है: यह ब्राउज़र में सेव करने के लिए सीधी फ़ाइल देता है और आपकी डाउनलोड की निजी क्लाउड कॉपी नहीं रखता।',
+    body: 'मीडिया डाउनलोडर के साथ KikPin, /tools पर 10 मुफ़्त Pinterest क्रिएटर टूल्स भी देता है—जैसे Pinterest इमेज रीसाइज़र (1000×1500 प्रीसेट), मोबाइल सेफ़ ज़ोन चेकर, बैच WebP-से-JPG कन्वर्टर, कलर पैलेट एक्सट्रैक्टर, कैरेक्टर काउंटर, Alt-Text जेनरेटर और थंबनेल डाउनलोडर। हर टूल आपके ब्राउज़र में HTML5 Canvas के साथ 100% लोकल चलता है। आपकी डिज़ाइन और फ़ोटो कभी किसी बाहरी सर्वर पर अपलोड नहीं होतीं, जिससे प्रोसेसिंग तुरंत होती है और फ़ाइलें पूरी तरह निजी रहती हैं। डाउनलोडर पर भी यही नियम लागू है: यह ब्राउज़र में सेव करने के लिए सीधी फ़ाइल देता है और आपकी डाउनलोड की निजी क्लाउड कॉपी नहीं रखता।',
   },
   profiles: {
     title: 'आधिकारिक ब्राउज़र एक्सटेंशन और सत्यापित प्रोफ़ाइल',
@@ -99,6 +101,8 @@ export const aboutCopyHi = {
     extDetails: 'KikPin एक्सटेंशन का विवरण',
     edge: 'Microsoft Edge Add-ons',
     firefox: 'Mozilla Firefox Add-ons',
+    wordpress: 'KikPin Creator Tools (आधिकारिक WordPress.org प्लगइन, v1.0.0)',
+    wordpressNote: 'WordPress.org द्वारा जाँचा गया प्लगइन (v1.0.0) जो बिना ट्रैकिंग या सर्वर अपलोड के शॉर्टकोड से 4 लोकल HTML5 Canvas टूल (रीसाइज़र, कलर पैलेट, फ़ॉन्ट और कैरेक्टर काउंटर) जोड़ता है।',
     channelsTitle: 'संस्थापक और ट्यूटोरियल चैनल',
     youtube: 'YouTube: KikPin ट्यूटोरियल और शॉर्ट्स (@xthetic_lavender6608)',
     github: 'GitHub: github.com/af1095153-gif',

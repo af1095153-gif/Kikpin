@@ -2,7 +2,7 @@ export const aboutCopyRu = {
   inLanguage: 'ru',
   ogLocale: 'ru_RU',
   title: 'О KikPin – Загрузчик Pinterest без рекламы и инструменты',
-  description: 'Узнайте об основателе Ахмаде Фаразе и том, как KikPin сохраняет видео с Пинтерест в исходном HD без рекламы, и 9 локальных инструментов.',
+  description: 'Узнайте об основателе Ахмаде Фаразе и том, как KikPin сохраняет видео с Пинтерест в исходном HD без рекламы, и 10 локальных инструментов.',
   founderName: 'Ахмад Фараз',
   founderRole: 'Основатель и разработчик',
   homeHref: '/ru',
@@ -27,7 +27,7 @@ export const aboutCopyRu = {
   },
   works: {
     title: 'Как работает KikPin: приватность без загрузки на сервер',
-    body: 'Помимо загрузчика медиа, KikPin предлагает 9 бесплатных инструментов для авторов на /tools: масштабирование изображений для Pinterest (пресеты 1000×1500), проверку безопасной зоны на мобильных, пакетный конвертер WebP в JPG, извлечение цветовой палитры, счётчик символов, генератор альтернативного текста и загрузчик обложек. Все инструменты работают на 100 % в вашем браузере через HTML5 Canvas. Ваши макеты и фото никогда не отправляются на внешний сервер — обработка мгновенная, а файлы остаются приватными. То же правило действует для загрузчика: он передаёт файл прямо в браузер для сохранения и не хранит личную облачную копию ваших загрузок.',
+    body: 'Помимо загрузчика медиа, KikPin предлагает 10 бесплатных инструментов для авторов на /tools: масштабирование изображений для Pinterest (пресеты 1000×1500), проверку безопасной зоны на мобильных, пакетный конвертер WebP в JPG, извлечение цветовой палитры, счётчик символов, генератор альтернативного текста и загрузчик обложек. Все инструменты работают на 100 % в вашем браузере через HTML5 Canvas. Ваши макеты и фото никогда не отправляются на внешний сервер — обработка мгновенная, а файлы остаются приватными. То же правило действует для загрузчика: он передаёт файл прямо в браузер для сохранения и не хранит личную облачную копию ваших загрузок.',
   },
   profiles: {
     title: 'Официальные расширения браузера и подтверждённые профили',
@@ -37,6 +37,8 @@ export const aboutCopyRu = {
     extDetails: 'Подробнее о расширении KikPin',
     edge: 'Microsoft Edge Add-ons',
     firefox: 'Mozilla Firefox Add-ons',
+    wordpress: 'KikPin Creator Tools (Официальный плагин WordPress.org, v1.0.0)',
+    wordpressNote: 'Проверенный плагин WordPress.org (v1.0.0) для встраивания 4 локальных инструментов HTML5 Canvas (ресайзер, палитра, шрифты и счётчик символов) через шорткоды без трекинга и загрузки файлов.',
     channelsTitle: 'Каналы основателя и обучающие видео',
     youtube: 'YouTube: уроки и короткие видео KikPin (@xthetic_lavender6608)',
     github: 'GitHub: github.com/af1095153-gif',
@@ -64,7 +66,7 @@ export const aboutCopyFr = {
   inLanguage: 'fr',
   ogLocale: 'fr_FR',
   title: 'À propos de KikPin – Outils et Téléchargeur Pinterest',
-  description: 'Découvrez le fondateur Ahmad Faraz et comment KikPin télécharge Pinterest en HD originale sans pub ni connexion, avec 9 outils locaux sans envoi.',
+  description: 'Découvrez le fondateur Ahmad Faraz et comment KikPin télécharge Pinterest en HD originale sans pub ni connexion, avec 10 outils locaux sans envoi.',
   founderName: 'Ahmad Faraz',
   founderRole: 'Fondateur et développeur',
   homeHref: '/fr',
@@ -89,7 +91,7 @@ export const aboutCopyFr = {
   },
   works: {
     title: 'Comment fonctionne KikPin : confidentialité sans envoi de fichiers',
-    body: 'En plus du téléchargeur de médias, KikPin propose 9 outils gratuits pour créateurs sur /tools, dont le redimensionneur d’images Pinterest (préréglages 1000×1500), le vérificateur de zone de sécurité mobile, le convertisseur par lot WebP vers JPG, l’extracteur de palette de couleurs, le compteur de caractères, le générateur de texte alternatif et le téléchargeur de vignettes. Tous les outils fonctionnent à 100 % dans votre navigateur avec HTML5 Canvas. Vos visuels et photos ne sont jamais envoyés à un serveur externe, ce qui garantit un traitement instantané et une confidentialité totale. La même règle s’applique au téléchargeur : il fournit un fichier direct que votre navigateur enregistre, sans conserver de copie dans le cloud.',
+    body: 'En plus du téléchargeur de médias, KikPin propose 10 outils gratuits pour créateurs sur /tools, dont le redimensionneur d’images Pinterest (préréglages 1000×1500), le vérificateur de zone de sécurité mobile, le convertisseur par lot WebP vers JPG, l’extracteur de palette de couleurs, le compteur de caractères, le générateur de texte alternatif et le téléchargeur de vignettes. Tous les outils fonctionnent à 100 % dans votre navigateur avec HTML5 Canvas. Vos visuels et photos ne sont jamais envoyés à un serveur externe, ce qui garantit un traitement instantané et une confidentialité totale. La même règle s’applique au téléchargeur : il fournit un fichier direct que votre navigateur enregistre, sans conserver de copie dans le cloud.',
   },
   profiles: {
     title: 'Extensions officielles et profils vérifiés',
@@ -99,6 +101,8 @@ export const aboutCopyFr = {
     extDetails: 'Détails de l’extension KikPin',
     edge: 'Microsoft Edge Add-ons',
     firefox: 'Mozilla Firefox Add-ons',
+    wordpress: 'KikPin Creator Tools (Extension officielle WordPress.org, v1.0.0)',
+    wordpressNote: 'Extension vérifiée sur WordPress.org (v1.0.0) pour intégrer 4 outils locaux HTML5 Canvas (redimensionneur, palette, polices et compteur) par shortcodes sans suivi ni téléversement.',
     channelsTitle: 'Chaînes du fondateur et tutoriels',
     youtube: 'YouTube : tutoriels et shorts KikPin (@xthetic_lavender6608)',
     github: 'GitHub : github.com/af1095153-gif',

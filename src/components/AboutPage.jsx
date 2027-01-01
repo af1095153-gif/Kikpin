@@ -1,9 +1,9 @@
 import { InfoPageShell } from './InfoPageShell';
+import { WordPressIcon, WORDPRESS_PLUGIN_URL, wordpressPluginCopy } from './WordPressIcon';
 import {
   SITE_URL,
   EDGE_URL,
   FIREFOX_URL,
-  WORDPRESS_PLUGIN_URL,
   YOUTUBE_URL,
   GITHUB_URL,
   SOURCEFORGE_URL,
@@ -37,6 +37,7 @@ export function buildAboutSchema(copy, url) {
         name: copy.title,
         description: copy.description,
         inLanguage: copy.inLanguage,
+        dateModified: '2027-01-01',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#organization` },
         mainEntity: { '@id': `${SITE_URL}/#organization` },
@@ -55,7 +56,9 @@ export function buildAboutSchema(copy, url) {
         url: `${SITE_URL}/`,
         logo: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/icon.png`,
+          url: `${SITE_URL}/icons/icon-512.png`,
+          width: 512,
+          height: 512,
         },
         email: 'support@kikpin.me',
         founder: { '@id': `${SITE_URL}/#founder` },
@@ -79,6 +82,7 @@ const profileLinkClass = 'text-zinc-200 underline underline-offset-4 hover:text-
 
 export function AboutPage({ locale = 'en' }) {
   const copy = aboutCopy[locale] || aboutCopy.en;
+  const wpCopy = wordpressPluginCopy[locale] || wordpressPluginCopy.en;
   const path = ABOUT_PATHS[locale] || ABOUT_PATHS.en;
   const url = `${SITE_URL}${path}`;
   const schema = buildAboutSchema(copy, url);
@@ -125,6 +129,13 @@ export function AboutPage({ locale = 'en' }) {
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">
             <li><a href={FIREFOX_URL} target="_blank" rel="noopener noreferrer" className={profileLinkClass}>{profiles.firefox}</a></li>
             <li><a href={EDGE_URL} target="_blank" rel="noopener noreferrer" className={profileLinkClass}>{profiles.edge}</a></li>
+            <li>
+              <a href={WORDPRESS_PLUGIN_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 ${profileLinkClass}`}>
+                <WordPressIcon size={15} className="shrink-0 text-sky-400" />
+                <span>{profiles.wordpress || wpCopy.title}</span>
+              </a>
+              <span className="text-zinc-400"> — {profiles.wordpressNote || wpCopy.description}</span>
+            </li>
             <li><a href="/extension" className={profileLinkClass}>{profiles.extDetails}</a></li>
           </ul>
           <h3 className="mt-4 text-base font-bold text-white">{profiles.channelsTitle}</h3>

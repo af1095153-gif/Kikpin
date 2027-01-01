@@ -2,7 +2,7 @@ export const aboutCopyHinglish = {
   inLanguage: 'hi-Latn',
   ogLocale: 'en_IN',
   title: 'About KikPin – Free Ad-Free Pinterest Downloader & Tools',
-  description: 'Founder Ahmad Faraz aur KikPin ke baare mein jaanein: bina ads aur login ke original HD Pinterest downloads aur 9 zero-upload browser creator tools.',
+  description: 'Founder Ahmad Faraz aur KikPin ke baare mein jaanein: bina ads aur login ke original HD Pinterest downloads aur 10 zero-upload browser creator tools.',
   founderName: 'Ahmad Faraz',
   founderRole: 'Founder aur Developer',
   homeHref: '/hinglish',
@@ -27,7 +27,7 @@ export const aboutCopyHinglish = {
   },
   works: {
     title: 'KikPin kaise kaam karta hai: zero-upload privacy',
-    body: 'Media downloader ke saath KikPin /tools par 9 free Pinterest creator utilities bhi deta hai—jaise Pinterest Image Resizer (1000×1500 presets), Mobile Safe Zone Checker, batch WebP-to-JPG Converter, Color Palette Extractor, Character Counter, Alt-Text Generator aur Thumbnail Downloader. Har tool aapke browser me HTML5 Canvas ke saath 100% locally chalta hai. Aapke designs aur photos kabhi kisi external server par upload nahi hote, jisse processing instant hoti hai aur files puri tarah private rehti hain. Downloader par bhi yahi rule lagta hai: woh browser me save karne ke liye direct file deta hai aur aapki downloads ki personal cloud copy store nahi karta.',
+    body: 'Media downloader ke saath KikPin /tools par 10 free Pinterest creator utilities bhi deta hai—jaise Pinterest Image Resizer (1000×1500 presets), Mobile Safe Zone Checker, batch WebP-to-JPG Converter, Color Palette Extractor, Character Counter, Alt-Text Generator aur Thumbnail Downloader. Har tool aapke browser me HTML5 Canvas ke saath 100% locally chalta hai. Aapke designs aur photos kabhi kisi external server par upload nahi hote, jisse processing instant hoti hai aur files puri tarah private rehti hain. Downloader par bhi yahi rule lagta hai: woh browser me save karne ke liye direct file deta hai aur aapki downloads ki personal cloud copy store nahi karta.',
   },
   profiles: {
     title: 'Official browser extensions aur verified profiles',
@@ -37,6 +37,8 @@ export const aboutCopyHinglish = {
     extDetails: 'KikPin extension ki details',
     edge: 'Microsoft Edge Add-ons',
     firefox: 'Mozilla Firefox Add-ons',
+    wordpress: 'KikPin Creator Tools (Official WordPress.org Plugin, v1.0.0)',
+    wordpressNote: 'Reviewed WordPress.org plugin (v1.0.0) jo shortcodes se 4 zero-upload HTML5 Canvas tools (Image Resizer, Color Palette, Font Generator aur Character Counter) bina tracking embed karta hai.',
     channelsTitle: 'Founder aur tutorial channels',
     youtube: 'YouTube: KikPin Tutorials aur Shorts (@xthetic_lavender6608)',
     github: 'GitHub: github.com/af1095153-gif',
@@ -64,7 +66,7 @@ export const aboutCopyAr = {
   inLanguage: 'ar',
   ogLocale: 'ar_AR',
   title: 'عن KikPin – أداة تحميل بنترست مجانية بدون إعلانات',
-  description: 'تعرف على المؤسس أحمد فراز وكيف يوفر KikPin تحميل فيديوهات وصور بنترست بجودة HD الأصلية بدون إعلانات مع 9 أدوات مجانية تعمل داخل المتصفح.',
+  description: 'تعرف على المؤسس أحمد فراز وكيف يوفر KikPin تحميل فيديوهات وصور بنترست بجودة HD الأصلية بدون إعلانات مع 10 أدوات مجانية تعمل داخل المتصفح.',
   founderName: 'أحمد فراز',
   founderRole: 'المؤسس والمطور',
   homeHref: '/ar',
@@ -89,7 +91,7 @@ export const aboutCopyAr = {
   },
   works: {
     title: 'كيف يعمل KikPin: خصوصية بلا رفع ملفات',
-    body: 'إلى جانب أداة تحميل الوسائط، يقدّم KikPin 9 أدوات مجانية لصنّاع المحتوى على /tools، منها أداة تغيير حجم صور Pinterest (إعدادات 1000×1500)، وفاحص منطقة الأمان على الهاتف، ومحوّل WebP إلى JPG دفعة واحدة، ومستخرج لوحة الألوان، وعدّاد الأحرف، ومولّد النص البديل، ومنزّل الصور المصغرة. تعمل كل الأدوات بنسبة 100% داخل متصفحك عبر HTML5 Canvas. لا تُرفع تصاميمك وصورك أبدًا إلى خادم خارجي، لذا تجد المعالجة الفورية وخصوصية كاملة لملفاتك. وينطبق القاعدة نفسها على أداة التحميل: فهي تعيد ملفًا مباشرًا ليحفظه المتصفح، من دون تخزين نسخة سحابية شخصية من تحميلاتك.',
+    body: 'إلى جانب أداة تحميل الوسائط، يقدّم KikPin 10 أدوات مجانية لصنّاع المحتوى على /tools، منها أداة تغيير حجم صور Pinterest (إعدادات 1000×1500)، وفاحص منطقة الأمان على الهاتف، ومحوّل WebP إلى JPG دفعة واحدة، ومستخرج لوحة الألوان، وعدّاد الأحرف، ومولّد النص البديل، ومنزّل الصور المصغرة. تعمل كل الأدوات بنسبة 100% داخل متصفحك عبر HTML5 Canvas. لا تُرفع تصاميمك وصورك أبدًا إلى خادم خارجي، لذا تجد المعالجة الفورية وخصوصية كاملة لملفاتك. وينطبق القاعدة نفسها على أداة التحميل: فهي تعيد ملفًا مباشرًا ليحفظه المتصفح، من دون تخزين نسخة سحابية شخصية من تحميلاتك.',
   },
   profiles: {
     title: 'إضافات المتصفح الرسمية والملفات الموثقة',
@@ -99,6 +101,8 @@ export const aboutCopyAr = {
     extDetails: 'تفاصيل إضافة KikPin',
     edge: 'Microsoft Edge Add-ons',
     firefox: 'Mozilla Firefox Add-ons',
+    wordpress: 'KikPin Creator Tools (إضافة WordPress.org الرسمية، v1.0.0)',
+    wordpressNote: 'إضافة مراجَعة على WordPress.org (v1.0.0) تتيح تضمين 4 أدوات HTML5 Canvas محلية دون رفع ملفات أو تتبع (تغيير الحجم، لوحة الألوان، الخطوط، وعدّاد الأحرف) عبر الشورت كود.',
     channelsTitle: 'قنوات المؤسس والدروس',
     youtube: 'YouTube: دروس KikPin ومقاطعه القصيرة (@xthetic_lavender6608)',
     github: 'GitHub: github.com/af1095153-gif',

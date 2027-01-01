@@ -85,7 +85,7 @@ const structuredData = {
       name: 'KikPin',
       alternateName: ['KikPin.me', 'kikpin', 'Kik Pin'],
       url: 'https://kikpin.me/',
-      dateModified: '2026-12-31',
+      dateModified: '2027-01-01',
       publisher: { '@id': 'https://kikpin.me/#organization' },
     },
     {
@@ -99,7 +99,7 @@ const structuredData = {
       applicationCategory: 'MultimediaApplication',
       operatingSystem: 'All',
       browserRequirements: 'Requires JavaScript. Works in all modern browsers.',
-      dateModified: '2026-12-31',
+      dateModified: '2027-01-01',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@id': 'https://kikpin.me/#organization' },
       isPartOf: { '@id': 'https://kikpin.me/#website' },

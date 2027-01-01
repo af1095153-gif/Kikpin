@@ -2,7 +2,7 @@ export const aboutCopyEs = {
   inLanguage: 'es',
   ogLocale: 'es_ES',
   title: 'Acerca de KikPin – Descargador y Herramientas Pinterest',
-  description: 'Conoce a Ahmad Faraz y descubre cómo KikPin ofrece descargas de Pinterest en HD original sin anuncios y 9 herramientas locales sin subir archivos.',
+  description: 'Conoce a Ahmad Faraz y descubre cómo KikPin ofrece descargas de Pinterest en HD original sin anuncios y 10 herramientas locales sin subir archivos.',
   founderName: 'Ahmad Faraz',
   founderRole: 'Fundador y desarrollador',
   homeHref: '/es',
@@ -27,7 +27,7 @@ export const aboutCopyEs = {
   },
   works: {
     title: 'Cómo funciona KikPin: privacidad sin subidas',
-    body: 'Junto a nuestro descargador de medios, KikPin ofrece 9 herramientas gratuitas para creadores en /tools, como el redimensionador de imágenes para Pinterest (ajustes de 1000×1500), el comprobador de zona segura para móviles, el convertidor por lotes de WebP a JPG, el extractor de paletas de color, el contador de caracteres, el generador de texto alternativo y el descargador de miniaturas. Todas las herramientas funcionan al 100 % en tu navegador con HTML5 Canvas. Tus diseños y fotos nunca se suben a un servidor externo, lo que garantiza un procesamiento instantáneo y privacidad total de tus archivos. La misma regla se aplica al descargador: devuelve un archivo directo para que tu navegador lo guarde, sin almacenar ninguna copia en la nube.',
+    body: 'Junto a nuestro descargador de medios, KikPin ofrece 10 herramientas gratuitas para creadores en /tools, como el redimensionador de imágenes para Pinterest (ajustes de 1000×1500), el comprobador de zona segura para móviles, el convertidor por lotes de WebP a JPG, el extractor de paletas de color, el contador de caracteres, el generador de texto alternativo y el descargador de miniaturas. Todas las herramientas funcionan al 100 % en tu navegador con HTML5 Canvas. Tus diseños y fotos nunca se suben a un servidor externo, lo que garantiza un procesamiento instantáneo y privacidad total de tus archivos. La misma regla se aplica al descargador: devuelve un archivo directo para que tu navegador lo guarde, sin almacenar ninguna copia en la nube.',
   },
   profiles: {
     title: 'Extensiones oficiales del navegador y perfiles verificados',
@@ -37,6 +37,8 @@ export const aboutCopyEs = {
     extDetails: 'Detalles de la extensión KikPin',
     edge: 'Microsoft Edge Add-ons',
     firefox: 'Mozilla Firefox Add-ons',
+    wordpress: 'KikPin Creator Tools (Plugin oficial de WordPress.org, v1.0.0)',
+    wordpressNote: 'Plugin revisado en WordPress.org (v1.0.0) para insertar 4 herramientas locales HTML5 Canvas (redimensionador, paleta, fuentes y contador) mediante shortcodes sin rastreo ni subidas.',
     channelsTitle: 'Canales del fundador y tutoriales',
     youtube: 'YouTube: tutoriales y vídeos cortos de KikPin (@xthetic_lavender6608)',
     github: 'GitHub: github.com/af1095153-gif',
@@ -64,7 +66,7 @@ export const aboutCopyPt = {
   inLanguage: 'pt',
   ogLocale: 'pt_BR',
   title: 'Sobre o KikPin – Baixador e Ferramentas para Pinterest',
-  description: 'Conheça Ahmad Faraz e veja como o KikPin oferece downloads do Pinterest em HD original sem anúncios e 9 ferramentas locais sem upload de arquivos.',
+  description: 'Conheça Ahmad Faraz e veja como o KikPin oferece downloads do Pinterest em HD original sem anúncios e 10 ferramentas locais sem upload de arquivos.',
   founderName: 'Ahmad Faraz',
   founderRole: 'Fundador e desenvolvedor',
   homeHref: '/pt',
@@ -89,7 +91,7 @@ export const aboutCopyPt = {
   },
   works: {
     title: 'Como o KikPin funciona: privacidade sem upload',
-    body: 'Além do baixador de mídia, o KikPin oferece 9 ferramentas gratuitas para criadores em /tools, incluindo o redimensionador de imagens para Pinterest (predefinições de 1000×1500), o verificador de área segura para celular, o conversor em lote de WebP para JPG, o extrator de paleta de cores, o contador de caracteres, o gerador de texto alternativo e o baixador de miniaturas. Todas as ferramentas rodam 100% no seu navegador com HTML5 Canvas. Suas artes e fotos nunca são enviadas a um servidor externo, o que garante processamento instantâneo e privacidade total dos arquivos. A mesma regra vale para o baixador: ele entrega um arquivo direto para o navegador salvar, sem guardar nenhuma cópia na nuvem.',
+    body: 'Além do baixador de mídia, o KikPin oferece 10 ferramentas gratuitas para criadores em /tools, incluindo o redimensionador de imagens para Pinterest (predefinições de 1000×1500), o verificador de área segura para celular, o conversor em lote de WebP para JPG, o extrator de paleta de cores, o contador de caracteres, o gerador de texto alternativo e o baixador de miniaturas. Todas as ferramentas rodam 100% no seu navegador com HTML5 Canvas. Suas artes e fotos nunca são enviadas a um servidor externo, o que garante processamento instantâneo e privacidade total dos arquivos. A mesma regra vale para o baixador: ele entrega um arquivo direto para o navegador salvar, sem guardar nenhuma cópia na nuvem.',
   },
   profiles: {
     title: 'Extensões oficiais do navegador e perfis verificados',
@@ -99,6 +101,8 @@ export const aboutCopyPt = {
     extDetails: 'Detalhes da extensão KikPin',
     edge: 'Microsoft Edge Add-ons',
     firefox: 'Mozilla Firefox Add-ons',
+    wordpress: 'KikPin Creator Tools (Plugin oficial do WordPress.org, v1.0.0)',
+    wordpressNote: 'Plugin revisado no WordPress.org (v1.0.0) para incorporar 4 ferramentas locais HTML5 Canvas (redimensionador, paleta, fontes e contador) via shortcodes sem rastreamento nem uploads.',
     channelsTitle: 'Canais do fundador e tutoriais',
     youtube: 'YouTube: tutoriais e vídeos curtos do KikPin (@xthetic_lavender6608)',
     github: 'GitHub: github.com/af1095153-gif',
