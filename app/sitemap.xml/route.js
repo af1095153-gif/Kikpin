@@ -83,6 +83,7 @@ const paths = [
   ['/blog/privacy-first-pinterest-downloader-extension', 'monthly', 0.7, '2026-12-20'],
   ['/blog/save-pinterest-videos-to-iphone-camera-roll-android-gallery', 'monthly', 0.7, '2026-12-22'],
   ['/blog/is-it-legal-safe-to-download-pinterest-videos', 'monthly', 0.8, '2026-12-20'],
+  ['/blog/how-to-use-kikpin-creator-tools-wordpress-plugin', 'monthly', 0.8, '2027-01-01'],
 ];
 const toolPaths = [
   ['/tools', 'weekly', 0.8, '2026-11-27'],
