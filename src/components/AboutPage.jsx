@@ -135,6 +135,14 @@ export function AboutPage({ locale = 'en' }) {
                 <span>{profiles.wordpress || wpCopy.title}</span>
               </a>
               <span className="text-zinc-400"> — {profiles.wordpressNote || wpCopy.description}</span>
+              {locale === 'en' && (
+                <>
+                  {' '}
+                  <a href="/blog/how-to-use-kikpin-creator-tools-wordpress-plugin" className="font-semibold text-sky-300 underline underline-offset-4 hover:text-sky-200">
+                    Read setup &amp; shortcode guide →
+                  </a>
+                </>
+              )}
             </li>
             <li><a href="/extension" className={profileLinkClass}>{profiles.extDetails}</a></li>
           </ul>

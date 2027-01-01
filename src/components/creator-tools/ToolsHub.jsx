@@ -47,8 +47,8 @@ export function ToolsHub() {
         <span><span className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#FF7182]">KikPin downloader</span><span className="mt-2 block text-base font-bold text-white">Pinterest Video Downloader</span><span className="mt-1 block text-sm text-zinc-400">Save public Pin videos in the source quality available.</span></span>
         <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-zinc-300" />
       </a>
-      <a href={WORDPRESS_PLUGIN_URL} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#141418] p-5 transition-colors hover:border-sky-400/40 hover:bg-[#18181D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023] sm:p-6">
-        <span className="flex items-start gap-4">
+      <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#141418] p-5 transition-colors hover:border-sky-400/40 hover:bg-[#18181D] sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <a href={WORDPRESS_PLUGIN_URL} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-sky-400">
             <WordPressIcon size={20} />
           </span>
@@ -57,9 +57,16 @@ export function ToolsHub() {
             <span className="mt-1.5 block text-base font-bold text-white">{wordpressPluginCopy.en.title}</span>
             <span className="mt-1 block text-sm text-zinc-400">{wordpressPluginCopy.en.description}</span>
           </span>
-        </span>
-        <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-zinc-300" />
-      </a>
+        </a>
+        <div className="flex shrink-0 flex-wrap items-center gap-3 pl-15 sm:flex-col sm:items-end sm:pl-0">
+          <a href={WORDPRESS_PLUGIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
+            WordPress.org <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
+          <a href="/blog/how-to-use-kikpin-creator-tools-wordpress-plugin" className="text-xs font-semibold text-sky-300 underline underline-offset-4 hover:text-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60023]">
+            Read setup &amp; shortcode guide →
+          </a>
+        </div>
+      </div>
     </ToolPageFrame>
   );
 }
